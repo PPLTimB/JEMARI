@@ -13,6 +13,9 @@ import LoginView from '../views/LoginView.vue'
 import ProfileView from '../views/ProfileView.vue'
 import EditProfileView from '../views/EditProfileView.vue'
 import UmkmProfileView from '../views/UmkmProfileView.vue'
+import RequestBrowseView from '../views/freelancer/RequestBrowseView.vue'
+import ApplicationFormView from '../views/freelancer/ApplicationFormView.vue'
+import MyApplicationsView from '../views/freelancer/MyApplicationsView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -67,6 +70,24 @@ const router = createRouter({
       path: '/freelancer/packages',
       name: 'freelancer-packages',
       component: ServicePackagesView,
+    },
+    {
+       path: '/freelancer/requests',
+      name: 'freelancer-requests',
+      component: RequestBrowseView,
+      meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
+    {
+      path: '/freelancer/requests/:id/apply',
+      name: 'freelancer-application-form',
+      component: ApplicationFormView,
+      meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
+    {
+      path: '/freelancer/applications',
+      name: 'freelancer-applications',
+      component: MyApplicationsView,
+      meta: { requiresAuth: true, role: 'FREELANCER' },
     },
     {
       path: '/revision-terms',
