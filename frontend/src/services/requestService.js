@@ -339,5 +339,23 @@ export const requestService = {
       if (err.message.includes('Gagal menghapus')) throw err
       throw new Error('Gagal menghapus foto referensi: ' + err.message)
     }
+  },
+
+    // 7. Ambil semua request terbuka untuk freelancer
+  async getAllOpenRequests(category = '') {
+    const params = category ? `?category=${encodeURIComponent(category)}` : '';
+
+    const res = await fetch(`${API_BASE}${params}`, {
+      headers: {
+        'Content-Type': 'application/json'
+      }
+    });
+
+    if (!res.ok) {
+      throw new Error('Gagal memuat daftar pekerjaan');
+    }
+
+    const body = await res.json();
+    return body.data || [];
   }
 }

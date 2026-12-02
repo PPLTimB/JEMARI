@@ -30,13 +30,30 @@
         >
           Request Saya
         </router-link>
+        <router-link
+          v-if="userRole === 'FREELANCER'"
+          to="/freelancer/requests"
+          class="nav-item"
+          active-class="active"
+        >
+          Cari Pekerjaan
+        </router-link>
+
+        <router-link
+          v-if="userRole === 'FREELANCER'"
+          to="/freelancer/applications"
+          class="nav-item"
+          active-class="active"
+        >
+          Lamaran Saya
+        </router-link>
 
         <router-link
           v-if="userRole === 'UMKM'"
           to="/profile"
           class="nav-item"
           active-class="active"
-        >
+      >
           Profil Akun
         </router-link>
 
