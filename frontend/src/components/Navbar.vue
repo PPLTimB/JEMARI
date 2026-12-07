@@ -1,3 +1,4 @@
+
 <template>
   <header class="navbar">
     <div class="nav-container">
@@ -9,11 +10,12 @@
         <span class="brand-tagline">Jembatan Ekonomi Mandiri Rakyat Indonesia</span>
       </div>
 
-      <!-- Combined Navigation Links (Biru Style) -->
+      <!-- Navigation Links -->
       <nav class="nav-links">
         <a href="/#cara-kerja" @click="handleScroll('cara-kerja')" class="nav-item">Cara Kerja</a>
         <a href="/#peran" @click="handleScroll('peran')" class="nav-item">Peran</a>
         <a href="/#katalog" @click="handleScroll('katalog')" class="nav-item">Katalog</a>
+
         <router-link
           v-if="userRole !== 'UMKM'"
           to="/freelancer/packages"
@@ -22,6 +24,7 @@
         >
           Kelola Jasa
         </router-link>
+
         <router-link
           v-if="userRole !== 'FREELANCER'"
           to="/request-saya"
@@ -30,34 +33,17 @@
         >
           Request Saya
         </router-link>
-        <router-link
-          v-if="userRole === 'FREELANCER'"
-          to="/freelancer/requests"
-          class="nav-item"
-          active-class="active"
-        >
-          Cari Pekerjaan
-        </router-link>
 
-        <router-link
-          v-if="userRole === 'FREELANCER'"
-          to="/freelancer/applications"
-          class="nav-item"
-          active-class="active"
-        >
-          Lamaran Saya
-        </router-link>
-
+        <!-- Menu Shortlist khusus UMKM -->
         <router-link
           v-if="userRole === 'UMKM'"
-          to="/profile"
+          to="/umkm/shortlist"
           class="nav-item"
           active-class="active"
-      >
-          Profil Akun
+        >
+          Shortlist Saya
         </router-link>
 
-        <!-- Profil Usaha UMKM - PBI 09 -->
         <router-link
           v-if="userRole === 'UMKM'"
           to="/umkm/profile"
@@ -66,14 +52,7 @@
         >
           Profil Usaha
         </router-link>
-        <router-link
-          v-if="userRole === 'UMKM'"
-          to="/umkm/profile"
-          class="nav-item"
-          active-class="active"
-        >
-          Profil Usaha
-        </router-link>
+
         <router-link
           v-if="userRole !== 'UMKM'"
           to="/portfolio"
@@ -147,6 +126,7 @@ const userRole = computed(() => {
 
   // 1. Cek data objek user di localStorage
   const rawUser = localStorage.getItem('user') || localStorage.getItem('jemari_user')
+
   if (rawUser) {
     try {
       const parsed = JSON.parse(rawUser)
