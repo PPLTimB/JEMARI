@@ -1,3 +1,4 @@
+
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import RequestListView from '../views/RequestListView.vue'
@@ -11,6 +12,7 @@ import PortfolioView from '../views/PortfolioView.vue'
 import RegisterView from '../views/RegisterView.vue'
 import LoginView from '../views/LoginView.vue'
 import UmkmProfileView from '../views/UmkmProfileView.vue'
+import ShortlistView from '../views/ShortlistView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -26,9 +28,9 @@ const router = createRouter({
       component: RegisterView,
     },
     {
-    path: '/login',
-    name: 'login',
-    component: LoginView
+      path: '/login',
+      name: 'login',
+      component: LoginView,
     },
     {
       path: '/request-saya',
@@ -51,11 +53,11 @@ const router = createRouter({
       component: RequestForm,
     },
     {
-    path: '/portfolio',
-    name: 'Portfolio',
-    component: PortfolioView,
-    meta: { requiresAuth: true, role: 'FREELANCER' }
-  },
+      path: '/portfolio',
+      name: 'Portfolio',
+      component: PortfolioView,
+      meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
     {
       path: '/freelancer/profile',
       name: 'freelancer-profile',
@@ -85,6 +87,12 @@ const router = createRouter({
       path: '/umkm/profile',
       name: 'umkm-profile',
       component: UmkmProfileView,
+      meta: { requiresAuth: true, role: 'UMKM' },
+    },
+    {
+      path: '/umkm/shortlist',
+      name: 'umkm-shortlist',
+      component: ShortlistView,
       meta: { requiresAuth: true, role: 'UMKM' },
     },
   ],
