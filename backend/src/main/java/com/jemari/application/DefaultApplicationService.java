@@ -4,6 +4,7 @@ package com.jemari.application;
 import com.jemari.application.dto.ApplicationResponse;
 import com.jemari.application.dto.CreateApplicationDto;
 import com.jemari.application.dto.UpdateApplicationDto;
+import com.jemari.application.dto.ApplicantResponse;
 import com.jemari.common.exception.AppException;
 import com.jemari.common.exception.ResourceNotFoundException;
 import com.jemari.profile.FreelancerProfile;
@@ -76,6 +77,17 @@ public class DefaultApplicationService implements ApplicationService {
         application.setStatus(ApplicationStatus.PENDING);
 
         return toResponse(applicationRepository.save(application));
+    }
+
+    // PBI 21: Mengambil detail kandidat berdasarkan ID request
+    @Override
+    @Transactional(readOnly = true)
+    public List<ApplicantResponse> getApplicantDetailsByRequestId(Long requestId) {
+        return applicationRepository
+                .findByServiceRequestIdOrderByCreatedAtDesc(requestId)
+                .stream()
+                .map(ApplicantResponse::fromEntity)
+                .toList();
     }
 
     @Override
