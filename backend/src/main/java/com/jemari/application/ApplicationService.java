@@ -5,6 +5,7 @@ import java.util.List;
 import com.jemari.application.dto.CreateApplicationDto;
 import com.jemari.application.dto.UpdateApplicationDto;
 import com.jemari.application.dto.ApplicationResponse;
+import com.jemari.application.dto.ApplicantResponse;
 
 public interface ApplicationService {
 
@@ -19,4 +20,5 @@ public interface ApplicationService {
     void withdrawApplication(Long id, String userEmail);
 
     List<ApplicationResponse> getApplicationsByRequestId(Long requestId);
+    List<ApplicantResponse> getApplicantDetailsByRequestId(Long requestId);
 }
