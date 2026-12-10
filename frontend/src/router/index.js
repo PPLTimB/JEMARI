@@ -1,19 +1,19 @@
+
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import RequestListView from '../views/RequestListView.vue'
 import RequestForm from '../views/RequestForm.vue'
 import RequestDetail from '../views/RequestDetail.vue'
 import PortfolioCard from '../views/PortfolioCard.vue'
-import PortfolioView from '../views/PortfolioView.vue'
 import FreelancerProfileView from '../views/FreelancerProfileView.vue'
 import ServicePackagesView from '../views/freelancer/ServicePackagesView.vue'
 import PaidAddonsView from '../views/freelancer/PaidAddonsView.vue'
 import RevisionTermsView from '../views/RevisionTermsView.vue'
+import PortfolioView from '../views/PortfolioView.vue'
 import RegisterView from '../views/RegisterView.vue'
 import LoginView from '../views/LoginView.vue'
-import ProfileView from '../views/ProfileView.vue'
-import EditProfileView from '../views/EditProfileView.vue'
 import UmkmProfileView from '../views/UmkmProfileView.vue'
+import ShortlistView from '../views/ShortlistView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -80,18 +80,6 @@ const router = createRouter({
       component: RevisionTermsView,
     },
     {
-      path: '/profile',
-      name: 'account-profile',
-      component: ProfileView,
-      meta: { requiresAuth: true, role: 'UMKM' },
-    },
-    {
-      path: '/profile/edit',
-      name: 'account-profile-edit',
-      component: EditProfileView,
-      meta: { requiresAuth: true, role: 'UMKM' },
-    },
-    {
       path: '/paket/:id',
       name: 'paket-detail',
       component: () => import('../views/PaketDetailView.vue'),
@@ -105,6 +93,12 @@ const router = createRouter({
       path: '/umkm/profile',
       name: 'umkm-profile',
       component: UmkmProfileView,
+      meta: { requiresAuth: true, role: 'UMKM' },
+    },
+    {
+      path: '/umkm/shortlist',
+      name: 'umkm-shortlist',
+      component: ShortlistView,
       meta: { requiresAuth: true, role: 'UMKM' },
     },
   ],

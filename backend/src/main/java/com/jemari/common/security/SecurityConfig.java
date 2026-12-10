@@ -45,6 +45,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
                 .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/service-packages/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/requests", "/api/requests/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/portfolios/freelancer/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/portfolios/{id:[0-9]+}").permitAll()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
