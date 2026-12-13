@@ -17,6 +17,24 @@
         <a href="/#katalog" @click="handleScroll('katalog')" class="nav-item">Katalog</a>
 
         <router-link
+          v-if="userRole === 'FREELANCER'"
+          to="/freelancer/requests"
+          class="nav-item"
+          active-class="active"
+        >
+          Cari Request
+        </router-link>
+
+        <router-link
+          v-if="userRole === 'FREELANCER'"
+          to="/freelancer/saved-requests"
+          class="nav-item"
+          active-class="active"
+        >
+          Request Tersimpan
+        </router-link>
+
+        <router-link
           v-if="userRole !== 'UMKM'"
           to="/freelancer/packages"
           class="nav-item"
