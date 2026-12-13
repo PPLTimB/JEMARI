@@ -14,6 +14,46 @@ import RegisterView from '../views/RegisterView.vue'
 import LoginView from '../views/LoginView.vue'
 import UmkmProfileView from '../views/UmkmProfileView.vue'
 import ShortlistView from '../views/ShortlistView.vue'
+import FreelancerRequestListView from '../views/freelancer/FreelancerRequestListView.vue'
+import FreelancerRequestDetailView from '../views/freelancer/FreelancerRequestDetailView.vue'
+import SavedRequestsView from '../views/freelancer/SavedRequestsView.vue'
+
+function getStoredToken() {
+  return (
+    localStorage.getItem('jemari_token') ||
+    localStorage.getItem('jemari_jwt_token') ||
+    localStorage.getItem('token') ||
+    localStorage.getItem('accessToken')
+  )
+}
+
+function getStoredRole() {
+  const rawUser = localStorage.getItem('user') || localStorage.getItem('jemari_user')
+  if (rawUser) {
+    try {
+      const parsed = JSON.parse(rawUser)
+      if (parsed?.role) {
+        return String(parsed.role).replace(/^ROLE_/i, '').toUpperCase()
+      }
+    } catch (_) {}
+  }
+
+  const token = getStoredToken()
+  if (!token || !token.includes('.')) return null
+
+  try {
+    const base64Url = token.split('.')[1]
+    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/')
+    const payload = JSON.parse(window.atob(base64))
+    const rawRole =
+      payload.role ||
+      (Array.isArray(payload.roles) ? payload.roles[0] : null) ||
+      (Array.isArray(payload.authorities) ? payload.authorities[0] : null)
+    return rawRole ? String(rawRole).replace(/^ROLE_/i, '').toUpperCase() : null
+  } catch (_) {
+    return null
+  }
+}
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -101,7 +141,48 @@ const router = createRouter({
       component: ShortlistView,
       meta: { requiresAuth: true, role: 'UMKM' },
     },
+    {
+      path: '/freelancer/requests',
+      name: 'freelancer-requests',
+      component: FreelancerRequestListView,
+      meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
+    {
+      path: '/freelancer/requests/:id',
+      name: 'freelancer-request-detail',
+      component: FreelancerRequestDetailView,
+      meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
+    {
+      path: '/freelancer/saved-requests',
+      name: 'freelancer-saved-requests',
+      component: SavedRequestsView,
+      meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
   ],
+})
+
+router.beforeEach((to, from, next) => {
+  if (!to.meta?.requiresAuth) {
+    next()
+    return
+  }
+
+  const token = getStoredToken()
+  if (!token) {
+    next({ path: '/login', query: { redirect: to.fullPath } })
+    return
+  }
+
+  if (to.meta.role) {
+    const role = getStoredRole()
+    if (role && role !== to.meta.role) {
+      next('/')
+      return
+    }
+  }
+
+  next()
 })
 
 export default router

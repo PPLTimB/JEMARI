@@ -16,7 +16,12 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
+
+import com.jemari.common.exception.AppException;
+import com.jemari.user.Role;
+import org.springframework.http.HttpStatus;
 
 @Service
 public class FreelancerProfileService {
@@ -66,6 +71,28 @@ public class FreelancerProfileService {
 
         FreelancerProfile saved = freelancerProfileRepository.save(profile);
         return toResponse(saved);
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<FreelancerProfile> findProfileEntityByUserId(Long userId) {
+        return freelancerProfileRepository.findByUserId(userId);
+    }
+
+    @Transactional
+    public FreelancerProfile getOrCreateProfileEntity(Long userId) {
+        return freelancerProfileRepository.findByUserId(userId)
+                .orElseGet(() -> {
+                    User user = userService.getById(userId);
+                    if (user.getRole() != Role.FREELANCER) {
+                        throw new AppException("Hanya pengguna dengan peran FREELANCER yang diizinkan", HttpStatus.FORBIDDEN);
+                    }
+                    FreelancerProfile newProfile = new FreelancerProfile();
+                    newProfile.setUser(user);
+                    String email = user.getEmail() != null ? user.getEmail().trim() : "freelancer";
+                    String name = email.contains("@") ? email.substring(0, email.indexOf('@')) : email;
+                    newProfile.setFullName(name);
+                    return freelancerProfileRepository.save(newProfile);
+                });
     }
 
     @Transactional
