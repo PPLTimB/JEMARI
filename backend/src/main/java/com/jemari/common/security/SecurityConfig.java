@@ -52,6 +52,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/freelancer/**").hasRole("FREELANCER")
                 .requestMatchers("/api/paket/**").hasRole("UMKM")
                 .requestMatchers("/api/katalog/**").hasRole("UMKM")
+                .requestMatchers("/api/projects/**").hasRole("UMKM")
                 .requestMatchers(HttpMethod.GET, "/api/kategori/**").authenticated()
                 .requestMatchers("/api/auth/me", "/api/umkm/**").authenticated()
                 .anyRequest().authenticated()
