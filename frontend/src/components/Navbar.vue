@@ -1,10 +1,10 @@
-
 <template>
   <header class="navbar">
     <div class="nav-container">
       <!-- Brand Logo -->
       <div class="brand-section">
         <router-link to="/" class="brand-logo">
+          <span class="brand-icon">🌿</span>
           <span class="logo-text">JEMARI</span>
         </router-link>
         <span class="brand-tagline">Jembatan Ekonomi Mandiri Rakyat Indonesia</span>
@@ -12,9 +12,15 @@
 
       <!-- Navigation Links -->
       <nav class="nav-links">
-        <a href="/#cara-kerja" @click="handleScroll('cara-kerja')" class="nav-item">Cara Kerja</a>
-        <a href="/#peran" @click="handleScroll('peran')" class="nav-item">Peran</a>
-        <a href="/#katalog" @click="handleScroll('katalog')" class="nav-item">Katalog</a>
+        <a href="/#cara-kerja" @click.prevent="handleScroll('cara-kerja')" class="nav-item">
+          Cara Kerja
+        </a>
+        <a href="/#peran" @click.prevent="handleScroll('peran')" class="nav-item">
+          Peran
+        </a>
+        <a href="/#katalog" @click.prevent="handleScroll('katalog')" class="nav-item">
+          Katalog
+        </a>
 
         <router-link
           v-if="userRole === 'FREELANCER'"
@@ -31,7 +37,7 @@
           class="nav-item"
           active-class="active"
         >
-          Request Tersimpan
+          Tersimpan
         </router-link>
 
         <router-link
@@ -52,6 +58,16 @@
           Request Saya
         </router-link>
 
+        <!-- Menu Pesanan Saya khusus UMKM (PBI-13) -->
+        <router-link
+          v-if="userRole === 'UMKM'"
+          to="/umkm/pesanan"
+          class="nav-item"
+          active-class="active"
+        >
+          Pesanan Saya
+        </router-link>
+
         <!-- Menu Shortlist khusus UMKM -->
         <router-link
           v-if="userRole === 'UMKM'"
@@ -59,7 +75,7 @@
           class="nav-item"
           active-class="active"
         >
-          Shortlist Saya
+          Shortlist
         </router-link>
 
         <router-link
@@ -103,11 +119,9 @@
 
         <!-- Tampil saat SUDAH login -->
         <template v-else>
-          <div class="user-badge">
-            <span class="role-pill" :class="roleBadgeClass">
-              Peran: {{ userRole }}
-            </span>
-          </div>
+          <span class="role-pill" :class="roleBadgeClass">
+            {{ userRole }}
+          </span>
           <button type="button" @click="handleLogout" class="nav-btn-logout">
             Logout
           </button>
@@ -142,9 +156,7 @@ watch(() => route.fullPath, refreshAuth)
 const userRole = computed(() => {
   void authTick.value
 
-  // 1. Cek data objek user di localStorage
   const rawUser = localStorage.getItem('user') || localStorage.getItem('jemari_user')
-
   if (rawUser) {
     try {
       const parsed = JSON.parse(rawUser)
@@ -154,7 +166,6 @@ const userRole = computed(() => {
     } catch (_) {}
   }
 
-  // 2. Decode payload JWT dari token yang tersimpan di localStorage
   const token =
     localStorage.getItem('jemari_token') ||
     localStorage.getItem('token') ||
@@ -207,51 +218,74 @@ const handleScroll = (id) => {
 
 <style scoped>
 .navbar {
-  background-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid #e5e7eb;
   position: sticky;
   top: 0;
   z-index: 50;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 10px rgba(6, 95, 70, 0.05);
 }
 
 .nav-container {
-  max-width: 1240px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 12px 20px;
+  padding: 0 24px;
+  height: 68px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  flex-wrap: wrap;
 }
 
 .brand-section {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.brand-logo:hover {
+  transform: translateY(-1px);
+}
+
+.brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #065f46 0%, #0d7a4e 100%);
+  font-size: 15px;
+  box-shadow: 0 2px 6px rgba(13, 122, 78, 0.25);
 }
 
 .logo-text {
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 800;
   letter-spacing: -0.5px;
-  color: #1d4ed8;
+  color: #065f46;
 }
 
 .brand-tagline {
-  font-size: 12px;
+  font-size: 11.5px;
   color: #6b7280;
   border-left: 1px solid #e5e7eb;
   padding-left: 12px;
   display: none;
+  white-space: nowrap;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1240px) {
   .brand-tagline {
     display: inline;
   }
@@ -261,115 +295,137 @@ const handleScroll = (id) => {
   display: flex;
   align-items: center;
   gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-links::-webkit-scrollbar {
+  display: none;
 }
 
 .nav-item {
+  position: relative;
   text-decoration: none;
   font-size: 13.5px;
   font-weight: 500;
   color: #4b5563;
-  padding: 8px 12px;
+  padding: 8px 11px;
   border-radius: 8px;
-  transition: all 0.2s ease;
+  white-space: nowrap;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
   cursor: pointer;
 }
 
 .nav-item:hover {
-  color: #1d4ed8;
-  background-color: #eff6ff;
+  color: #0d7a4e;
+  background-color: #ecfdf5;
 }
 
 .nav-item.active {
-  color: #1d4ed8;
-  background-color: #dbeafe;
-  font-weight: 600;
+  color: #065f46;
+  background-color: #d1fae5;
+  font-weight: 700;
 }
 
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .nav-btn-create {
   text-decoration: none;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
-  background-color: #2563eb;
+  background: linear-gradient(135deg, #0d7a4e 0%, #065f46 100%);
   color: #ffffff;
   padding: 8px 14px;
   border-radius: 8px;
-  transition: background-color 0.2s ease;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(13, 122, 78, 0.24);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
 }
 
 .nav-btn-create:hover {
-  background-color: #1d4ed8;
+  transform: translateY(-1.5px);
+  box-shadow: 0 5px 12px rgba(13, 122, 78, 0.34);
+  filter: brightness(1.05);
+}
+
+.nav-btn-create:active {
+  transform: translateY(0);
 }
 
 .nav-btn-login {
   text-decoration: none;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   color: #374151;
   border: 1px solid #d1d5db;
   background-color: #ffffff;
   padding: 7px 14px;
   border-radius: 8px;
-  transition: all 0.2s ease;
+  white-space: nowrap;
+  transition: all 0.18s ease;
 }
 
 .nav-btn-login:hover {
-  background-color: #f3f4f6;
-  border-color: #9ca3af;
+  background-color: #f9fafb;
+  border-color: #0d7a4e;
+  color: #0d7a4e;
+  transform: translateY(-1px);
 }
 
 .nav-btn-register {
   text-decoration: none;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
-  color: #1d4ed8;
-  border: 1px solid #93c5fd;
-  background-color: #eff6ff;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+  background-color: #ecfdf5;
   padding: 7px 14px;
   border-radius: 8px;
-  transition: all 0.2s ease;
+  white-space: nowrap;
+  transition: all 0.18s ease;
 }
 
 .nav-btn-register:hover {
-  background-color: #dbeafe;
-  border-color: #60a5fa;
+  background-color: #d1fae5;
+  border-color: #10b981;
+  transform: translateY(-1px);
 }
 
 .nav-btn-logout {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   color: #dc2626;
   border: 1px solid #fecaca;
   background-color: #fef2f2;
-  padding: 7px 13px;
+  padding: 7px 12px;
   border-radius: 8px;
+  white-space: nowrap;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
 }
 
 .nav-btn-logout:hover {
   background-color: #fee2e2;
-  border-color: #fca5a5;
-}
-
-.user-badge {
-  display: flex;
-  align-items: center;
+  border-color: #f87171;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(220, 38, 38, 0.14);
 }
 
 .role-pill {
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   background-color: #f3f4f6;
   color: #374151;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 9999px;
   border: 1px solid #e5e7eb;
+  white-space: nowrap;
 }
 
 .role-pill.role-freelancer {
@@ -381,12 +437,18 @@ const handleScroll = (id) => {
 .role-pill.role-umkm {
   background-color: #ecfdf5;
   color: #047857;
-  border-color: #a7f3d0;
+  border-color: #6ee7b7;
 }
 
 .role-pill.role-admin {
   background-color: #fef3c7;
   color: #b45309;
   border-color: #fde68a;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
 }
 </style>
