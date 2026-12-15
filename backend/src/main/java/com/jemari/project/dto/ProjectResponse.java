@@ -10,7 +10,9 @@ public class ProjectResponse {
 
     private Long id;
     private Long umkmProfileId;
+    private String umkmBusinessName;
     private Long servicePackageId;
+    private String servicePackageTitle;
     private Long applicationId;
     private BigDecimal price;
     private String notes;
@@ -24,8 +26,17 @@ public class ProjectResponse {
     public static ProjectResponse fromEntity(Project project) {
         ProjectResponse response = new ProjectResponse();
         response.setId(project.getId());
-        response.setUmkmProfileId(project.getUmkmProfile() != null ? project.getUmkmProfile().getId() : null);
-        response.setServicePackageId(project.getServicePackage() != null ? project.getServicePackage().getId() : null);
+
+        if (project.getUmkmProfile() != null) {
+            response.setUmkmProfileId(project.getUmkmProfile().getId());
+            response.setUmkmBusinessName(project.getUmkmProfile().getBusinessName());
+        }
+
+        if (project.getServicePackage() != null) {
+            response.setServicePackageId(project.getServicePackage().getId());
+            response.setServicePackageTitle(project.getServicePackage().getTitle());
+        }
+
         response.setApplicationId(project.getApplication() != null ? project.getApplication().getId() : null);
         response.setPrice(project.getPrice());
         response.setNotes(project.getNotes());
@@ -51,12 +62,28 @@ public class ProjectResponse {
         this.umkmProfileId = umkmProfileId;
     }
 
+    public String getUmkmBusinessName() {
+        return umkmBusinessName;
+    }
+
+    public void setUmkmBusinessName(String umkmBusinessName) {
+        this.umkmBusinessName = umkmBusinessName;
+    }
+
     public Long getServicePackageId() {
         return servicePackageId;
     }
 
     public void setServicePackageId(Long servicePackageId) {
         this.servicePackageId = servicePackageId;
+    }
+
+    public String getServicePackageTitle() {
+        return servicePackageTitle;
+    }
+
+    public void setServicePackageTitle(String servicePackageTitle) {
+        this.servicePackageTitle = servicePackageTitle;
     }
 
     public Long getApplicationId() {
