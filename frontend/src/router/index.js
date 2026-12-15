@@ -17,6 +17,7 @@ import ShortlistView from '../views/ShortlistView.vue'
 import FreelancerRequestListView from '../views/freelancer/FreelancerRequestListView.vue'
 import FreelancerRequestDetailView from '../views/freelancer/FreelancerRequestDetailView.vue'
 import SavedRequestsView from '../views/freelancer/SavedRequestsView.vue'
+import UmkmProjectsView from '../views/UmkmProjectsView.vue'
 
 function getStoredToken() {
   return (
@@ -158,6 +159,22 @@ const router = createRouter({
       name: 'freelancer-saved-requests',
       component: SavedRequestsView,
       meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
+    {
+      path: '/umkm/pesanan',
+      name: 'umkm-pesanan',
+      component: UmkmProjectsView,
+      meta: { requiresAuth: true, role: 'UMKM' },
+    },
+    {
+      path: '/freelancer/paket/:id/varian',
+      name: 'kelola-varian',
+      component: () => import('../views/KelolaVarianView.vue'),
+      meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
+    {
+      path: '/katalog',
+      redirect: '/#katalog',
     },
   ],
 })
