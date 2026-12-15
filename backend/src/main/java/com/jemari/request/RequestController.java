@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.security.Principal;
 import java.util.List;
 
@@ -41,8 +42,19 @@ public class RequestController {
 
     @GetMapping
     public ResponseEntity<ApiResponse<List<RequestResponse>>> getAllOpenRequests(
-            @RequestParam(required = false) String category) {
-        List<RequestResponse> list = requestService.getAllOpenRequests(category);
+            @RequestParam(required = false) String category,
+            @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) BigDecimal budgetMin,
+            @RequestParam(required = false) BigDecimal budgetMax,
+            @RequestParam(required = false) String sort) {
+        boolean hasAdvancedFilter = (keyword != null && !keyword.isBlank())
+                || budgetMin != null
+                || budgetMax != null
+                || (sort != null && !sort.isBlank());
+
+        List<RequestResponse> list = hasAdvancedFilter
+                ? requestService.searchOpenRequests(keyword, category, budgetMin, budgetMax, sort, null)
+                : requestService.getAllOpenRequests(category);
         return ResponseEntity.ok(ApiResponse.ok("Daftar request terbuka berhasil dimuat", list));
     }
 

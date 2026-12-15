@@ -2,9 +2,15 @@ package com.jemari.request;
 
 import com.jemari.common.exception.AppException;
 import com.jemari.common.exception.ResourceNotFoundException;
+import com.jemari.profile.FreelancerProfile;
+import com.jemari.profile.FreelancerProfileService;
 import com.jemari.request.dto.CreateRequestDto;
+import com.jemari.request.dto.RequestReferencePhotoResponse;
 import com.jemari.request.dto.RequestResponse;
 import com.jemari.request.dto.UpdateRequestDto;
+import com.jemari.request.entity.SavedRequest;
+import com.jemari.request.repository.SavedRequestRepository;
+import com.jemari.request.service.RequestReferencePhotoService;
 import com.jemari.umkm.UmkmProfile;
 import com.jemari.umkm.UmkmProfileRepository;
 import com.jemari.user.Role;
@@ -16,6 +22,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpStatus;
 
 import java.math.BigDecimal;
@@ -38,6 +46,15 @@ class RequestServiceTest {
 
     @Mock
     private UserRepository userRepository;
+
+    @Mock
+    private RequestReferencePhotoService requestReferencePhotoService;
+
+    @Mock
+    private FreelancerProfileService freelancerProfileService;
+
+    @Mock
+    private SavedRequestRepository savedRequestRepository;
 
     @InjectMocks
     private DefaultRequestService requestService;
@@ -300,5 +317,95 @@ class RequestServiceTest {
 
         assertFalse(testRequest.isActive());
         verify(requestRepository, times(1)).save(testRequest);
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void searchOpenRequests_Success_WithFiltersAndSavedStatus() {
+        User freelancerUser = new User();
+        freelancerUser.setId(20L);
+        FreelancerProfile freelancerProfile = new FreelancerProfile(freelancerUser, "Budi");
+        freelancerProfile.setId(200L);
+
+        SavedRequest saved = new SavedRequest(freelancerProfile, testRequest, "Cocok nih");
+        saved.setId(500L);
+
+        when(requestRepository.findAll(any(Specification.class), any(Sort.class)))
+                .thenReturn(List.of(testRequest));
+        when(freelancerProfileService.findProfileEntityByUserId(20L))
+                .thenReturn(Optional.of(freelancerProfile));
+        when(savedRequestRepository.findByFreelancerProfileIdAndRequestIdIn(200L, List.of(100L)))
+                .thenReturn(List.of(saved));
+
+        List<RequestResponse> results = requestService.searchOpenRequests(
+                "foto", "Fotografi", new BigDecimal("100000"), new BigDecimal("500000"), "deadline", 20L
+        );
+
+        assertEquals(1, results.size());
+        assertTrue(results.get(0).isSaved());
+        assertEquals(500L, results.get(0).getSavedRequestId());
+        assertEquals("Cocok nih", results.get(0).getSavedNote());
+        assertEquals("Warung Barokah", results.get(0).getUmkm().getBusinessName());
+    }
+
+    @Test
+    void searchOpenRequests_Fail_NegativeBudget() {
+        AppException ex = assertThrows(AppException.class, () ->
+                requestService.searchOpenRequests(null, null, new BigDecimal("-1000"), null, null, 20L));
+
+        assertEquals(HttpStatus.BAD_REQUEST, ex.getStatus());
+        verify(requestRepository, never()).findAll(any(Specification.class), any(Sort.class));
+    }
+
+    @Test
+    void searchOpenRequests_Fail_BudgetMinGreaterThanMax() {
+        AppException ex = assertThrows(AppException.class, () ->
+                requestService.searchOpenRequests(null, null, new BigDecimal("500000"), new BigDecimal("100000"), null, 20L));
+
+        assertEquals(HttpStatus.BAD_REQUEST, ex.getStatus());
+        verify(requestRepository, never()).findAll(any(Specification.class), any(Sort.class));
+    }
+
+    @Test
+    void getRequestDetailForFreelancer_Success_WithPhotosAndSaved() {
+        User freelancerUser = new User();
+        freelancerUser.setId(20L);
+        FreelancerProfile freelancerProfile = new FreelancerProfile(freelancerUser, "Budi");
+        freelancerProfile.setId(200L);
+
+        SavedRequest saved = new SavedRequest(freelancerProfile, testRequest, "Catatan detail");
+        saved.setId(500L);
+
+        when(requestRepository.findByIdAndActiveTrue(100L)).thenReturn(Optional.of(testRequest));
+        when(requestReferencePhotoService.getPhotos(100L)).thenReturn(List.of(
+                new RequestReferencePhotoResponse(1L, "/api/requests/100/reference-photos/file/100/ref.jpg", "ref.jpg", 1)
+        ));
+        when(freelancerProfileService.findProfileEntityByUserId(20L))
+                .thenReturn(Optional.of(freelancerProfile));
+        when(savedRequestRepository.findByFreelancerProfileIdAndRequestId(200L, 100L))
+                .thenReturn(Optional.of(saved));
+
+        RequestResponse detail = requestService.getRequestDetailForFreelancer(100L, 20L);
+
+        assertTrue(detail.isAvailable());
+        assertNull(detail.getAvailabilityMessage());
+        assertEquals(1, detail.getReferencePhotos().size());
+        assertTrue(detail.isSaved());
+        assertEquals(500L, detail.getSavedRequestId());
+        assertEquals("Catatan detail", detail.getSavedNote());
+    }
+
+    @Test
+    void getRequestDetailForFreelancer_ClosedRequest_MarksUnavailable() {
+        testRequest.setStatus(RequestStatus.CLOSED);
+        when(requestRepository.findByIdAndActiveTrue(100L)).thenReturn(Optional.of(testRequest));
+        when(requestReferencePhotoService.getPhotos(100L)).thenReturn(List.of());
+        when(freelancerProfileService.findProfileEntityByUserId(20L)).thenReturn(Optional.empty());
+
+        RequestResponse detail = requestService.getRequestDetailForFreelancer(100L, 20L);
+
+        assertFalse(detail.isAvailable());
+        assertEquals("Request tidak lagi tersedia", detail.getAvailabilityMessage());
+        assertEquals(RequestStatus.CLOSED, detail.getStatus());
     }
 }
