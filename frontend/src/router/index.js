@@ -1,4 +1,3 @@
-
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import RequestListView from '../views/RequestListView.vue'
@@ -13,10 +12,12 @@ import PortfolioView from '../views/PortfolioView.vue'
 import RegisterView from '../views/RegisterView.vue'
 import LoginView from '../views/LoginView.vue'
 import UmkmProfileView from '../views/UmkmProfileView.vue'
+import PengajuanRevisiView from '../views/revisi/PengajuanRevisiView.vue'
 import ShortlistView from '../views/ShortlistView.vue'
 import FreelancerRequestListView from '../views/freelancer/FreelancerRequestListView.vue'
 import FreelancerRequestDetailView from '../views/freelancer/FreelancerRequestDetailView.vue'
 import SavedRequestsView from '../views/freelancer/SavedRequestsView.vue'
+import UmkmProjectsView from '../views/UmkmProjectsView.vue'
 
 function getStoredToken() {
   return (
@@ -128,11 +129,18 @@ const router = createRouter({
       path: '/freelancer/paket/:id/varian',
       name: 'kelola-varian',
       component: () => import('../views/KelolaVarianView.vue'),
+      meta: { requiresAuth: true, role: 'FREELANCER' },
     },
     {
       path: '/umkm/profile',
       name: 'umkm-profile',
       component: UmkmProfileView,
+      meta: { requiresAuth: true, role: 'UMKM' },
+    },
+    {
+      path: '/umkm/pesanan/:pesananId/revisi',
+      name: 'pengajuan-revisi',
+      component: PengajuanRevisiView,
       meta: { requiresAuth: true, role: 'UMKM' },
     },
     {
@@ -158,6 +166,16 @@ const router = createRouter({
       name: 'freelancer-saved-requests',
       component: SavedRequestsView,
       meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
+    {
+      path: '/umkm/pesanan',
+      name: 'umkm-pesanan',
+      component: UmkmProjectsView,
+      meta: { requiresAuth: true, role: 'UMKM' },
+    },
+    {
+      path: '/katalog',
+      redirect: '/#katalog',
     },
   ],
 })
