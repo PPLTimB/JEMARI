@@ -13,6 +13,7 @@ import LoginView from '../views/LoginView.vue'
 import ProfileView from '../views/ProfileView.vue'
 import EditProfileView from '../views/EditProfileView.vue'
 import UmkmProfileView from '../views/UmkmProfileView.vue'
+import PengajuanRevisiView from '../views/revisi/PengajuanRevisiView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -99,6 +100,12 @@ const router = createRouter({
       path: '/umkm/profile',
       name: 'umkm-profile',
       component: UmkmProfileView,
+      meta: { requiresAuth: true, role: 'UMKM' },
+    },
+    {
+      path: '/umkm/pesanan/:pesananId/revisi',
+      name: 'pengajuan-revisi',
+      component: PengajuanRevisiView,
       meta: { requiresAuth: true, role: 'UMKM' },
     },
   ],
