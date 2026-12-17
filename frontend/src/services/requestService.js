@@ -73,8 +73,21 @@ function saveLocalStore(data) {
 }
 
 function getAuthHeader() {
-  const token = localStorage.getItem('jemari_jwt_token')
+  const token =
+    localStorage.getItem('jemari_token') ||
+    localStorage.getItem('jemari_jwt_token') ||
+    localStorage.getItem('token') ||
+    localStorage.getItem('accessToken')
   return token ? { Authorization: `Bearer ${token}` } : {}
+}
+
+function resolveApiBaseUrl() {
+  const envUrl = import.meta.env.VITE_API_BASE_URL
+  if (envUrl && typeof envUrl === 'string') {
+    const trimmed = envUrl.replace(/\/+$/, '')
+    return trimmed.endsWith('/api') ? trimmed : `${trimmed}/api`
+  }
+  return '/api'
 }
 
 export const requestService = {
@@ -259,6 +272,91 @@ export const requestService = {
     return true
   },
 
+  // ========== FREELANCER REQUEST BROWSING (PBI-17 / UC-19, UC-20) ==========
+
+  // 7. Telusuri daftar request terbuka untuk Freelancer (UC-19)
+  async getOpenRequests(params = {}) {
+    const query = new URLSearchParams()
+    if (params.keyword && String(params.keyword).trim()) {
+      query.set('keyword', String(params.keyword).trim())
+    }
+    if (params.category && String(params.category).trim() && params.category !== 'Semua') {
+      query.set('category', String(params.category).trim())
+    }
+    if (params.budgetMin !== undefined && params.budgetMin !== null && params.budgetMin !== '') {
+      query.set('budgetMin', String(params.budgetMin))
+    }
+    if (params.budgetMax !== undefined && params.budgetMax !== null && params.budgetMax !== '') {
+      query.set('budgetMax', String(params.budgetMax))
+    }
+    if (params.sort && String(params.sort).trim()) {
+      query.set('sort', String(params.sort).trim())
+    }
+
+    const qs = query.toString()
+    const base = resolveApiBaseUrl()
+    const url = `${base}/freelancer/requests${qs ? `?${qs}` : ''}`
+
+    const res = await fetch(url, {
+      method: 'GET',
+      headers: {
+        Accept: 'application/json',
+        ...getAuthHeader(),
+      },
+    })
+
+    const body = await res.json().catch(() => ({}))
+    if (!res.ok) {
+      const err = new Error(body.message || `Gagal memuat daftar request (HTTP ${res.status})`)
+      err.status = res.status
+      err.errors = body.errors || []
+      throw err
+    }
+
+    return Array.isArray(body.data) ? body.data : []
+  },
+
+  // 8. Ambil detail request terbuka untuk Freelancer (UC-20)
+  async getOpenRequestDetail(id) {
+    const base = resolveApiBaseUrl()
+    const res = await fetch(`${base}/freelancer/requests/${encodeURIComponent(id)}`, {
+      method: 'GET',
+      headers: {
+        Accept: 'application/json',
+        ...getAuthHeader(),
+      },
+    })
+
+    const body = await res.json().catch(() => ({}))
+    if (!res.ok) {
+      const err = new Error(body.message || `Gagal memuat detail request (HTTP ${res.status})`)
+      err.status = res.status
+      err.errors = body.errors || []
+      throw err
+    }
+
+    return body.data
+  },
+
+  // 9. Ambil daftar kategori aktif untuk filter
+  async getCategories() {
+    const base = resolveApiBaseUrl()
+    try {
+      const res = await fetch(`${base}/kategori`, {
+        method: 'GET',
+        headers: {
+          Accept: 'application/json',
+          ...getAuthHeader(),
+        },
+      })
+      if (!res.ok) return []
+      const body = await res.json().catch(() => ({}))
+      return Array.isArray(body.data) ? body.data : []
+    } catch {
+      return []
+    }
+  },
+
   // ========== REFERENCE PHOTOS (PBI-12) ==========
 
   // GET /api/requests/{requestId}/reference-photos
@@ -339,5 +437,23 @@ export const requestService = {
       if (err.message.includes('Gagal menghapus')) throw err
       throw new Error('Gagal menghapus foto referensi: ' + err.message)
     }
+  },
+
+    // 7. Ambil semua request terbuka untuk freelancer
+  async getAllOpenRequests(category = '') {
+    const params = category ? `?category=${encodeURIComponent(category)}` : '';
+
+    const res = await fetch(`${API_BASE}${params}`, {
+      headers: {
+        'Content-Type': 'application/json'
+      }
+    });
+
+    if (!res.ok) {
+      throw new Error('Gagal memuat daftar pekerjaan');
+    }
+
+    const body = await res.json();
+    return body.data || [];
   }
 }

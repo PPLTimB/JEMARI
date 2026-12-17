@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
@@ -59,14 +60,27 @@ public class RequestReferencePhotoController {
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping("/file/{fileName:.+}")
-    public ResponseEntity<Resource> getFile(@PathVariable Long requestId, @PathVariable String fileName) {
+    @GetMapping({"/file/{fileName:.+}", "/file/{folder}/{fileName:.+}"})
+    public ResponseEntity<Resource> getFile(
+            @PathVariable Long requestId,
+            @PathVariable(required = false) String folder,
+            @PathVariable String fileName) {
         try {
-            Path file = Paths.get(storageDir).resolve(requestId + "/" + fileName);
+            Path baseDir = Paths.get(storageDir).toAbsolutePath().normalize();
+            String relativeFolder = (folder != null && !folder.isBlank()) ? folder : String.valueOf(requestId);
+            Path file = baseDir.resolve(relativeFolder).resolve(fileName).normalize();
+            if (!file.startsWith(baseDir)) {
+                throw new RuntimeException("Lokasi file tidak valid");
+            }
             Resource resource = new UrlResource(file.toUri());
 
-            if (resource.exists() || resource.isReadable()) {
+            if (resource.exists() && resource.isReadable()) {
+                String detectedType = Files.probeContentType(file);
+                MediaType mediaType = (detectedType != null)
+                        ? MediaType.parseMediaType(detectedType)
+                        : MediaType.APPLICATION_OCTET_STREAM;
                 return ResponseEntity.ok()
+                        .contentType(mediaType)
                         .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + resource.getFilename() + "\"")
                         .body(resource);
             } else {

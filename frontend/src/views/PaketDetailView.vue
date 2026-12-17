@@ -3,6 +3,7 @@ import { ref, onMounted, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { fetchRincianBiayaUmkm } from '../api/paketVarian'
 import { formatRupiah, formatRentangDurasi } from '../utils/rupiahPaket'
+import projectService from '../services/projectService'
 import PaketGaleriPlaceholder from '../components/paket/PaketGaleriPlaceholder.vue'
 import PaketRincianBiayaCard from '../components/paket/PaketRincianBiayaCard.vue'
 
@@ -12,8 +13,83 @@ const router = useRouter()
 const paketId = computed(() => route.params.id)
 
 const loading = ref(true)
-const errorState = ref(null) // { status, message }
+const errorState = ref(null)
 const rincianBiaya = ref(null)
+
+// State Modal Pesan Paket (PBI-13)
+const showOrderModal = ref(false)
+const orderNotes = ref('')
+const submittingOrder = ref(false)
+const orderError = ref('')
+
+const userRole = computed(() => {
+  const rawUser = localStorage.getItem('user') || localStorage.getItem('jemari_user')
+  if (rawUser) {
+    try {
+      const parsed = JSON.parse(rawUser)
+      if (parsed?.role) {
+        return String(parsed.role).replace(/^ROLE_/i, '').toUpperCase()
+      }
+    } catch (_) {}
+  }
+
+  const token =
+    localStorage.getItem('jemari_token') ||
+    localStorage.getItem('jemari_jwt_token') ||
+    localStorage.getItem('token') ||
+    localStorage.getItem('accessToken')
+
+  if (!token || !token.includes('.')) return null
+
+  try {
+    const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')
+    const payload = JSON.parse(window.atob(base64))
+    const rawRole =
+      payload.role ||
+      (Array.isArray(payload.roles) ? payload.roles[0] : null) ||
+      (Array.isArray(payload.authorities) ? payload.authorities[0] : null)
+    return rawRole ? String(rawRole).replace(/^ROLE_/i, '').toUpperCase() : null
+  } catch (_) {
+    return null
+  }
+})
+
+function bukaModalPesan() {
+  const token =
+    localStorage.getItem('jemari_token') ||
+    localStorage.getItem('jemari_jwt_token') ||
+    localStorage.getItem('token') ||
+    localStorage.getItem('accessToken')
+
+  if (!token) {
+    router.push({ path: '/login', query: { redirect: route.fullPath } })
+    return
+  }
+
+  orderNotes.value = ''
+  orderError.value = ''
+  showOrderModal.value = true
+}
+
+async function submitPesanPaket() {
+  submittingOrder.value = true
+  orderError.value = ''
+
+  try {
+    await projectService.createOrder({
+      servicePackageId: Number(paketId.value),
+      notes: orderNotes.value.trim(),
+    })
+    showOrderModal.value = false
+    router.push('/umkm/pesanan')
+  } catch (err) {
+    orderError.value =
+      err.response?.data?.message ||
+      'Gagal membuat pesanan paket. Pastikan profil UMKM Anda sudah lengkap.'
+  } finally {
+    submittingOrder.value = false
+  }
+}
 
 async function muatRincianPaket() {
   loading.value = true
@@ -33,7 +109,7 @@ async function muatRincianPaket() {
 }
 
 function handleKembaliKeKatalog() {
-  router.push('/katalog').catch(() => {
+  router.push('/#katalog').catch(() => {
     router.push('/')
   })
 }
@@ -50,6 +126,7 @@ onMounted(() => {
       <button type="button" class="btn-back" @click="handleKembaliKeKatalog">← Katalog Jasa</button>
 
       <router-link
+        v-if="userRole === 'FREELANCER'"
         :to="`/freelancer/paket/${paketId}/varian`"
         class="link-mode-freelancer"
         title="Buka panel kelola varian untuk freelancer"
@@ -64,11 +141,10 @@ onMounted(() => {
       <p>Memuat rincian paket jasa...</p>
     </main>
 
-    <!-- State 2: Paket Tidak Tersedia / Error (UC-03) -->
+    <!-- State 2: Paket Tidak Tersedia / Error -->
     <main v-else-if="errorState" class="state-container error-state" role="alert">
       <div class="error-card">
         <span class="error-icon" aria-hidden="true">⚠️</span>
-        <!-- Pesan khusus jika 404 Paket Tidak Tersedia (UC-03) -->
         <h1 v-if="errorState.status === 404" class="error-title">Paket Tidak Tersedia</h1>
         <h1 v-else class="error-title">Gagal Memuat Paket</h1>
 
@@ -92,7 +168,7 @@ onMounted(() => {
       </div>
     </main>
 
-    <!-- State 3: Berhasil Memuat Rincian Paket (UC-03, FR-02) -->
+    <!-- State 3: Berhasil Memuat Rincian Paket -->
     <main v-else-if="rincianBiaya" class="content-grid">
       <!-- Kolom Kiri: Galeri Hasil Kerja Placeholder -->
       <section class="kolom-kiri" aria-label="Galeri hasil kerja">
@@ -101,7 +177,6 @@ onMounted(() => {
 
       <!-- Kolom Kanan: Rincian Info & Biaya Paket -->
       <section class="kolom-kanan" aria-label="Informasi dan rincian biaya paket">
-        <!-- Judul & Kategori Paket -->
         <header class="paket-header">
           <div class="kategori-pill">
             <span>Kategori: Jasa Digital</span>
@@ -110,7 +185,6 @@ onMounted(() => {
 
           <h1 class="paket-title">Paket Jasa Digital #{{ rincianBiaya.packageId }}</h1>
 
-          <!-- Harga Mulai Dari (Eksplisit Sesuai Mockup) -->
           <div class="harga-mulai-section">
             <span class="label-mulai">Mulai dari</span>
             <span class="harga-nominal">
@@ -119,7 +193,6 @@ onMounted(() => {
           </div>
         </header>
 
-        <!-- Kotak Ringkasan Revisi & Estimasi (2 Kolom) -->
         <div class="ringkasan-kotak-grid">
           <div class="kotak-info">
             <span class="kotak-label">Revisi</span>
@@ -141,7 +214,6 @@ onMounted(() => {
           </div>
         </div>
 
-        <!-- Syarat & Ketentuan Ringkas (Mockup Placeholder) -->
         <div class="syarat-ketentuan-box">
           <h2 class="section-heading">Syarat & Ketentuan Pengerjaan</h2>
           <ul class="syarat-list">
@@ -151,7 +223,6 @@ onMounted(() => {
           </ul>
         </div>
 
-        <!-- Baris Info Penyedia Jasa -->
         <div class="penyedia-row">
           <div class="penyedia-avatar" aria-hidden="true">👤</div>
           <div class="penyedia-info">
@@ -169,7 +240,6 @@ onMounted(() => {
           </button>
         </div>
 
-        <!-- BAGIAN UTAMA PBI-04: Rincian Biaya Transparan & Varian -->
         <section class="section-rincian">
           <PaketRincianBiayaCard
             :varian="rincianBiaya.varian"
@@ -177,28 +247,86 @@ onMounted(() => {
           />
         </section>
 
-        <!-- Tombol Aksi Transaksi (Placeholder Fase 2 Sesuai Mockup) -->
+        <!-- Tombol Aksi Pemesanan Paket (PBI-13) -->
         <div class="transaksi-actions">
           <button
-            type="button"
-            class="btn-hubungi-disabled"
-            disabled
-            title="Fitur chat dan request jasa segera hadir pada fase berikutnya"
-          >
-            💬 Hubungi via Request (Segera Hadir)
-          </button>
-
-          <button
+            v-if="userRole === 'FREELANCER'"
             type="button"
             class="btn-pesan-disabled"
             disabled
-            title="Fitur transaksi dan pembayaran DP segera hadir pada fase berikutnya"
+            title="Akun Freelancer tidak dapat memesan paket jasa"
           >
-            Pesan & Bayar DP 50% • Fase 2
+            Login sebagai UMKM untuk Memesan Paket
           </button>
+
+          <button
+            v-else
+            type="button"
+            class="btn-pesan-aktif"
+            @click="bukaModalPesan"
+          >
+            🛒 Pesan Paket Sekarang
+          </button>
+
+          <router-link
+            v-if="userRole === 'UMKM'"
+            to="/umkm/pesanan"
+            class="btn-lihat-pesanan"
+          >
+            Lihat Daftar Pesanan Saya →
+          </router-link>
         </div>
       </section>
     </main>
+
+    <!-- Modal Konfirmasi & Catatan Pemesanan Paket -->
+    <div v-if="showOrderModal" class="modal-backdrop" @click.self="showOrderModal = false">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-order-title">
+        <div class="modal-header">
+          <h2 id="modal-order-title">Pesan Paket Jasa #{{ rincianBiaya?.packageId }}</h2>
+          <button type="button" class="btn-close-modal" @click="showOrderModal = false">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="ringkasan-order-box">
+            <span>Estimasi Harga Paket</span>
+            <strong>{{ formatRupiah(rincianBiaya?.hargaMulai) }}</strong>
+          </div>
+
+          <label for="order-notes" class="form-label">
+            Catatan Tambahan untuk Freelancer <span class="optional-text">(Opsional)</span>
+          </label>
+          <textarea
+            id="order-notes"
+            v-model="orderNotes"
+            rows="4"
+            class="form-textarea"
+            placeholder="Contoh: Tolong buatkan desain logo minimalis dengan warna dominan biru..."
+          ></textarea>
+
+          <p v-if="orderError" class="alert-error">{{ orderError }}</p>
+        </div>
+
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn-action-secondary"
+            :disabled="submittingOrder"
+            @click="showOrderModal = false"
+          >
+            Batal
+          </button>
+          <button
+            type="button"
+            class="btn-action-primary"
+            :disabled="submittingOrder"
+            @click="submitPesanPaket"
+          >
+            {{ submittingOrder ? 'Memproses...' : 'Konfirmasi Pesanan' }}
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -538,19 +666,6 @@ onMounted(() => {
   margin-top: 8px;
 }
 
-.btn-hubungi-disabled {
-  width: 100%;
-  padding: 14px;
-  background-color: #f3f4f6;
-  color: #6b7280;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: not-allowed;
-  min-height: 48px;
-}
-
 .btn-pesan-disabled {
   width: 100%;
   padding: 14px;
@@ -562,5 +677,155 @@ onMounted(() => {
   font-weight: 800;
   cursor: not-allowed;
   min-height: 48px;
+}
+
+.btn-pesan-aktif {
+  width: 100%;
+  padding: 14px;
+  background-color: #7c3aed;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 48px;
+  transition: background-color 0.15s ease;
+}
+
+.btn-pesan-aktif:hover {
+  background-color: #6d28d9;
+}
+
+.btn-lihat-pesanan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 12px;
+  background-color: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.btn-lihat-pesanan:hover {
+  background-color: #e5e7eb;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(17, 24, 39, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 480px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.btn-close-modal {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ringkasan-order-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  background-color: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.ringkasan-order-box strong {
+  color: #6d28d9;
+  font-size: 16px;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.optional-text {
+  font-weight: 400;
+  color: #6b7280;
+}
+
+.form-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.form-textarea:focus {
+  outline: none;
+  border-color: #7c3aed;
+}
+
+.alert-error {
+  margin: 0;
+  padding: 10px 12px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px;
+  background-color: #f9fafb;
+  border-top: 1px solid #e5e7eb;
 }
 </style>
