@@ -13,6 +13,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -35,6 +36,7 @@ public class ProjectController {
     }
 
     @PostMapping
+    @Transactional
     public ResponseEntity<ApiResponse<ProjectResponse>> createProject(
             @Valid @RequestBody ProjectRequest request,
             Authentication authentication) {
@@ -48,6 +50,7 @@ public class ProjectController {
     }
 
     @GetMapping("/me")
+    @Transactional(readOnly = true)
     public ResponseEntity<ApiResponse<List<ProjectResponse>>> getMyProjects(Authentication authentication) {
         UmkmProfile umkmProfile = getCurrentUmkmProfile(authentication);
         List<ProjectResponse> projects = projectService.getByUmkmProfileId(umkmProfile.getId())
@@ -59,6 +62,7 @@ public class ProjectController {
     }
 
     @GetMapping("/{id}")
+    @Transactional(readOnly = true)
     public ResponseEntity<ApiResponse<ProjectResponse>> getProjectById(
             @PathVariable Long id,
             Authentication authentication) {
@@ -70,6 +74,7 @@ public class ProjectController {
     }
 
     @PatchMapping("/{id}")
+    @Transactional
     public ResponseEntity<ApiResponse<ProjectResponse>> updateNotes(
             @PathVariable Long id,
             @RequestBody Map<String, String> body,
@@ -84,6 +89,7 @@ public class ProjectController {
     }
 
     @PatchMapping("/{id}/cancel")
+    @Transactional
     public ResponseEntity<ApiResponse<ProjectResponse>> cancelProject(
             @PathVariable Long id,
             Authentication authentication) {
