@@ -67,6 +67,12 @@ public class SecurityConfig {
 
                 .requestMatchers("/api/paket/**").hasRole("UMKM")
                 .requestMatchers("/api/katalog/**").hasRole("UMKM")
+
+                // PBI-20: Daftar proyek milik Freelancer
+                .requestMatchers(HttpMethod.GET, "/api/projects/freelancer/me")
+                    .hasRole("FREELANCER")
+
+                // Endpoint proyek lainnya khusus UMKM
                 .requestMatchers("/api/projects/**").hasRole("UMKM")
                 .requestMatchers(HttpMethod.GET, "/api/kategori/**").authenticated()
                 .requestMatchers("/api/auth/me", "/api/umkm/**").authenticated()
