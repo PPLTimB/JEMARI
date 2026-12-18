@@ -17,6 +17,8 @@ public interface ProjectService {
 
     List<Project> getByUmkmProfileId(Long umkmProfileId);
 
+    List<Project> getByFreelancerId(Long freelancerId);
+
     Project updateNotes(Long projectId, String notes);
 
     Project cancel(Long projectId);
