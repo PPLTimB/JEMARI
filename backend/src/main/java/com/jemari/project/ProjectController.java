@@ -71,9 +71,6 @@ public class ProjectController {
 
     // Melihat daftar proyek milik UMKM
     @GetMapping("/me")
-    public ResponseEntity<ApiResponse<List<ProjectResponse>>> getMyProjects(
-            Authentication authentication
-    ) {
     @Transactional(readOnly = true)
     public ResponseEntity<ApiResponse<List<ProjectResponse>>> getMyProjects(Authentication authentication) {
         UmkmProfile umkmProfile = getCurrentUmkmProfile(authentication);
