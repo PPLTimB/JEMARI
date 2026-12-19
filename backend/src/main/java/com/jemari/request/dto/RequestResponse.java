@@ -14,6 +14,7 @@ public class RequestResponse {
 
     private Long id;
     private Long umkmProfileId;
+    private Long umkmUserId;
     private String businessName;
     private String title;
     private String category;
@@ -52,6 +53,9 @@ public class RequestResponse {
         dto.setId(entity.getId());
         if (entity.getUmkmProfile() != null) {
             dto.setUmkmProfileId(entity.getUmkmProfile().getId());
+            if (entity.getUmkmProfile().getUser() != null) {
+                dto.setUmkmUserId(entity.getUmkmProfile().getUser().getId());
+            }
             dto.setBusinessName(entity.getUmkmProfile().getBusinessName());
             dto.setUmkm(UmkmSummaryResponse.fromEntity(entity.getUmkmProfile()));
         }
@@ -277,5 +281,13 @@ public class RequestResponse {
 
     public void setSavedNote(String savedNote) {
         this.savedNote = savedNote;
+    }
+
+    public Long getUmkmUserId() {
+        return umkmUserId;
+    }
+
+    public void setUmkmUserId(Long umkmUserId) {
+        this.umkmUserId = umkmUserId;
     }
 }
