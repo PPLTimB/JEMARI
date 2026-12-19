@@ -11,7 +11,13 @@ export const STORAGE_TOKEN_KEY = 'jemari_auth_token'
  */
 export function getPaketToken() {
   try {
-    return localStorage.getItem(STORAGE_TOKEN_KEY)
+    return (
+      localStorage.getItem(STORAGE_TOKEN_KEY) ||
+      localStorage.getItem('jemari_token') ||
+      localStorage.getItem('jemari_jwt_token') ||
+      localStorage.getItem('token') ||
+      localStorage.getItem('accessToken')
+    )
   } catch {
     return null
   }
@@ -46,7 +52,7 @@ export function clearPaketToken() {
 
 /**
  * Mendapatkan base URL API backend.
- * Mengutamakan variabel lingkungan VITE_API_BASE_URL, default ke '' (relative/proxy) atau http://localhost:8080.
+ * Mengutamakan variabel lingkungan VITE_API_BASE_URL, default ke http://localhost:8080.
  * @returns {string}
  */
 export function getApiBaseUrl() {
@@ -63,7 +69,6 @@ export function getApiBaseUrl() {
  * @param {string} endpoint Path endpoint (mis. '/api/paket/1/rincian-biaya')
  * @param {RequestInit} [options={}] Opsi fetch bawaan
  * @returns {Promise<any>} Data hasil response (ApiResponse.data)
- * @throws {Error & { status: number, errors?: Array<{field: string, message: string}> }}
  */
 export async function httpPaketRequest(endpoint, options = {}) {
   const baseUrl = getApiBaseUrl()
@@ -72,12 +77,10 @@ export async function httpPaketRequest(endpoint, options = {}) {
   const headers = new Headers(options.headers || {})
   headers.set('Accept', 'application/json')
 
-  // Hanya set Content-Type jika bukan FormData dan ada body
   if (options.body && !(options.body instanceof FormData) && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json')
   }
 
-  // Sisipkan token jika tersedia
   const token = getPaketToken()
   if (token) {
     headers.set('Authorization', `Bearer ${token}`)
@@ -100,7 +103,6 @@ export async function httpPaketRequest(endpoint, options = {}) {
     throw error
   }
 
-  // Parse JSON response body jika ada
   let json = null
   const contentType = response.headers.get('content-type')
   if (contentType && contentType.includes('application/json')) {
@@ -132,7 +134,6 @@ export async function httpPaketRequest(endpoint, options = {}) {
     throw error
   }
 
-  // Jika response berupa ApiResponse standar ({ success: true, message: "...", data: ... })
   if (json && typeof json === 'object' && 'data' in json) {
     return json.data
   }

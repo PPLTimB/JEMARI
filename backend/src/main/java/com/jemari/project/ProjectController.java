@@ -18,6 +18,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -43,6 +44,7 @@ public class ProjectController {
 
     // Membuat proyek dari katalog (khusus UMKM)
     @PostMapping
+    @Transactional
     public ResponseEntity<ApiResponse<ProjectResponse>> createProject(
             @Valid @RequestBody ProjectRequest request,
             Authentication authentication
@@ -72,6 +74,8 @@ public class ProjectController {
     public ResponseEntity<ApiResponse<List<ProjectResponse>>> getMyProjects(
             Authentication authentication
     ) {
+    @Transactional(readOnly = true)
+    public ResponseEntity<ApiResponse<List<ProjectResponse>>> getMyProjects(Authentication authentication) {
         UmkmProfile umkmProfile = getCurrentUmkmProfile(authentication);
 
         List<ProjectResponse> projects = projectService
@@ -118,6 +122,7 @@ public class ProjectController {
 
     // Melihat detail proyek (khusus UMKM pemilik proyek)
     @GetMapping("/{id}")
+    @Transactional(readOnly = true)
     public ResponseEntity<ApiResponse<ProjectResponse>> getProjectById(
             @PathVariable Long id,
             Authentication authentication
@@ -137,6 +142,7 @@ public class ProjectController {
 
     // Memperbarui catatan proyek (khusus UMKM pemilik proyek)
     @PatchMapping("/{id}")
+    @Transactional
     public ResponseEntity<ApiResponse<ProjectResponse>> updateNotes(
             @PathVariable Long id,
             @RequestBody Map<String, String> body,
@@ -160,6 +166,7 @@ public class ProjectController {
 
     // Membatalkan proyek (khusus UMKM pemilik proyek)
     @PatchMapping("/{id}/cancel")
+    @Transactional
     public ResponseEntity<ApiResponse<ProjectResponse>> cancelProject(
             @PathVariable Long id,
             Authentication authentication
