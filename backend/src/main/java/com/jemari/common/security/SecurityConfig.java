@@ -1,3 +1,4 @@
+
 package com.jemari.common.security;
 
 import org.springframework.context.annotation.Bean;
@@ -48,10 +49,30 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/requests", "/api/requests/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/portfolios/freelancer/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/portfolios/{id:[0-9]+}").permitAll()
+
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .requestMatchers("/api/freelancer/**").hasRole("FREELANCER")
+
+                // PBI-20: Pengelolaan berkas hasil pekerjaan
+                .requestMatchers(HttpMethod.POST, "/api/projects/*/work-results")
+                    .hasRole("FREELANCER")
+                .requestMatchers(HttpMethod.GET, "/api/projects/*/work-results")
+                    .hasAnyRole("FREELANCER", "UMKM")
+                .requestMatchers(HttpMethod.GET, "/api/work-results/*/download")
+                    .hasAnyRole("FREELANCER", "UMKM")
+                .requestMatchers(HttpMethod.PUT, "/api/work-results/*")
+                    .hasRole("FREELANCER")
+                .requestMatchers(HttpMethod.DELETE, "/api/work-results/*")
+                    .hasRole("FREELANCER")
+
                 .requestMatchers("/api/paket/**").hasRole("UMKM")
                 .requestMatchers("/api/katalog/**").hasRole("UMKM")
+
+                // PBI-20: Daftar proyek milik Freelancer
+                .requestMatchers(HttpMethod.GET, "/api/projects/freelancer/me")
+                    .hasRole("FREELANCER")
+
+                // Endpoint proyek lainnya khusus UMKM
                 .requestMatchers("/api/projects/**").hasRole("UMKM")
                 .requestMatchers(HttpMethod.GET, "/api/kategori/**").authenticated()
                 .requestMatchers("/api/auth/me", "/api/umkm/**").authenticated()
@@ -66,11 +87,14 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
         configuration.setAllowedOrigins(List.of("*"));
-        configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
+        configuration.setAllowedMethods(List.of(
+                "GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"
+        ));
         configuration.setAllowedHeaders(List.of("*"));
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);
+
         return source;
     }
 
@@ -81,7 +105,8 @@ public class SecurityConfig {
 
     @Bean
     public AuthenticationManager authenticationManager(
-            AuthenticationConfiguration authenticationConfiguration) throws Exception {
+            AuthenticationConfiguration authenticationConfiguration
+    ) throws Exception {
         return authenticationConfiguration.getAuthenticationManager();
     }
 }

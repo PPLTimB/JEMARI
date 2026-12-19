@@ -49,6 +49,16 @@
           Kelola Jasa
         </router-link>
 
+        <!-- Menu Hasil Pekerjaan khusus Freelancer -->
+        <router-link
+          v-if="userRole === 'FREELANCER'"
+          to="/freelancer/work-results"
+          class="nav-item"
+          active-class="active"
+        >
+          Hasil Pekerjaan
+        </router-link>
+
         <router-link
           v-if="userRole !== 'FREELANCER'"
           to="/request-saya"
