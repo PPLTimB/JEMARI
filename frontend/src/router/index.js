@@ -17,6 +17,7 @@ import ShortlistView from '../views/ShortlistView.vue'
 import FreelancerRequestListView from '../views/freelancer/FreelancerRequestListView.vue'
 import FreelancerRequestDetailView from '../views/freelancer/FreelancerRequestDetailView.vue'
 import SavedRequestsView from '../views/freelancer/SavedRequestsView.vue'
+import WorkResultView from '../views/freelancer/WorkResultView.vue'
 import UmkmProjectsView from '../views/UmkmProjectsView.vue'
 
 function getStoredToken() {
@@ -168,6 +169,10 @@ const router = createRouter({
       meta: { requiresAuth: true, role: 'FREELANCER' },
     },
     {
+      path: '/freelancer/work-results',
+      name: 'freelancer-work-results',
+      component: WorkResultView,
+      meta: { requiresAuth: true, role: 'FREELANCER' },
       path: '/umkm/pesanan',
       name: 'umkm-pesanan',
       component: UmkmProjectsView,
