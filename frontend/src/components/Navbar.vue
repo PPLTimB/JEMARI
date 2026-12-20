@@ -60,7 +60,7 @@
         </router-link>
 
         <router-link
-          v-if="userRole !== 'FREELANCER'"
+          v-if="userRole !== 'UMKM'"
           to="/request-saya"
           class="nav-item"
           active-class="active"
@@ -95,6 +95,16 @@
           active-class="active"
         >
           Profil Usaha
+        </router-link>
+
+        <!-- Menu Kesiapan Digital khusus UMKM -->
+        <router-link
+          v-if="userRole === 'UMKM'"
+          to="/umkm/digital-readiness"
+          class="nav-item"
+          active-class="active"
+        >
+          Kesiapan Digital
         </router-link>
 
         <router-link
