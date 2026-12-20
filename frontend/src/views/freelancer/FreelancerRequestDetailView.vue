@@ -93,6 +93,13 @@
               </div>
             </div>
           </section>
+
+          <!-- Pertanyaan Klarifikasi (PBI-18 / JRI-31) -->
+          <ClarificationQuestionsSection
+            :request-id="request.id || requestId"
+            :request-status="request.status"
+            :request-owner-user-id="request.umkmUserId ?? null"
+          />
         </div>
 
         <!-- Kolom Samping: Profil Singkat UMKM + Simpan & Catatan + Ajukan Diri -->
@@ -282,6 +289,7 @@ import { useRoute } from 'vue-router'
 import { requestService } from '../../services/requestService'
 import { savedRequestService } from '../../services/savedRequestService'
 import applicationService from '../../services/applicationService'
+import ClarificationQuestionsSection from '../../components/request/ClarificationQuestionsSection.vue'
 import { formatRupiah, formatDateId, formatRemainingDays, resolveAssetUrl } from '../../utils/requestFormatters'
 
 const route = useRoute()
