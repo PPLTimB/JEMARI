@@ -19,6 +19,9 @@ import FreelancerRequestDetailView from '../views/freelancer/FreelancerRequestDe
 import SavedRequestsView from '../views/freelancer/SavedRequestsView.vue'
 import WorkResultView from '../views/freelancer/WorkResultView.vue'
 
+// JRI-35: Penilaian Kesiapan Digital UMKM
+import DigitalReadinessView from '../views/DigitalReadinessView.vue'
+
 function getStoredToken() {
   return (
     localStorage.getItem('jemari_token') ||
@@ -142,6 +145,15 @@ const router = createRouter({
       component: ShortlistView,
       meta: { requiresAuth: true, role: 'UMKM' },
     },
+
+    // JRI-35: Route Penilaian Kesiapan Digital UMKM
+    {
+      path: '/umkm/digital-readiness',
+      name: 'umkm-digital-readiness',
+      component: DigitalReadinessView,
+      meta: { requiresAuth: true, role: 'UMKM' },
+    },
+
     {
       path: '/freelancer/requests',
       name: 'freelancer-requests',
