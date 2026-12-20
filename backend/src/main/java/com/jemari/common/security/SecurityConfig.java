@@ -76,6 +76,9 @@ public class SecurityConfig {
                 .requestMatchers("/api/projects/**").hasRole("UMKM")
                 .requestMatchers(HttpMethod.GET, "/api/kategori/**").authenticated()
                 .requestMatchers("/api/auth/me", "/api/umkm/**").authenticated()
+
+                //Escrows
+                .requestMatchers("/api/escrows/**").hasRole("UMKM")
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
