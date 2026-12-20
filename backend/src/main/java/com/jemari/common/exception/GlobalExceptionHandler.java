@@ -16,8 +16,24 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import com.jemari.common.dto.ApiResponse;
 import com.jemari.common.dto.ErrorDetail;
 
-@RestControllerAdvice
-public class GlobalExceptionHandler {
+import jakarta.persistence.EntityExistsException;
+
+        @RestControllerAdvice
+        public class GlobalExceptionHandler {
+
+    @ExceptionHandler(IllegalStateException.class)
+        public ResponseEntity<ApiResponse<Void>> handleIllegalState(IllegalStateException ex) {
+         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+        .body(ApiResponse.error(ex.getMessage()));
+        }
+
+@ExceptionHandler(EntityExistsException.class)
+public ResponseEntity<ApiResponse<Void>> handleEntityExists(EntityExistsException ex) {
+    return ResponseEntity.status(HttpStatus.CONFLICT)
+            .body(ApiResponse.error(ex.getMessage()));
+}
+
+
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiResponse<Void>> handleValidationException(MethodArgumentNotValidException ex) {
