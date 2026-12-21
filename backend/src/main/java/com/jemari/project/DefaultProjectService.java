@@ -46,6 +46,11 @@ public class DefaultProjectService implements ProjectService {
     }
 
     @Override
+    public List<Project> getByFreelancerId(Long freelancerId) {
+        return projectRepository.findByServicePackageFreelancerId(freelancerId);
+    }
+
+    @Override
     public Project updateNotes(Long projectId, String notes) {
         Project project = getById(projectId);
         project.setNotes(notes);
