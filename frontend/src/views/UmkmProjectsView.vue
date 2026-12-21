@@ -1,9 +1,11 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import projectService from '../services/projectService'
+import escrowService from '../services/escrowService'
 import { formatRupiah } from '../utils/rupiahPaket'
 
 const projects = ref([])
+const escrows = ref([])
 const loading = ref(true)
 const errorMessage = ref('')
 const feedbackMessage = ref('')
@@ -17,19 +19,74 @@ const savingNotes = ref(false)
 const selectedProject = ref(null)
 const loadingDetail = ref(false)
 
+// State Modal Bayar DP 50% (PBI-14)
+const dpProject = ref(null)
+const payingDp = ref(false)
+const dpError = ref('')
+
+const escrowByProjectId = computed(() => {
+  const map = new Map()
+  for (const escrow of escrows.value) {
+    if (escrow?.projectId != null) {
+      map.set(Number(escrow.projectId), escrow)
+    }
+  }
+  return map
+})
+
+function getEscrowForProject(projectId) {
+  return escrowByProjectId.value.get(Number(projectId)) || null
+}
+
+function canPayDp(project) {
+  return project.status === 'MENUNGGU_PEMBAYARAN' && !getEscrowForProject(project.id)
+}
+
+function calculateDpAmount(price) {
+  return Math.round((Number(price || 0) * 0.5 + Number.EPSILON) * 100) / 100
+}
+
+function calculateRemainingAmount(price) {
+  const total = Number(price || 0)
+  const diff = total - calculateDpAmount(total)
+  return diff > 0 ? diff : 0
+}
+
+function formatEscrowStatus(status) {
+  const map = {
+    DITAHAN: 'Dana Ditahan',
+    DILEPAS: 'Dana Dilepas',
+    DIBATALKAN: 'DP Dibatalkan',
+  }
+  return map[status] || status || '-'
+}
+
 async function loadMyProjects() {
   loading.value = true
   errorMessage.value = ''
-  try {
-    const res = await projectService.getMyProjects()
-    const payload = res.data?.data ?? res.data
+
+  const [projectsResult, escrowsResult] = await Promise.allSettled([
+    projectService.getMyProjects(),
+    escrowService.getMyEscrows(),
+  ])
+
+  if (projectsResult.status === 'fulfilled') {
+    const payload = projectsResult.value.data?.data ?? projectsResult.value.data
     projects.value = Array.isArray(payload) ? payload : []
-  } catch (err) {
+  } else {
+    projects.value = []
     errorMessage.value =
-      err.response?.data?.message || 'Gagal memuat daftar pesanan Anda.'
-  } finally {
-    loading.value = false
+      projectsResult.reason?.response?.data?.message || 'Gagal memuat daftar pesanan Anda.'
   }
+
+  if (escrowsResult.status === 'fulfilled') {
+    const payload = escrowsResult.value.data?.data ?? escrowsResult.value.data
+    escrows.value = Array.isArray(payload) ? payload : []
+  } else {
+    escrows.value = []
+  }
+
+  loading.value = false
 }
 
 async function openDetail(id) {
@@ -42,6 +99,40 @@ async function openDetail(id) {
       err.response?.data?.message || 'Gagal memuat detail pesanan.'
   } finally {
     loadingDetail.value = false
+  }
+}
+
+function openDpModal(project) {
+  dpProject.value = project
+  dpError.value = ''
+  feedbackMessage.value = ''
+}
+
+function closeDpModal() {
+  if (payingDp.value) return
+  dpProject.value = null
+  dpError.value = ''
+}
+
+async function confirmPayDp() {
+  if (!dpProject.value) return
+  const target = dpProject.value
+  payingDp.value = true
+  dpError.value = ''
+  errorMessage.value = ''
+
+  try {
+    const res = await escrowService.payDp(target.id)
+    const created = res.data?.data ?? res.data
+    const paidNominal = created?.dpAmount ?? calculateDpAmount(target.price)
+    feedbackMessage.value = `DP sebesar ${formatRupiah(paidNominal)} untuk Order #${target.id} berhasil dibayar. Status pesanan kini Sedang Dikerjakan.`
+    dpProject.value = null
+    await loadMyProjects()
+  } catch (err) {
+    dpError.value =
+      err.response?.data?.message || 'Gagal memproses pembayaran DP 50%.'
+  } finally {
+    payingDp.value = false
   }
 }
 
@@ -117,7 +208,10 @@ onMounted(() => {
         <h1 class="page-title">Pesanan Saya</h1>
         <p class="page-subtitle">Daftar paket jasa yang Anda pesan sebagai UMKM</p>
       </div>
-      <router-link to="/#katalog" class="btn-secondary">← Kembali ke Katalog</router-link>
+      <div class="header-actions">
+        <router-link to="/umkm/escrow" class="btn-secondary">Kelola Escrow</router-link>
+        <router-link to="/#katalog" class="btn-secondary">← Kembali ke Katalog</router-link>
+      </div>
     </header>
 
     <div v-if="feedbackMessage" class="alert-success">{{ feedbackMessage }}</div>
@@ -153,6 +247,34 @@ onMounted(() => {
             <span class="meta-label">Pemesan</span>
             <span>{{ item.umkmBusinessName }}</span>
           </div>
+          <div>
+            <span class="meta-label">Nominal DP (50%)</span>
+            <strong>{{ formatRupiah(getEscrowForProject(item.id)?.dpAmount ?? calculateDpAmount(item.price)) }}</strong>
+          </div>
+        </div>
+
+        <!-- Ringkasan Status Escrow (PBI-14) -->
+        <div
+          v-if="getEscrowForProject(item.id)"
+          :class="['escrow-strip', `escrow-${getEscrowForProject(item.id).status.toLowerCase()}`]"
+        >
+          <div>
+            <strong>Escrow #{{ getEscrowForProject(item.id).id }}:</strong>
+            {{ formatEscrowStatus(getEscrowForProject(item.id).status) }}
+            <span v-if="getEscrowForProject(item.id).status === 'DIBATALKAN'" class="escrow-hint">
+              (Transaksi escrow sudah dibatalkan sehingga DP tidak dapat dibayar ulang pada pesanan ini.)
+            </span>
+          </div>
+          <router-link
+            :to="{ path: '/umkm/escrow', query: { escrowId: getEscrowForProject(item.id).id } }"
+            class="escrow-link"
+          >
+            Lihat Detail →
+          </router-link>
+        </div>
+
+        <div v-else-if="item.status === 'MENUNGGU_PEMBAYARAN'" class="escrow-strip escrow-pending">
+          <span>Bayar DP 50% melalui simulasi escrow agar pesanan mulai dikerjakan.</span>
         </div>
 
         <!-- Area Catatan (Tampilan atau Form Edit) -->
@@ -193,6 +315,23 @@ onMounted(() => {
 
         <!-- Tombol Aksi Order -->
         <div class="card-actions">
+          <button
+            v-if="canPayDp(item)"
+            type="button"
+            class="btn-primary btn-sm"
+            @click="openDpModal(item)"
+          >
+            Bayar DP 50%
+          </button>
+
+          <router-link
+            v-if="getEscrowForProject(item.id)"
+            :to="{ path: '/umkm/escrow', query: { escrowId: getEscrowForProject(item.id).id } }"
+            class="btn-secondary btn-sm"
+          >
+            Detail Escrow
+          </router-link>
+
           <button type="button" class="btn-secondary btn-sm" @click="openDetail(item.id)">
             Detail
           </button>
@@ -203,7 +342,7 @@ onMounted(() => {
             class="btn-secondary btn-sm"
             @click="startEditNotes(item)"
           >
-            ✏️ Ubah Catatan
+            Ubah Catatan
           </button>
 
           <button
@@ -235,8 +374,81 @@ onMounted(() => {
           <p><strong>Paket Jasa:</strong> {{ selectedProject.servicePackageTitle || `#${selectedProject.servicePackageId}` }}</p>
           <p><strong>UMKM:</strong> {{ selectedProject.umkmBusinessName || '-' }}</p>
           <p><strong>Harga:</strong> {{ formatRupiah(selectedProject.price) }}</p>
-          <p><strong>Status:</strong> {{ formatStatus(selectedProject.status) }}</p>
+          <p><strong>Status Pesanan:</strong> {{ formatStatus(selectedProject.status) }}</p>
+          <p v-if="getEscrowForProject(selectedProject.id)">
+            <strong>Status Escrow DP:</strong>
+            {{ formatEscrowStatus(getEscrowForProject(selectedProject.id).status) }}
+            ({{ formatRupiah(getEscrowForProject(selectedProject.id).dpAmount) }})
+          </p>
           <p><strong>Catatan:</strong> {{ selectedProject.notes || '-' }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Konfirmasi Bayar DP 50% -->
+    <div
+      v-if="dpProject"
+      class="modal-backdrop"
+      @click.self="closeDpModal"
+    >
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>Konfirmasi Bayar DP 50%</h2>
+          <button
+            type="button"
+            class="btn-close"
+            :disabled="payingDp"
+            @click="closeDpModal"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="dp-breakdown">
+            <div class="dp-row">
+              <span>Pesanan</span>
+              <strong>#{{ dpProject.id }} — {{ dpProject.servicePackageTitle || `Paket #${dpProject.servicePackageId}` }}</strong>
+            </div>
+            <div class="dp-row">
+              <span>Total Harga Paket</span>
+              <span>{{ formatRupiah(dpProject.price) }}</span>
+            </div>
+            <div class="dp-row dp-row-highlight">
+              <span>DP Dibayar Sekarang (50%)</span>
+              <strong>{{ formatRupiah(calculateDpAmount(dpProject.price)) }}</strong>
+            </div>
+            <div class="dp-row">
+              <span>Sisa Pelunasan (50%)</span>
+              <span>{{ formatRupiah(calculateRemainingAmount(dpProject.price)) }}</span>
+            </div>
+          </div>
+
+          <p class="dp-info">
+            Dana DP akan disimpan sementara dengan status <strong>Dana Ditahan</strong> pada simulasi escrow,
+            dan status pesanan otomatis berubah menjadi <strong>Sedang Dikerjakan</strong>.
+          </p>
+
+          <div v-if="dpError" class="alert-error modal-alert">{{ dpError }}</div>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn-secondary btn-sm"
+              :disabled="payingDp"
+              @click="closeDpModal"
+            >
+              Batal
+            </button>
+            <button
+              type="button"
+              class="btn-primary btn-sm"
+              :disabled="payingDp"
+              @click="confirmPayDp"
+            >
+              {{ payingDp ? 'Memproses...' : 'Konfirmasi Bayar DP' }}
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -259,6 +471,12 @@ onMounted(() => {
   gap: 16px;
   flex-wrap: wrap;
   margin-bottom: 24px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .page-title {
@@ -292,6 +510,11 @@ onMounted(() => {
   color: #b91c1c;
   border-radius: 8px;
   font-size: 14px;
+}
+
+.modal-alert {
+  margin-top: 12px;
+  margin-bottom: 0;
 }
 
 .state-box {
@@ -352,6 +575,17 @@ onMounted(() => {
   font-weight: 700;
   background-color: #ede9fe;
   color: #6d28d9;
+  white-space: nowrap;
+}
+
+.status-menunggu_pembayaran {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.status-berjalan {
+  background-color: #dbeafe;
+  color: #1e40af;
 }
 
 .status-dibatalkan {
@@ -384,6 +618,54 @@ onMounted(() => {
 .meta-price {
   color: #7c3aed;
   font-size: 16px;
+}
+
+.escrow-strip {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.escrow-pending {
+  background-color: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+}
+
+.escrow-ditahan {
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+}
+
+.escrow-dilepas {
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.escrow-dibatalkan {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+.escrow-hint {
+  margin-left: 4px;
+  font-size: 12px;
+}
+
+.escrow-link {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  white-space: nowrap;
 }
 
 .notes-section {
@@ -436,7 +718,7 @@ onMounted(() => {
   cursor: pointer;
 }
 
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
   background-color: #6d28d9;
 }
 
@@ -452,7 +734,7 @@ onMounted(() => {
   cursor: pointer;
 }
 
-.btn-secondary:hover {
+.btn-secondary:hover:not(:disabled) {
   background-color: #e5e7eb;
 }
 
@@ -467,8 +749,13 @@ onMounted(() => {
   cursor: pointer;
 }
 
-.btn-danger:hover {
+.btn-danger:hover:not(:disabled) {
   background-color: #fee2e2;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .btn-sm {
@@ -489,7 +776,7 @@ onMounted(() => {
 
 .modal-card {
   width: 100%;
-  max-width: 460px;
+  max-width: 480px;
   background: #ffffff;
   border-radius: 12px;
   overflow: hidden;
@@ -522,5 +809,45 @@ onMounted(() => {
 .detail-grid p {
   margin: 0 0 10px;
   font-size: 14px;
+}
+
+.dp-breakdown {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.dp-row-highlight {
+  padding-top: 10px;
+  border-top: 1px dashed #d1d5db;
+  color: #6d28d9;
+  font-size: 15px;
+}
+
+.dp-info {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
 }
 </style>

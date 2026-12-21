@@ -19,6 +19,7 @@ import FreelancerRequestDetailView from '../views/freelancer/FreelancerRequestDe
 import SavedRequestsView from '../views/freelancer/SavedRequestsView.vue'
 import WorkResultView from '../views/freelancer/WorkResultView.vue'
 import UmkmProjectsView from '../views/UmkmProjectsView.vue'
+import UmkmEscrowView from '../views/UmkmEscrowView.vue'
 
 // JRI-35: Penilaian Kesiapan Digital UMKM
 import DigitalReadinessView from '../views/DigitalReadinessView.vue'
@@ -205,6 +206,24 @@ const router = createRouter({
     {
       path: '/katalog',
       redirect: '/#katalog',
+    },
+    {
+      path: '/freelancer/work-results',
+      name: 'freelancer-work-results',
+      component: WorkResultView,
+      meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
+    {
+      path: '/umkm/pesanan',
+      name: 'umkm-pesanan',
+      component: UmkmProjectsView,
+      meta: { requiresAuth: true, role: 'UMKM' },
+    },
+    {
+      path: '/umkm/escrow',
+      name: 'umkm-escrow',
+      component: UmkmEscrowView,
+      meta: { requiresAuth: true, role: 'UMKM' },
     },
   ],
 })
