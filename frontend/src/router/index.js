@@ -191,6 +191,18 @@ const router = createRouter({
       meta: { requiresAuth: true, role: 'UMKM' },
     },
     {
+      path: '/umkm/pesanan/:projectId/ulasan',
+      name: 'ulasan-proyek',
+      component: () => import('../views/ulasan/UlasanProyekView.vue'),
+      meta: { requiresAuth: true, role: 'UMKM' },
+    },
+    {
+      path: '/freelancer/:freelancerProfileId/ulasan',
+      name: 'freelancer-ulasan',
+      component: () => import('../views/ulasan/FreelancerUlasanView.vue'),
+      meta: { requiresAuth: true },
+    },
+    {
       path: '/katalog',
       redirect: '/#katalog',
     },
