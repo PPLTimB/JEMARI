@@ -221,6 +221,13 @@
           </p>
         </div>
 
+        <!-- Pertanyaan Klarifikasi (PBI-18 / JRI-31) -->
+        <ClarificationQuestionsSection
+          :request-id="request.id || requestId"
+          :request-status="request.status"
+          :request-owner-user-id="request.umkmUserId ?? null"
+        />
+
       </div>
     </div>
   </div>
@@ -231,6 +238,7 @@ import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { requestService } from '../services/requestService'
 import { shortlistService } from '../services/shortlistService'
+import ClarificationQuestionsSection from '../components/request/ClarificationQuestionsSection.vue'
 
 const route = useRoute()
 const requestId = route.params.id
