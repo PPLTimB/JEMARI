@@ -131,6 +131,28 @@ class RequestControllerTest {
     }
 
     @Test
+    void getAllOpenRequests_WithAdvancedFilters_Success() throws Exception {
+        when(requestService.searchOpenRequests(
+                eq("logo"),
+                eq("Desain Grafis"),
+                eq(new BigDecimal("100000")),
+                eq(new BigDecimal("300000")),
+                eq("budget_asc"),
+                isNull()
+        )).thenReturn(List.of(sampleResponse));
+
+        mockMvc.perform(get("/api/requests")
+                        .param("keyword", "logo")
+                        .param("category", "Desain Grafis")
+                        .param("budgetMin", "100000")
+                        .param("budgetMax", "300000")
+                        .param("sort", "budget_asc"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.success").value(true))
+                .andExpect(jsonPath("$.data[0].title").value("Desain Logo Warung"));
+    }
+
+    @Test
     void getRequestById_Success() throws Exception {
         when(requestService.getRequestById(1L))
                 .thenReturn(sampleResponse);

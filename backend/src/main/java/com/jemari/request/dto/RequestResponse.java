@@ -7,11 +7,14 @@ import com.jemari.request.ServiceRequest;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public class RequestResponse {
 
     private Long id;
     private Long umkmProfileId;
+    private Long umkmUserId;
     private String businessName;
     private String title;
     private String category;
@@ -33,6 +36,15 @@ public class RequestResponse {
     private String deskripsi;
     private BigDecimal harga;
 
+    // PBI 17: Info ringkas UMKM, foto referensi, ketersediaan, dan status simpanan Freelancer
+    private UmkmSummaryResponse umkm;
+    private List<RequestReferencePhotoResponse> referencePhotos = new ArrayList<>();
+    private boolean available;
+    private String availabilityMessage;
+    private boolean saved;
+    private Long savedRequestId;
+    private String savedNote;
+
     public RequestResponse() {
     }
 
@@ -41,7 +53,11 @@ public class RequestResponse {
         dto.setId(entity.getId());
         if (entity.getUmkmProfile() != null) {
             dto.setUmkmProfileId(entity.getUmkmProfile().getId());
+            if (entity.getUmkmProfile().getUser() != null) {
+                dto.setUmkmUserId(entity.getUmkmProfile().getUser().getId());
+            }
             dto.setBusinessName(entity.getUmkmProfile().getBusinessName());
+            dto.setUmkm(UmkmSummaryResponse.fromEntity(entity.getUmkmProfile()));
         }
         dto.setTitle(entity.getTitle());
         dto.setCategory(entity.getCategory());
@@ -51,6 +67,9 @@ public class RequestResponse {
         dto.setStatus(entity.getStatus());
         dto.setStatusLabel(resolveStatusLabel(entity.getStatus()));
         dto.setActive(entity.isActive());
+        boolean isOpen = entity.isActive() && entity.getStatus() == RequestStatus.OPEN;
+        dto.setAvailable(isOpen);
+        dto.setAvailabilityMessage(isOpen ? null : "Request tidak lagi tersedia");
         dto.setCreatedAt(entity.getCreatedAt());
         dto.setUpdatedAt(entity.getUpdatedAt());
 
@@ -206,5 +225,69 @@ public class RequestResponse {
 
     public void setHarga(BigDecimal harga) {
         this.harga = harga;
+    }
+
+    public UmkmSummaryResponse getUmkm() {
+        return umkm;
+    }
+
+    public void setUmkm(UmkmSummaryResponse umkm) {
+        this.umkm = umkm;
+    }
+
+    public List<RequestReferencePhotoResponse> getReferencePhotos() {
+        return referencePhotos;
+    }
+
+    public void setReferencePhotos(List<RequestReferencePhotoResponse> referencePhotos) {
+        this.referencePhotos = referencePhotos != null ? referencePhotos : new ArrayList<>();
+    }
+
+    public boolean isAvailable() {
+        return available;
+    }
+
+    public void setAvailable(boolean available) {
+        this.available = available;
+    }
+
+    public String getAvailabilityMessage() {
+        return availabilityMessage;
+    }
+
+    public void setAvailabilityMessage(String availabilityMessage) {
+        this.availabilityMessage = availabilityMessage;
+    }
+
+    public boolean isSaved() {
+        return saved;
+    }
+
+    public void setSaved(boolean saved) {
+        this.saved = saved;
+    }
+
+    public Long getSavedRequestId() {
+        return savedRequestId;
+    }
+
+    public void setSavedRequestId(Long savedRequestId) {
+        this.savedRequestId = savedRequestId;
+    }
+
+    public String getSavedNote() {
+        return savedNote;
+    }
+
+    public void setSavedNote(String savedNote) {
+        this.savedNote = savedNote;
+    }
+
+    public Long getUmkmUserId() {
+        return umkmUserId;
+    }
+
+    public void setUmkmUserId(Long umkmUserId) {
+        this.umkmUserId = umkmUserId;
     }
 }

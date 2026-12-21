@@ -1,23 +1,39 @@
 package com.jemari.request;
 
+import com.jemari.common.dto.ErrorDetail;
 import com.jemari.common.exception.AppException;
 import com.jemari.common.exception.ResourceNotFoundException;
+import com.jemari.profile.FreelancerProfile;
+import com.jemari.profile.FreelancerProfileService;
 import com.jemari.request.dto.CreateRequestDto;
+import com.jemari.request.dto.RequestReferencePhotoResponse;
 import com.jemari.request.dto.RequestResponse;
 import com.jemari.request.dto.UpdateRequestDto;
+import com.jemari.request.entity.SavedRequest;
+import com.jemari.request.repository.SavedRequestRepository;
+import com.jemari.request.service.RequestReferencePhotoService;
 import com.jemari.umkm.UmkmProfile;
 import com.jemari.umkm.UmkmProfileRepository;
 import com.jemari.user.Role;
 import com.jemari.user.User;
 import com.jemari.user.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -26,13 +42,29 @@ public class DefaultRequestService implements RequestService {
     private final RequestRepository requestRepository;
     private final UmkmProfileRepository umkmProfileRepository;
     private final UserRepository userRepository;
+    private final RequestReferencePhotoService requestReferencePhotoService;
+    private final FreelancerProfileService freelancerProfileService;
+    private final SavedRequestRepository savedRequestRepository;
 
     public DefaultRequestService(RequestRepository requestRepository,
                                  UmkmProfileRepository umkmProfileRepository,
                                  UserRepository userRepository) {
+        this(requestRepository, umkmProfileRepository, userRepository, null, null, null);
+    }
+
+    @Autowired
+    public DefaultRequestService(RequestRepository requestRepository,
+                                 UmkmProfileRepository umkmProfileRepository,
+                                 UserRepository userRepository,
+                                 RequestReferencePhotoService requestReferencePhotoService,
+                                 FreelancerProfileService freelancerProfileService,
+                                 SavedRequestRepository savedRequestRepository) {
         this.requestRepository = requestRepository;
         this.umkmProfileRepository = umkmProfileRepository;
         this.userRepository = userRepository;
+        this.requestReferencePhotoService = requestReferencePhotoService;
+        this.freelancerProfileService = freelancerProfileService;
+        this.savedRequestRepository = savedRequestRepository;
     }
 
     @Override
@@ -104,9 +136,68 @@ public class DefaultRequestService implements RequestService {
 
     @Override
     @Transactional(readOnly = true)
+    public List<RequestResponse> searchOpenRequests(String keyword,
+                                                    String category,
+                                                    BigDecimal budgetMin,
+                                                    BigDecimal budgetMax,
+                                                    String sort,
+                                                    Long viewerUserId) {
+        validateBudgetRange(budgetMin, budgetMax);
+
+        Specification<ServiceRequest> spec = RequestSpecifications.openRequestsFilter(
+                keyword, category, budgetMin, budgetMax
+        );
+        Sort sortOrder = resolveSortOrder(sort);
+
+        List<ServiceRequest> requests = requestRepository.findAll(spec, sortOrder);
+        if (requests.isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        Map<Long, SavedRequest> savedByRequestId = resolveSavedMapForUser(
+                viewerUserId,
+                requests.stream().map(ServiceRequest::getId).toList()
+        );
+
+        return requests.stream()
+                .map(req -> {
+                    RequestResponse dto = RequestResponse.fromEntity(req);
+                    applySavedInfo(dto, savedByRequestId.get(req.getId()));
+                    return dto;
+                })
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public RequestResponse getRequestById(Long id) {
         ServiceRequest request = getActiveRequestById(id);
-        return RequestResponse.fromEntity(request);
+        RequestResponse dto = RequestResponse.fromEntity(request);
+        enrichWithReferencePhotos(dto, id);
+        return dto;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public RequestResponse getRequestDetailForFreelancer(Long id, Long viewerUserId) {
+        ServiceRequest request = getActiveRequestById(id);
+        RequestResponse dto = RequestResponse.fromEntity(request);
+        enrichWithReferencePhotos(dto, id);
+
+        if (viewerUserId != null && freelancerProfileService != null && savedRequestRepository != null) {
+            Optional<FreelancerProfile> profileOpt = freelancerProfileService.findProfileEntityByUserId(viewerUserId);
+            if (profileOpt.isPresent()) {
+                savedRequestRepository.findByFreelancerProfileIdAndRequestId(profileOpt.get().getId(), id)
+                        .ifPresent(saved -> applySavedInfo(dto, saved));
+            }
+        }
+        return dto;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public ServiceRequest getActiveRequestEntityById(Long id) {
+        return getActiveRequestById(id);
     }
 
     @Override
@@ -193,5 +284,67 @@ public class DefaultRequestService implements RequestService {
                 !request.getUmkmProfile().getUser().getId().equals(user.getId())) {
             throw new AppException("Anda tidak memiliki hak akses untuk mengelola request ini", HttpStatus.FORBIDDEN);
         }
+    }
+
+    private void validateBudgetRange(BigDecimal budgetMin, BigDecimal budgetMax) {
+        List<ErrorDetail> errors = new ArrayList<>();
+        if (budgetMin != null && budgetMin.compareTo(BigDecimal.ZERO) < 0) {
+            errors.add(new ErrorDetail("budgetMin", "Budget minimum tidak boleh bernilai negatif"));
+        }
+        if (budgetMax != null && budgetMax.compareTo(BigDecimal.ZERO) < 0) {
+            errors.add(new ErrorDetail("budgetMax", "Budget maksimum tidak boleh bernilai negatif"));
+        }
+        if (budgetMin != null && budgetMax != null && budgetMin.compareTo(budgetMax) > 0) {
+            errors.add(new ErrorDetail("budgetMin", "Budget minimum tidak boleh lebih besar dari budget maksimum"));
+        }
+        if (!errors.isEmpty()) {
+            throw new AppException("Validasi filter anggaran gagal", HttpStatus.BAD_REQUEST, errors);
+        }
+    }
+
+    private Sort resolveSortOrder(String sortParam) {
+        if (!StringUtils.hasText(sortParam)) {
+            return Sort.by(Sort.Direction.DESC, "createdAt").and(Sort.by(Sort.Direction.DESC, "id"));
+        }
+        return switch (sortParam.trim().toLowerCase()) {
+            case "deadline", "tenggat" ->
+                    Sort.by(Sort.Direction.ASC, "deadline").and(Sort.by(Sort.Direction.DESC, "createdAt"));
+            case "budget_asc", "termurah", "harga_asc" ->
+                    Sort.by(Sort.Direction.ASC, "budget").and(Sort.by(Sort.Direction.DESC, "createdAt"));
+            case "budget_desc", "termahal", "harga_desc" ->
+                    Sort.by(Sort.Direction.DESC, "budget").and(Sort.by(Sort.Direction.DESC, "createdAt"));
+            default ->
+                    Sort.by(Sort.Direction.DESC, "createdAt").and(Sort.by(Sort.Direction.DESC, "id"));
+        };
+    }
+
+    private Map<Long, SavedRequest> resolveSavedMapForUser(Long viewerUserId, List<Long> requestIds) {
+        if (viewerUserId == null || requestIds.isEmpty()
+                || freelancerProfileService == null || savedRequestRepository == null) {
+            return Collections.emptyMap();
+        }
+        Optional<FreelancerProfile> profileOpt = freelancerProfileService.findProfileEntityByUserId(viewerUserId);
+        if (profileOpt.isEmpty()) {
+            return Collections.emptyMap();
+        }
+        return savedRequestRepository.findByFreelancerProfileIdAndRequestIdIn(profileOpt.get().getId(), requestIds)
+                .stream()
+                .collect(Collectors.toMap(sr -> sr.getRequest().getId(), Function.identity(), (a, b) -> a));
+    }
+
+    private void applySavedInfo(RequestResponse dto, SavedRequest saved) {
+        if (saved != null) {
+            dto.setSaved(true);
+            dto.setSavedRequestId(saved.getId());
+            dto.setSavedNote(saved.getNote());
+        }
+    }
+
+    private void enrichWithReferencePhotos(RequestResponse dto, Long requestId) {
+        if (requestReferencePhotoService == null) {
+            return;
+        }
+        List<RequestReferencePhotoResponse> photos = requestReferencePhotoService.getPhotos(requestId);
+        dto.setReferencePhotos(photos);
     }
 }
