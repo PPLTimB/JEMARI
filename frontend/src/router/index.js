@@ -13,6 +13,63 @@ import RegisterView from '../views/RegisterView.vue'
 import LoginView from '../views/LoginView.vue'
 import UmkmProfileView from '../views/UmkmProfileView.vue'
 import ShortlistView from '../views/ShortlistView.vue'
+import RequestBrowseView from '../views/freelancer/RequestBrowseView.vue'
+import ApplicationFormView from '../views/freelancer/ApplicationFormView.vue'
+import MyApplicationsView from '../views/freelancer/MyApplicationsView.vue'
+
+const getAuthToken = () =>
+  localStorage.getItem('jemari_token') ||
+  localStorage.getItem('jemari_jwt_token') ||
+  localStorage.getItem('token') ||
+  localStorage.getItem('accessToken')
+
+const normalizeRole = (role) =>
+  String(role).replace(/^ROLE_/i, '').toUpperCase()
+
+const getCurrentRole = () => {
+  const rawUser = localStorage.getItem('user') || localStorage.getItem('jemari_user')
+
+  if (rawUser) {
+    try {
+      const user = JSON.parse(rawUser)
+      if (user?.role) return normalizeRole(user.role)
+    } catch {
+      // Fall through to the other stored role sources.
+    }
+  }
+
+  const storedRole = localStorage.getItem('userRole') || localStorage.getItem('role')
+  if (storedRole) return normalizeRole(storedRole)
+
+  const token = getAuthToken()
+  if (!token) return null
+
+  try {
+    const base64Url = token.split('.')[1]
+    if (!base64Url) return null
+
+    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/')
+    const payload = JSON.parse(window.atob(base64))
+    const role =
+      payload.role ||
+      (Array.isArray(payload.roles) ? payload.roles[0] : null) ||
+      (Array.isArray(payload.authorities) ? payload.authorities[0] : null)
+
+    return role ? normalizeRole(role) : null
+  } catch {
+    return null
+  }
+}
+
+const requireFreelancer = (to) => {
+  if (!getAuthToken()) {
+    return { name: 'login', query: { redirect: to.fullPath } }
+  }
+
+  if (getCurrentRole() !== 'FREELANCER') {
+    return { name: 'home' }
+  }
+}
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -69,6 +126,27 @@ const router = createRouter({
       component: ServicePackagesView,
     },
     {
+      path: '/freelancer/requests',
+      name: 'freelancer-requests',
+      component: RequestBrowseView,
+      beforeEnter: requireFreelancer,
+      meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
+    {
+      path: '/freelancer/requests/:id/apply',
+      name: 'freelancer-application-create',
+      component: ApplicationFormView,
+      beforeEnter: requireFreelancer,
+      meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
+    {
+      path: '/freelancer/applications',
+      name: 'freelancer-applications',
+      component: MyApplicationsView,
+      beforeEnter: requireFreelancer,
+      meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
+    {
       path: '/revision-terms',
       name: 'revision-terms',
       component: RevisionTermsView,
@@ -93,6 +171,30 @@ const router = createRouter({
       path: '/umkm/shortlist',
       name: 'umkm-shortlist',
       component: ShortlistView,
+      meta: { requiresAuth: true, role: 'UMKM' },
+    },
+    {
+      path: '/freelancer/projects',
+      name: 'freelancer-projects',
+      component: () => import('../views/freelancer/FreelancerProjectsView.vue'),
+      meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
+    {
+      path: '/freelancer/projects/:id',
+      name: 'freelancer-project-progress',
+      component: () => import('../views/ProjectProgressView.vue'),
+      meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
+    {
+      path: '/umkm/projects',
+      name: 'umkm-projects',
+      component: () => import('../views/UmkmProjectsView.vue'),
+      meta: { requiresAuth: true, role: 'UMKM' },
+    },
+    {
+      path: '/umkm/projects/:id',
+      name: 'umkm-project-progress',
+      component: () => import('../views/ProjectProgressView.vue'),
       meta: { requiresAuth: true, role: 'UMKM' },
     },
   ],
