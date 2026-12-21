@@ -1,4 +1,3 @@
-
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import RequestListView from '../views/RequestListView.vue'
@@ -7,67 +6,60 @@ import RequestDetail from '../views/RequestDetail.vue'
 import PortfolioCard from '../views/PortfolioCard.vue'
 import FreelancerProfileView from '../views/FreelancerProfileView.vue'
 import ServicePackagesView from '../views/freelancer/ServicePackagesView.vue'
+import PaidAddonsView from '../views/freelancer/PaidAddonsView.vue'
 import RevisionTermsView from '../views/RevisionTermsView.vue'
 import PortfolioView from '../views/PortfolioView.vue'
 import RegisterView from '../views/RegisterView.vue'
 import LoginView from '../views/LoginView.vue'
 import UmkmProfileView from '../views/UmkmProfileView.vue'
+import PengajuanRevisiView from '../views/revisi/PengajuanRevisiView.vue'
 import ShortlistView from '../views/ShortlistView.vue'
-import RequestBrowseView from '../views/freelancer/RequestBrowseView.vue'
 import ApplicationFormView from '../views/freelancer/ApplicationFormView.vue'
 import MyApplicationsView from '../views/freelancer/MyApplicationsView.vue'
+import FreelancerRequestListView from '../views/freelancer/FreelancerRequestListView.vue'
+import FreelancerRequestDetailView from '../views/freelancer/FreelancerRequestDetailView.vue'
+import SavedRequestsView from '../views/freelancer/SavedRequestsView.vue'
+import WorkResultView from '../views/freelancer/WorkResultView.vue'
+import UmkmProjectsView from '../views/UmkmProjectsView.vue'
+import UmkmEscrowView from '../views/UmkmEscrowView.vue'
 
-const getAuthToken = () =>
-  localStorage.getItem('jemari_token') ||
-  localStorage.getItem('jemari_jwt_token') ||
-  localStorage.getItem('token') ||
-  localStorage.getItem('accessToken')
+// JRI-35: Penilaian Kesiapan Digital UMKM
+import DigitalReadinessView from '../views/DigitalReadinessView.vue'
 
-const normalizeRole = (role) =>
-  String(role).replace(/^ROLE_/i, '').toUpperCase()
+function getStoredToken() {
+  return (
+    localStorage.getItem('jemari_token') ||
+    localStorage.getItem('jemari_jwt_token') ||
+    localStorage.getItem('token') ||
+    localStorage.getItem('accessToken')
+  )
+}
 
-const getCurrentRole = () => {
+function getStoredRole() {
   const rawUser = localStorage.getItem('user') || localStorage.getItem('jemari_user')
-
   if (rawUser) {
     try {
-      const user = JSON.parse(rawUser)
-      if (user?.role) return normalizeRole(user.role)
-    } catch {
-      // Fall through to the other stored role sources.
-    }
+      const parsed = JSON.parse(rawUser)
+      if (parsed?.role) {
+        return String(parsed.role).replace(/^ROLE_/i, '').toUpperCase()
+      }
+    } catch (_) {}
   }
 
-  const storedRole = localStorage.getItem('userRole') || localStorage.getItem('role')
-  if (storedRole) return normalizeRole(storedRole)
-
-  const token = getAuthToken()
-  if (!token) return null
+  const token = getStoredToken()
+  if (!token || !token.includes('.')) return null
 
   try {
     const base64Url = token.split('.')[1]
-    if (!base64Url) return null
-
     const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/')
     const payload = JSON.parse(window.atob(base64))
-    const role =
+    const rawRole =
       payload.role ||
       (Array.isArray(payload.roles) ? payload.roles[0] : null) ||
       (Array.isArray(payload.authorities) ? payload.authorities[0] : null)
-
-    return role ? normalizeRole(role) : null
-  } catch {
+    return rawRole ? String(rawRole).replace(/^ROLE_/i, '').toUpperCase() : null
+  } catch (_) {
     return null
-  }
-}
-
-const requireFreelancer = (to) => {
-  if (!getAuthToken()) {
-    return { name: 'login', query: { redirect: to.fullPath } }
-  }
-
-  if (getCurrentRole() !== 'FREELANCER') {
-    return { name: 'home' }
   }
 }
 
@@ -126,25 +118,9 @@ const router = createRouter({
       component: ServicePackagesView,
     },
     {
-      path: '/freelancer/requests',
-      name: 'freelancer-requests',
-      component: RequestBrowseView,
-      beforeEnter: requireFreelancer,
-      meta: { requiresAuth: true, role: 'FREELANCER' },
-    },
-    {
-      path: '/freelancer/requests/:id/apply',
-      name: 'freelancer-application-create',
-      component: ApplicationFormView,
-      beforeEnter: requireFreelancer,
-      meta: { requiresAuth: true, role: 'FREELANCER' },
-    },
-    {
-      path: '/freelancer/applications',
-      name: 'freelancer-applications',
-      component: MyApplicationsView,
-      beforeEnter: requireFreelancer,
-      meta: { requiresAuth: true, role: 'FREELANCER' },
+      path: '/freelancer/paid-addons',
+      name: 'freelancer-paid-addons',
+      component: PaidAddonsView,
     },
     {
       path: '/revision-terms',
@@ -160,6 +136,7 @@ const router = createRouter({
       path: '/freelancer/paket/:id/varian',
       name: 'kelola-varian',
       component: () => import('../views/KelolaVarianView.vue'),
+      meta: { requiresAuth: true, role: 'FREELANCER' },
     },
     {
       path: '/umkm/profile',
@@ -168,36 +145,113 @@ const router = createRouter({
       meta: { requiresAuth: true, role: 'UMKM' },
     },
     {
+      path: '/umkm/pesanan/:pesananId/revisi',
+      name: 'pengajuan-revisi',
+      component: PengajuanRevisiView,
+      meta: { requiresAuth: true, role: 'UMKM' },
+    },
+    {
       path: '/umkm/shortlist',
       name: 'umkm-shortlist',
       component: ShortlistView,
       meta: { requiresAuth: true, role: 'UMKM' },
     },
+    // JRI-35: Route Penilaian Kesiapan Digital UMKM
     {
-      path: '/freelancer/projects',
-      name: 'freelancer-projects',
-      component: () => import('../views/freelancer/FreelancerProjectsView.vue'),
+      path: '/umkm/digital-readiness',
+      name: 'umkm-digital-readiness',
+      component: DigitalReadinessView,
+      meta: { requiresAuth: true, role: 'UMKM' },
+    },
+
+    {
+      path: '/freelancer/requests',
+      name: 'freelancer-requests',
+      component: FreelancerRequestListView,
       meta: { requiresAuth: true, role: 'FREELANCER' },
     },
     {
-      path: '/freelancer/projects/:id',
-      name: 'freelancer-project-progress',
-      component: () => import('../views/ProjectProgressView.vue'),
+      path: '/freelancer/requests/:id/apply',
+      name: 'freelancer-application-create',
+      component: ApplicationFormView,
       meta: { requiresAuth: true, role: 'FREELANCER' },
     },
     {
-      path: '/umkm/projects',
-      name: 'umkm-projects',
-      component: () => import('../views/UmkmProjectsView.vue'),
+      path: '/freelancer/requests/:id',
+      name: 'freelancer-request-detail',
+      component: FreelancerRequestDetailView,
+      meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
+    {
+      path: '/freelancer/applications',
+      name: 'freelancer-applications',
+      component: MyApplicationsView,
+      meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
+    {
+      path: '/freelancer/saved-requests',
+      name: 'freelancer-saved-requests',
+      component: SavedRequestsView,
+      meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
+    {
+      path: '/umkm/pesanan/:projectId/ulasan',
+      name: 'ulasan-proyek',
+      component: () => import('../views/ulasan/UlasanProyekView.vue'),
       meta: { requiresAuth: true, role: 'UMKM' },
     },
     {
-      path: '/umkm/projects/:id',
-      name: 'umkm-project-progress',
-      component: () => import('../views/ProjectProgressView.vue'),
+      path: '/freelancer/:freelancerProfileId/ulasan',
+      name: 'freelancer-ulasan',
+      component: () => import('../views/ulasan/FreelancerUlasanView.vue'),
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/katalog',
+      redirect: '/#katalog',
+    },
+    {
+      path: '/freelancer/work-results',
+      name: 'freelancer-work-results',
+      component: WorkResultView,
+      meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
+    {
+      path: '/umkm/pesanan',
+      name: 'umkm-pesanan',
+      component: UmkmProjectsView,
+      meta: { requiresAuth: true, role: 'UMKM' },
+    },
+    {
+      path: '/umkm/escrow',
+      name: 'umkm-escrow',
+      component: UmkmEscrowView,
       meta: { requiresAuth: true, role: 'UMKM' },
     },
   ],
+})
+
+router.beforeEach((to, from, next) => {
+  if (!to.meta?.requiresAuth) {
+    next()
+    return
+  }
+
+  const token = getStoredToken()
+  if (!token) {
+    next({ path: '/login', query: { redirect: to.fullPath } })
+    return
+  }
+
+  if (to.meta.role) {
+    const role = getStoredRole()
+    if (role && role !== to.meta.role) {
+      next('/')
+      return
+    }
+  }
+
+  next()
 })
 
 export default router

@@ -3,6 +3,7 @@ package com.jemari.project;
 import com.jemari.application.Application;
 import com.jemari.servicepackage.entity.ServicePackage;
 import com.jemari.umkm.UmkmProfile;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -16,6 +17,8 @@ public interface ProjectService {
     Project getById(Long projectId);
 
     List<Project> getByUmkmProfileId(Long umkmProfileId);
+
+    List<Project> getByFreelancerId(Long freelancerId);
 
     Project updateNotes(Long projectId, String notes);
 

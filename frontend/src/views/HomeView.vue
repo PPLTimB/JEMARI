@@ -1,6 +1,9 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue';
+import { useRouter } from 'vue-router';
 import servicePackageService from '../services/servicePackageService';
+
+const router = useRouter();
 
 // State Katalog & Filter
 const selectedCategory = ref('Semua');
@@ -32,8 +35,8 @@ const showcaseTiles = [
     title: 'Desainer & Kreator Visual',
     tag: 'Adobe & Figma',
     emoji: '🎨',
-    bg: 'linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%)',
-    accent: '#1e40af'
+    bg: 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)',
+    accent: '#065f46'
   },
   {
     title: 'Fotografi Produk & Menu',
@@ -153,10 +156,21 @@ const displayedPackages = computed(() => {
 });
 
 const handleDummyClick = (roleLabel) => {
-  dummyNotice.value = `Tombol "${roleLabel}" adalah mode pratinjau (dummy). Gunakan menu Katalog atau Kelola Jasa untuk pengujian fitur aktif.`;
+  dummyNotice.value = `Tombol "${roleLabel}" adalah mode pratinjau. Gunakan menu Katalog atau Kelola Jasa untuk fitur aktif.`;
   setTimeout(() => {
     dummyNotice.value = '';
   }, 4000);
+};
+
+const handleOpenPackage = (item) => {
+  if (item.isFromDb) {
+    router.push(`/paket/${item.id}`);
+  } else {
+    dummyNotice.value = `"${item.title}" adalah paket pratinjau. Pilih paket berlabel "Live" untuk memesan langsung.`;
+    setTimeout(() => {
+      dummyNotice.value = '';
+    }, 3500);
+  }
 };
 
 const scrollToSection = (sectionId) => {
@@ -187,16 +201,14 @@ onMounted(() => {
 
 <template>
   <div class="jemari-landing">
-    <!-- Toast Notifikasi Dummy Button -->
+    <!-- Toast Notifikasi -->
     <transition name="fade">
       <div v-if="dummyNotice" class="dummy-toast">
         {{ dummyNotice }}
       </div>
     </transition>
 
-   
-
-    <!-- Hero Section dengan Gradasi Emerald dari Referensi Baru -->
+    <!-- Hero Section Emerald -->
     <section class="hero-emerald">
       <div class="container hero-grid">
         <!-- Kolom Kiri: Identitas & Value Proposition -->
@@ -209,14 +221,14 @@ onMounted(() => {
             Pertemukan UMKM dengan freelancer kreatif. Harga jelas, pembayaran aman, revisi tertulis.
           </p>
 
-          <!-- <div class="hero-buttons">
-            <button class="btn-amber btn-lg" @click="handleDummyClick('Saya UMKM')">
-              Saya UMKM
-            </button>
-            <button class="btn-glass-white btn-lg" @click="handleDummyClick('Saya Freelancer')">
-              Saya Freelancer
-            </button>
-          </div> -->
+          <div class="hero-cta-row">
+            <a href="#katalog" @click.prevent="scrollToSection('katalog')" class="btn-amber btn-lg">
+              Jelajahi Katalog Jasa →
+            </a>
+            <a href="#cara-kerja" @click.prevent="scrollToSection('cara-kerja')" class="btn-glass-white btn-lg">
+              Pelajari Alur Kerja
+            </a>
+          </div>
 
           <div class="hero-badges-row">
             <span class="trust-chip">🛡️ Escrow 50:50</span>
@@ -225,7 +237,7 @@ onMounted(() => {
           </div>
         </div>
 
-        <!-- Kolom Kanan: Preview Dashboard Mockup Card dari Referensi Awal -->
+        <!-- Kolom Kanan: Preview Dashboard Mockup Card -->
         <div class="hero-mockup-wrapper">
           <div class="mockup-window">
             <div class="window-dots">
@@ -235,18 +247,17 @@ onMounted(() => {
             </div>
 
             <div class="umkm-profile-header">
-            <div class="umkm-profile-left">
-            <div class="umkm-avatar">🥙</div>
-            <div>
-              <div class="umkm-name">Kebab Nutrisix</div>
-              <div class="umkm-score">Skor Kesiapan 67%</div>
-            </div>
-            </div>
-            <div class="preview">Pratinjau</div>
+              <div class="umkm-profile-left">
+                <div class="umkm-avatar">🥙</div>
+                <div>
+                  <div class="umkm-name">Kebab Nutrisix</div>
+                  <div class="umkm-score">Skor Kesiapan 67%</div>
+                </div>
               </div>
-            
-            
-              <div class="umkm-stats-row">
+              <div class="preview">Pratinjau</div>
+            </div>
+
+            <div class="umkm-stats-row">
               <div class="stat-box">
                 <div class="stat-label">Pesanan Aktif</div>
                 <div class="stat-value">3</div>
@@ -293,7 +304,7 @@ onMounted(() => {
       </div>
     </section>
 
-    <!-- Floating Card: Cara Kerja JEMARI (Overlapping Hero Bottom) -->
+    <!-- Floating Card: Cara Kerja JEMARI -->
     <section id="cara-kerja" class="how-it-works-overlap">
       <div class="container">
         <div class="how-card-container">
@@ -331,7 +342,7 @@ onMounted(() => {
       </div>
     </section>
 
-    <!-- Section Perpaduan: Kolase Visual 2x2 + Pemilih Peran "Anda adalah siapa?" -->
+    <!-- Section Perpaduan: Kolase Visual 2x2 + Pemilih Peran -->
     <section id="peran" class="role-showcase-section">
       <div class="container role-grid">
         <!-- Kolase 2x2 Visual -->
@@ -424,7 +435,12 @@ onMounted(() => {
           </div>
 
           <div v-else class="services-grid">
-            <div v-for="item in displayedPackages" :key="item.id" class="service-card">
+            <div
+              v-for="item in displayedPackages"
+              :key="item.id"
+              class="service-card"
+              @click="handleOpenPackage(item)"
+            >
               <div class="card-image-area">
                 <span class="card-cat-tag">{{ item.category }}</span>
                 <span v-if="item.isFromDb" class="db-pill">Live</span>
@@ -451,7 +467,7 @@ onMounted(() => {
           </div>
 
           <div class="catalog-footer-action">
-            <router-link to="/freelancer/service-packages" class="link-all-services">
+            <router-link to="/freelancer/packages" class="link-all-services">
               Kelola &amp; Lihat Semua Jasa →
             </router-link>
           </div>
@@ -463,7 +479,7 @@ onMounted(() => {
     <footer class="jemari-footer">
       <div class="container footer-grid">
         <div class="footer-brand">
-          <div class="footer-logo">JEMARI</div>
+          <div class="footer-logo">🌿 JEMARI</div>
           <p>Jembatan Ekonomi Mandiri Rakyat Indonesia</p>
         </div>
 
@@ -516,122 +532,85 @@ onMounted(() => {
   padding: 0 20px;
 }
 
-/* Toast Dummy */
+/* Toast Notification */
 .dummy-toast {
   position: fixed;
   bottom: 24px;
   right: 24px;
-  background: #1f2937;
+  background: #064e3b;
   color: #ffffff;
-  padding: 12px 18px;
+  padding: 13px 18px;
   border-radius: 10px;
   font-size: 0.875rem;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  border: 1px solid #10b981;
+  box-shadow: 0 12px 28px rgba(6, 78, 59, 0.28);
   z-index: 1000;
-  max-width: 350px;
+  max-width: 360px;
 }
 
-/* Navbar */
-.navbar {
-  background: #ffffff;
-  border-bottom: 1px solid #f1f5f9;
-  position: sticky;
-  top: 0;
-  z-index: 50;
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
-.nav-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 68px;
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+  transform: translateY(8px);
 }
 
-.brand-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 800;
-  font-size: 1.25rem;
-  color: #0d7a4e;
-  text-decoration: none;
-  letter-spacing: -0.02em;
-}
-
-.brand-badge {
-  background: #e6f4ed;
-  padding: 4px 7px;
-  border-radius: 8px;
-  font-size: 1rem;
-}
-
-.nav-links {
-  display: flex;
-  gap: 28px;
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: #4b5563;
-  font-size: 0.92rem;
-  font-weight: 500;
-  transition: color 0.15s;
-}
-
-.nav-links a:hover {
-  color: #0d7a4e;
-}
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.link-login {
-  text-decoration: none;
-  color: #374151;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-/* Buttons */
+/* Buttons & Links */
 button {
   cursor: pointer;
   font-family: inherit;
   font-weight: 600;
   border-radius: 8px;
-  transition: all 0.15s ease;
+  transition: all 0.2s ease;
 }
 
 .btn-amber {
-  background-color: #F59E0B;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 10px;
+  background-color: #f59e0b;
   color: #111827;
   border: none;
-  padding: 9px 18px;
-  font-size: 0.9rem;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+  transition: all 0.2s ease;
 }
 
 .btn-amber:hover {
-  background-color: #d97706;
+  background-color: #fbbf24;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(245, 158, 11, 0.4);
 }
 
 .btn-glass-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 10px;
   background-color: rgba(255, 255, 255, 0.14);
   color: #ffffff;
   border: 1.5px solid rgba(255, 255, 255, 0.55);
-  padding: 9px 18px;
-  font-size: 0.9rem;
   backdrop-filter: blur(4px);
+  transition: all 0.2s ease;
 }
 
 .btn-glass-white:hover {
   background-color: rgba(255, 255, 255, 0.24);
+  border-color: #ffffff;
+  transform: translateY(-2px);
 }
 
 .btn-lg {
-  padding: 12px 24px;
-  font-size: 0.95rem;
+  padding: 12px 22px;
+  font-size: 0.94rem;
 }
 
 /* Hero Emerald Section */
@@ -673,20 +652,21 @@ button {
 .hero-desc {
   color: #d1fae5;
   font-size: 1.05rem;
-  margin: 0 0 28px;
+  margin: 0 0 26px;
   max-width: 490px;
 }
 
-.hero-buttons {
+.hero-cta-row {
   display: flex;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-bottom: 24px;
 }
 
 .hero-badges-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   font-size: 0.82rem;
   color: #ecfdf5;
 }
@@ -695,6 +675,11 @@ button {
   background: rgba(255, 255, 255, 0.12);
   padding: 5px 11px;
   border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.trust-chip:hover {
+  background: rgba(255, 255, 255, 0.2);
 }
 
 /* Mockup Card */
@@ -708,6 +693,11 @@ button {
   border-radius: 16px;
   padding: 20px;
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+  transition: transform 0.25s ease;
+}
+
+.mockup-window:hover {
+  transform: translateY(-3px);
 }
 
 .window-dots {
@@ -761,7 +751,6 @@ button {
   justify-content: center;
   font-size: 1.2rem;
 }
-
 
 .umkm-name {
   font-weight: 700;
@@ -877,7 +866,7 @@ button {
   color: #6b7280;
 }
 
-/* Floating Card Cara Kerja (Overlapping) */
+/* Floating Card Cara Kerja */
 .how-it-works-overlap {
   margin-top: -54px;
   padding-bottom: 48px;
@@ -919,6 +908,14 @@ button {
   display: flex;
   align-items: flex-start;
   gap: 14px;
+  padding: 10px;
+  border-radius: 12px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.step-item:hover {
+  background-color: #f0fdf4;
+  transform: translateY(-2px);
 }
 
 .step-icon-box {
@@ -977,12 +974,18 @@ button {
   flex-direction: column;
   justify-content: space-between;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.collage-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
 }
 
 .tile-tag {
   font-size: 0.72rem;
   font-weight: 700;
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.8);
   padding: 3px 8px;
   border-radius: 6px;
   align-self: flex-start;
@@ -1034,16 +1037,20 @@ button {
   padding: 15px 18px;
   border-radius: 12px;
   text-align: left;
+  transition: all 0.2s ease;
 }
 
 .role-action-card.primary-emerald {
   background: #0d7a4e;
   color: #ffffff;
   border: 1px solid #0d7a4e;
+  box-shadow: 0 4px 12px rgba(13, 122, 78, 0.2);
 }
 
 .role-action-card.primary-emerald:hover {
   background: #065f46;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(6, 95, 70, 0.28);
 }
 
 .role-action-card.outline-card {
@@ -1055,6 +1062,8 @@ button {
 .role-action-card.outline-card:hover {
   border-color: #0d7a4e;
   background: #ecfdf5;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(13, 122, 78, 0.1);
 }
 
 .role-left {
@@ -1095,6 +1104,11 @@ button {
 .arrow {
   font-size: 1.1rem;
   font-weight: 700;
+  transition: transform 0.2s ease;
+}
+
+.role-action-card:hover .arrow {
+  transform: translateX(4px);
 }
 
 .terms-note {
@@ -1121,7 +1135,7 @@ button {
 
 .category-pills {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   overflow-x: auto;
   padding-bottom: 8px;
 }
@@ -1137,13 +1151,21 @@ button {
   border-radius: 10px;
   font-size: 0.88rem;
   white-space: nowrap;
+  transition: all 0.18s ease;
 }
 
-.cat-pill:hover,
+.cat-pill:hover {
+  border-color: #0d7a4e;
+  background: #f0fdf4;
+  color: #0d7a4e;
+  transform: translateY(-1px);
+}
+
 .cat-pill.active {
   border-color: #0d7a4e;
-  background: #ecfdf5;
-  color: #0d7a4e;
+  background: #0d7a4e;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(13, 122, 78, 0.22);
 }
 
 .popular-header {
@@ -1157,6 +1179,7 @@ button {
   font-weight: 600;
   color: #059669;
   background: #ecfdf5;
+  border: 1px solid #a7f3d0;
   padding: 4px 10px;
   border-radius: 999px;
 }
@@ -1174,16 +1197,18 @@ button {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.15s, box-shadow 0.15s;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .service-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+  transform: translateY(-4px);
+  border-color: #6ee7b7;
+  box-shadow: 0 12px 24px rgba(6, 95, 70, 0.1);
 }
 
 .card-image-area {
-  background: #eceef1;
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
   height: 140px;
   position: relative;
   display: flex;
@@ -1195,10 +1220,10 @@ button {
   position: absolute;
   top: 10px;
   left: 10px;
-  background: rgba(255, 255, 255, 0.92);
-  color: #0d7a4e;
+  background: rgba(255, 255, 255, 0.94);
+  color: #065f46;
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 700;
   padding: 3px 8px;
   border-radius: 6px;
 }
@@ -1211,13 +1236,18 @@ button {
   color: #ffffff;
   font-size: 0.68rem;
   font-weight: 700;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: 999px;
 }
 
 .placeholder-art {
   font-size: 2rem;
   opacity: 0.45;
+  transition: transform 0.2s ease;
+}
+
+.service-card:hover .placeholder-art {
+  transform: scale(1.08);
 }
 
 .card-body {
@@ -1233,11 +1263,17 @@ button {
   margin: 0 0 8px;
   color: #111827;
   line-height: 1.4;
+  transition: color 0.18s ease;
+}
+
+.service-card:hover .service-title {
+  color: #0d7a4e;
 }
 
 .service-price {
   font-size: 0.85rem;
-  color: #4b5563;
+  font-weight: 600;
+  color: #0d7a4e;
   margin-bottom: 16px;
 }
 
@@ -1254,8 +1290,8 @@ button {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #e6f4ed;
-  color: #0d7a4e;
+  background: #d1fae5;
+  color: #065f46;
   font-weight: 700;
   font-size: 0.78rem;
   display: flex;
@@ -1287,14 +1323,23 @@ button {
 }
 
 .link-all-services {
+  display: inline-block;
   color: #0d7a4e;
-  font-weight: 600;
-  font-size: 0.92rem;
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
   text-decoration: none;
+  transition: all 0.2s ease;
 }
 
 .link-all-services:hover {
-  text-decoration: underline;
+  background-color: #0d7a4e;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(13, 122, 78, 0.2);
 }
 
 /* Footer */
@@ -1344,6 +1389,7 @@ button {
 .footer-col a {
   color: #d1fae5;
   text-decoration: none;
+  transition: color 0.15s ease;
 }
 
 .footer-col a:hover {
@@ -1357,7 +1403,8 @@ button {
   color: #a7f3d0;
 }
 
-.loading-box, .empty-box {
+.loading-box,
+.empty-box {
   text-align: center;
   padding: 36px;
   background: #f9fafb;
@@ -1385,9 +1432,6 @@ button {
 @media (max-width: 600px) {
   .services-grid {
     grid-template-columns: 1fr;
-  }
-  .nav-links {
-    display: none;
   }
 }
 </style>
