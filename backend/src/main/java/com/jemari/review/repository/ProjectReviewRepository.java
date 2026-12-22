@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -25,4 +26,7 @@ public interface ProjectReviewRepository extends JpaRepository<ProjectReview, Lo
     Double findAverageRatingByFreelancerProfileId(@Param("freelancerProfileId") Long freelancerProfileId);
 
     long countByFreelancerProfileId(Long freelancerProfileId);
+
+    @Query("SELECT r.projectId FROM ProjectReview r WHERE r.projectId IN :projectIds")
+    List<Long> findReviewedProjectIds(@Param("projectIds") Collection<Long> projectIds);
 }

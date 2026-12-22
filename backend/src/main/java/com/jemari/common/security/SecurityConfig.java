@@ -79,6 +79,8 @@ public class SecurityConfig {
 
                 //Escrows
                 .requestMatchers("/api/escrows/**").hasRole("UMKM")
+                // PBI-25: Pemantauan status request & proyek untuk UMKM
+                .requestMatchers("/api/monitoring/**").hasRole("UMKM")
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
