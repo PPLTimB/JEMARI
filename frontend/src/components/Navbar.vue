@@ -124,6 +124,24 @@
         >
           Portofolio
         </router-link>
+
+        <router-link
+          v-if="userRole === 'FREELANCER'"
+          to="/freelancer/projects"
+          class="nav-item"
+          active-class="active"
+        >
+          Proyek Saya
+        </router-link>
+
+        <router-link
+          v-if="userRole === 'UMKM'"
+          to="/umkm/projects"
+          class="nav-item"
+          active-class="active"
+        >
+          Proyek Saya
+        </router-link>
       </nav>
 
       <!-- Action Buttons & Badge -->
