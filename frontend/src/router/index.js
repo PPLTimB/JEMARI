@@ -23,6 +23,7 @@ import WorkResultView from '../views/freelancer/WorkResultView.vue'
 import UmkmProjectsView from '../views/UmkmProjectsView.vue'
 import UmkmEscrowView from '../views/UmkmEscrowView.vue'
 import SelectApplicantView from '../views/SelectApplicantView.vue'
+import AdminMonitoringView from '../views/AdminMonitoringView.vue'
 
 // JRI-35: Penilaian Kesiapan Digital UMKM
 import DigitalReadinessView from '../views/DigitalReadinessView.vue'
@@ -234,6 +235,12 @@ const router = createRouter({
       name: 'select-applicant',
       component: SelectApplicantView,
       meta: { requiresAuth: true, role: 'UMKM' },
+    },
+    {
+      path: '/admin/monitoring',
+      name: 'admin-monitoring',
+      component: AdminMonitoringView,
+      meta: { requiresAuth: true, role: 'ADMIN' },
     },
     {
       path: '/monitoring-status',
