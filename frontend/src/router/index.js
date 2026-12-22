@@ -22,6 +22,7 @@ import SavedRequestsView from '../views/freelancer/SavedRequestsView.vue'
 import WorkResultView from '../views/freelancer/WorkResultView.vue'
 import UmkmProjectsView from '../views/UmkmProjectsView.vue'
 import UmkmEscrowView from '../views/UmkmEscrowView.vue'
+import SelectApplicantView from '../views/SelectApplicantView.vue'
 
 // JRI-35: Penilaian Kesiapan Digital UMKM
 import DigitalReadinessView from '../views/DigitalReadinessView.vue'
@@ -226,6 +227,12 @@ const router = createRouter({
       path: '/umkm/escrow',
       name: 'umkm-escrow',
       component: UmkmEscrowView,
+      meta: { requiresAuth: true, role: 'UMKM' },
+    },
+    {
+      path: '/umkm/select-applicant/:applicationId',
+      name: 'select-applicant',
+      component: SelectApplicantView,
       meta: { requiresAuth: true, role: 'UMKM' },
     },
     {
