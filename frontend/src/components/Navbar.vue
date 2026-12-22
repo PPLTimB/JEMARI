@@ -60,6 +60,15 @@
         </router-link>
 
         <router-link
+          v-if="userRole === 'FREELANCER'"
+          to="/freelancer/applications"
+          class="nav-item"
+          active-class="active"
+        >
+          Lamaran Saya
+        </router-link>
+
+        <router-link
           v-if="userRole !== 'UMKM'"
           to="/request-saya"
           class="nav-item"
