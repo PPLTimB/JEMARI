@@ -1,9 +1,3 @@
-/**
- * Service untuk komunikasi data Request Kebutuhan UMKM (PBI-05 / UC-08, UC-10)
- * Mendukung integrasi REST API backend Spring Boot (/api/requests)
- * dengan fallback mock storage lokal otomatis saat server backend belum aktif.
- */
-
 const API_BASE = '/api/requests'
 
 // Data inisial cadangan sesuai Mockup 4.5.5
@@ -78,7 +72,26 @@ function getAuthHeader() {
     localStorage.getItem('jemari_jwt_token') ||
     localStorage.getItem('token') ||
     localStorage.getItem('accessToken')
+
   return token ? { Authorization: `Bearer ${token}` } : {}
+}
+
+async function readApiResponse(response, fallbackMessage) {
+  const body = await response.json().catch(() => null)
+
+  if (!response.ok) {
+    throw new Error(
+      body?.message ||
+      body?.error ||
+      `${fallbackMessage} (HTTP ${response.status})`
+    )
+  }
+
+  if (!body) {
+    throw new Error(`${fallbackMessage}: respons server tidak valid`)
+  }
+
+  return body
 }
 
 function resolveApiBaseUrl() {
@@ -91,26 +104,22 @@ function resolveApiBaseUrl() {
 }
 
 export const requestService = {
-  // 1. Ambil daftar request milik UMKM (Mockup 4.5.5)
+  // 1. Ambil daftar request milik UMKM
   async getMyRequests() {
-    try {
-      const res = await fetch(`${API_BASE}/my`, {
-        headers: {
-          'Content-Type': 'application/json',
-          ...getAuthHeader()
-        }
-      })
-      if (res.ok) {
-        const body = await res.json()
-        if (body.data && body.data.length > 0) {
-          saveLocalStore(body.data)
-          return body.data
-        }
+    const response = await fetch(`${API_BASE}/my`, {
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAuthHeader()
       }
-    } catch {
-      // Backend offline, fallback ke localStorage
+    })
+    const body = await readApiResponse(response, 'Gagal memuat daftar request')
+
+    if (!Array.isArray(body.data)) {
+      throw new Error('Respons daftar request tidak valid')
     }
-    return getLocalStore()
+
+    saveLocalStore(body.data)
+    return body.data
   },
 
   // 2. Ambil detail request berdasarkan ID
@@ -132,7 +141,7 @@ export const requestService = {
     return found
   },
 
-  // 3. Buat request baru (UC-08 / Mockup 4.5.4)
+  // 3. Buat request baru (UC-08)
   async createRequest(payload) {
     const requestBody = {
       title: payload.judul || payload.title,
@@ -148,37 +157,21 @@ export const requestService = {
       deadline: payload.deadline
     }
 
-    try {
-      const res = await fetch(API_BASE, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...getAuthHeader()
-        },
-        body: JSON.stringify(requestBody)
-      })
-      if (res.ok) {
-        const body = await res.json()
-        return body.data
-      }
-    } catch {
-      // Fallback
+    const response = await fetch(API_BASE, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAuthHeader()
+      },
+      body: JSON.stringify(requestBody)
+    })
+    const body = await readApiResponse(response, 'Gagal membuat request')
+
+    if (!body.data) {
+      throw new Error('Respons pembuatan request tidak valid')
     }
 
-    // Mock store
-    const store = getLocalStore()
-    const newEntry = {
-      ...requestBody,
-      id: Date.now(),
-      status: 'OPEN',
-      statusLabel: 'Dibuka',
-      pelamarCount: 0,
-      freelancerName: null,
-      createdAt: new Date().toISOString().replace('T', ' ').substring(0, 19)
-    }
-    store.unshift(newEntry)
-    saveLocalStore(store)
-    return newEntry
+    return body.data
   },
 
   // 4. Ubah request terbuka (UC-10)

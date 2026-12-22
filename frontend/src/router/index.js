@@ -14,6 +14,8 @@ import LoginView from '../views/LoginView.vue'
 import UmkmProfileView from '../views/UmkmProfileView.vue'
 import PengajuanRevisiView from '../views/revisi/PengajuanRevisiView.vue'
 import ShortlistView from '../views/ShortlistView.vue'
+import ApplicationFormView from '../views/freelancer/ApplicationFormView.vue'
+import MyApplicationsView from '../views/freelancer/MyApplicationsView.vue'
 import FreelancerRequestListView from '../views/freelancer/FreelancerRequestListView.vue'
 import FreelancerRequestDetailView from '../views/freelancer/FreelancerRequestDetailView.vue'
 import SavedRequestsView from '../views/freelancer/SavedRequestsView.vue'
@@ -154,7 +156,6 @@ const router = createRouter({
       component: ShortlistView,
       meta: { requiresAuth: true, role: 'UMKM' },
     },
-
     // JRI-35: Route Penilaian Kesiapan Digital UMKM
     {
       path: '/umkm/digital-readiness',
@@ -170,9 +171,21 @@ const router = createRouter({
       meta: { requiresAuth: true, role: 'FREELANCER' },
     },
     {
+      path: '/freelancer/requests/:id/apply',
+      name: 'freelancer-application-create',
+      component: ApplicationFormView,
+      meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
+    {
       path: '/freelancer/requests/:id',
       name: 'freelancer-request-detail',
       component: FreelancerRequestDetailView,
+      meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
+    {
+      path: '/freelancer/applications',
+      name: 'freelancer-applications',
+      component: MyApplicationsView,
       meta: { requiresAuth: true, role: 'FREELANCER' },
     },
     {
@@ -180,16 +193,6 @@ const router = createRouter({
       name: 'freelancer-saved-requests',
       component: SavedRequestsView,
       meta: { requiresAuth: true, role: 'FREELANCER' },
-    },
-    {
-      path: '/freelancer/work-results',
-      name: 'freelancer-work-results',
-      component: WorkResultView,
-      meta: { requiresAuth: true, role: 'FREELANCER' },
-      path: '/umkm/pesanan',
-      name: 'umkm-pesanan',
-      component: UmkmProjectsView,
-      meta: { requiresAuth: true, role: 'UMKM' },
     },
     {
       path: '/umkm/pesanan/:projectId/ulasan',
