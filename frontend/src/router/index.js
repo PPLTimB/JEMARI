@@ -225,6 +225,12 @@ const router = createRouter({
       component: UmkmEscrowView,
       meta: { requiresAuth: true, role: 'UMKM' },
     },
+    {
+      path: '/monitoring-status',
+      name: 'monitoring-status',
+      component: () => import('../views/MonitoringStatusView.vue'),
+      meta: { requiresAuth: true, role: 'UMKM' },
+    },
   ],
 })
 
