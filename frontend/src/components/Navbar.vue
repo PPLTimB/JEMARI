@@ -60,6 +60,15 @@
         </router-link>
 
         <router-link
+          v-if="userRole === 'FREELANCER'"
+          to="/freelancer/applications"
+          class="nav-item"
+          active-class="active"
+        >
+          Lamaran Saya
+        </router-link>
+
+        <router-link
           v-if="userRole !== 'UMKM'"
           to="/request-saya"
           class="nav-item"
@@ -76,6 +85,16 @@
           active-class="active"
         >
           Pesanan Saya
+        </router-link>
+
+        <!-- Menu Pantau Status khusus UMKM (PBI-25) -->
+        <router-link
+          v-if="userRole === 'UMKM'"
+          to="/monitoring-status"
+          class="nav-item"
+          active-class="active"
+        >
+          Pantau Status
         </router-link>
 
         <!-- Menu Shortlist khusus UMKM -->

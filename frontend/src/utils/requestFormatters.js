@@ -65,3 +65,46 @@ export function resolveAssetUrl(rawUrl) {
   }
   return `${apiOrigin}/uploads/${encodeURIComponent(trimmed)}`
 }
+
+export function formatMonitoringStatus(status) {
+  const labels = {
+    DIBUKA: 'Dibuka',
+    MENUNGGU_PEMBAYARAN: 'Menunggu Pembayaran',
+    DIPROSES: 'Diproses',
+    SELESAI: 'Selesai',
+    DITUTUP: 'Ditutup',
+    DIBATALKAN: 'Dibatalkan',
+  }
+  return labels[status] || status || '-'
+}
+
+export function getMonitoringStatusBadgeClass(status) {
+  const classes = {
+    DIBUKA: 'badge-dibuka',
+    MENUNGGU_PEMBAYARAN: 'badge-menunggu',
+    DIPROSES: 'badge-diproses',
+    SELESAI: 'badge-selesai',
+    DITUTUP: 'badge-ditutup',
+    DIBATALKAN: 'badge-dibatalkan',
+  }
+  return classes[status] || 'badge-ditutup'
+}
+
+export function formatItemTypeLabel(itemType) {
+  if (itemType === 'REQUEST') return 'Request'
+  if (itemType === 'PROJECT') return 'Proyek'
+  return itemType || '-'
+}
+
+export function formatDateTimeId(dateTimeStr) {
+  if (!dateTimeStr) return '-'
+  const date = new Date(dateTimeStr)
+  if (Number.isNaN(date.getTime())) return String(dateTimeStr)
+  return date.toLocaleDateString('id-ID', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+}
