@@ -14,6 +14,17 @@ public interface ProjectRepository extends JpaRepository<Project, Long> {
     List<Project> findByServicePackageFreelancerId(Long freelancerId);
 
     @Query("""
+            SELECT p FROM Project p
+            LEFT JOIN FETCH p.servicePackage
+            LEFT JOIN FETCH p.application a
+            LEFT JOIN FETCH a.serviceRequest
+            WHERE p.umkmProfile.id = :umkmProfileId
+            ORDER BY p.updatedAt DESC
+            """)
+    List<Project> findByUmkmProfileIdWithDetailsOrderByUpdatedAtDesc(
+            @Param("umkmProfileId") Long umkmProfileId);
+
+    @Query("""
             SELECT DISTINCT p FROM Project p
             LEFT JOIN FETCH p.umkmProfile up
             LEFT JOIN FETCH up.user upu
