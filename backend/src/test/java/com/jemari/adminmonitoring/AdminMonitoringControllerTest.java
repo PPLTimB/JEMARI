@@ -1,5 +1,6 @@
-package com.jemari.adminmonitoring.controller;
+package com.jemari.adminmonitoring;
 
+import com.jemari.adminmonitoring.controller.AdminMonitoringController;
 import com.jemari.adminmonitoring.dto.AdminMonitoringItemResponse;
 import com.jemari.adminmonitoring.dto.AdminMonitoringPageResponse;
 import com.jemari.adminmonitoring.dto.AdminMonitoringSummaryResponse;
