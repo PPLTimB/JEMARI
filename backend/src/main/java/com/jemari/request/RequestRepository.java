@@ -19,4 +19,6 @@ public interface RequestRepository extends JpaRepository<ServiceRequest, Long>, 
     List<ServiceRequest> findByCategoryIgnoreCaseAndStatusAndActiveTrueOrderByCreatedAtDesc(String category, RequestStatus status);
 
     Optional<ServiceRequest> findByIdAndActiveTrue(Long id);
+
+    List<ServiceRequest> findByUmkmProfileIdOrderByUpdatedAtDesc(Long umkmProfileId);
 }
