@@ -92,7 +92,7 @@ const emit = defineEmits(['close', 'confirm'])
 .modal-title {
   font-size: 18px;
   font-weight: 700;
-  color: #111827;
+  color: #0F172A;
   margin: 0 0 8px 0;
 }
 
@@ -113,8 +113,8 @@ const emit = defineEmits(['close', 'confirm'])
   flex: 1;
   padding: 12px;
   background-color: #f3f4f6;
-  color: #374151;
-  border: 1px solid #d1d5db;
+  color: #334155;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
@@ -123,7 +123,7 @@ const emit = defineEmits(['close', 'confirm'])
 }
 
 .btn-cancel:hover:not(:disabled) {
-  background-color: #e5e7eb;
+  background-color: #E2E8F0;
 }
 
 .btn-confirm-delete {

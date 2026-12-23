@@ -479,7 +479,7 @@ onMounted(() => {
 .app-shell {
   min-height: 100vh;
   background: #f8fafb;
-  color: #111827;
+  color: #0F172A;
   font-family: 'Inter', system-ui, sans-serif;
 }
 
@@ -505,7 +505,7 @@ onMounted(() => {
 }
 
 .header-label {
-  color: #6b7280;
+  color: #475569;
   font-size: 0.9rem;
 }
 
@@ -532,7 +532,7 @@ onMounted(() => {
 
 .dev-desc {
   margin: 0.3rem 0 0;
-  color: #6b7280;
+  color: #475569;
   font-size: 0.8rem;
 }
 
@@ -573,7 +573,7 @@ onMounted(() => {
 
 .page-heading p {
   margin: 0;
-  color: #6b7280;
+  color: #475569;
   font-size: 0.9rem;
 }
 
@@ -591,7 +591,7 @@ onMounted(() => {
 
 .status-badge.inactive {
   background: #f3f4f6;
-  color: #6b7280;
+  color: #475569;
 }
 
 .profile-card {
@@ -631,7 +631,7 @@ onMounted(() => {
 
 .logo-image {
   object-fit: cover;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
 }
 
 .logo-actions {
@@ -642,7 +642,7 @@ onMounted(() => {
 }
 
 .logo-actions small {
-  color: #6b7280;
+  color: #475569;
   font-size: 0.72rem;
 }
 
@@ -685,7 +685,7 @@ onMounted(() => {
 .business-info p,
 .business-info small {
   margin: 0;
-  color: #6b7280;
+  color: #475569;
   font-size: 0.85rem;
 }
 
@@ -716,7 +716,7 @@ onMounted(() => {
   width: 100%;
   box-sizing: border-box;
   padding: 0.7rem 0.85rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid #E2E8F0;
   border-radius: 9px;
   font: inherit;
   font-size: 0.9rem;

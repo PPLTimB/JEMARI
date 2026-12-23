@@ -235,11 +235,11 @@ function resetForm() {
   margin: 60px auto;
   padding: 24px;
   font-family: Arial, sans-serif;
-  color: #1f2937;
+  color: #0F172A;
 }
 
 .subtitle {
-  color: #7c3aed;
+  color: #047857;
   font-weight: bold;
   font-size: 13px;
   letter-spacing: 1px;
@@ -250,13 +250,13 @@ h1 {
 }
 
 .description {
-  color: #6b7280;
+  color: #475569;
   margin-bottom: 32px;
 }
 
 .card {
   padding: 28px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   background: white;
 }
@@ -279,18 +279,18 @@ label {
 
 input {
   padding: 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   font-size: 16px;
 }
 
 small {
-  color: #6b7280;
+  color: #475569;
 }
 
 button {
   padding: 12px 20px;
-  background: #7c3aed;
+  background: #047857;
   color: white;
   border: none;
   border-radius: 8px;
@@ -298,7 +298,7 @@ button {
 }
 
 button:hover {
-  background: #6d28d9;
+  background: #065F46;
 }
 
 .success {
@@ -314,7 +314,7 @@ button:hover {
 }
 
 .cancel-button {
-  background: #6b7280;
+  background: #475569;
 }
 
 .list-section {
@@ -334,7 +334,7 @@ table {
 th,
 td {
   padding: 12px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #E2E8F0;
   text-align: left;
 }
 

@@ -336,7 +336,7 @@ onMounted(() => {
   margin: 0 auto;
   padding: 24px 16px 48px 16px;
   font-family: Arial, sans-serif;
-  color: #1f2937;
+  color: #0F172A;
 }
 
 .top-nav {
@@ -351,7 +351,7 @@ onMounted(() => {
 .btn-back {
   background: transparent;
   border: none;
-  color: #7c3aed;
+  color: #047857;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
@@ -373,15 +373,15 @@ onMounted(() => {
   background-color: #f3f4f6;
   padding: 8px 14px;
   border-radius: 8px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #E2E8F0;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
 }
 
 .link-mode-freelancer:hover {
-  background-color: #e5e7eb;
-  color: #111827;
+  background-color: #E2E8F0;
+  color: #0F172A;
 }
 
 .state-container {
@@ -396,8 +396,8 @@ onMounted(() => {
 .spinner {
   width: 44px;
   height: 44px;
-  border: 4px solid #e5e7eb;
-  border-top-color: #7c3aed;
+  border: 4px solid #E2E8F0;
+  border-top-color: #047857;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
   margin-bottom: 16px;
@@ -413,7 +413,7 @@ onMounted(() => {
   max-width: 480px;
   padding: 36px 24px;
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
@@ -427,7 +427,7 @@ onMounted(() => {
 .error-title {
   font-size: 20px;
   font-weight: 700;
-  color: #111827;
+  color: #0F172A;
   margin: 0 0 8px 0;
 }
 
@@ -447,7 +447,7 @@ onMounted(() => {
 
 .btn-action-primary {
   padding: 12px 20px;
-  background-color: #7c3aed;
+  background-color: #047857;
   color: #ffffff;
   border: none;
   border-radius: 8px;
@@ -458,14 +458,14 @@ onMounted(() => {
 }
 
 .btn-action-primary:hover {
-  background-color: #6d28d9;
+  background-color: #065F46;
 }
 
 .btn-action-secondary {
   padding: 12px 20px;
   background-color: #f3f4f6;
-  color: #374151;
-  border: 1px solid #d1d5db;
+  color: #334155;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
@@ -474,7 +474,7 @@ onMounted(() => {
 }
 
 .btn-action-secondary:hover {
-  background-color: #e5e7eb;
+  background-color: #E2E8F0;
 }
 
 .content-grid {
@@ -508,7 +508,7 @@ onMounted(() => {
   align-items: center;
   gap: 6px;
   background-color: #ede9fe;
-  color: #6d28d9;
+  color: #065F46;
   font-size: 12px;
   font-weight: 600;
   padding: 4px 12px;
@@ -525,7 +525,7 @@ onMounted(() => {
   margin: 0;
   font-size: 26px;
   font-weight: 800;
-  color: #111827;
+  color: #0F172A;
   line-height: 1.3;
 }
 
@@ -538,14 +538,14 @@ onMounted(() => {
 
 .label-mulai {
   font-size: 14px;
-  color: #6b7280;
+  color: #475569;
   font-weight: 600;
 }
 
 .harga-nominal {
   font-size: 24px;
   font-weight: 800;
-  color: #7c3aed;
+  color: #047857;
 }
 
 .ringkasan-kotak-grid {
@@ -556,7 +556,7 @@ onMounted(() => {
 
 .kotak-info {
   background-color: #f9fafb;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   padding: 14px;
   display: flex;
@@ -566,12 +566,12 @@ onMounted(() => {
 
 .kotak-label {
   font-size: 12px;
-  color: #6b7280;
+  color: #475569;
 }
 
 .kotak-nilai {
   font-size: 16px;
-  color: #111827;
+  color: #0F172A;
 }
 
 .kotak-sub {
@@ -581,7 +581,7 @@ onMounted(() => {
 
 .syarat-ketentuan-box {
   background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   padding: 16px;
 }
@@ -590,7 +590,7 @@ onMounted(() => {
   margin: 0 0 8px 0;
   font-size: 14px;
   font-weight: 700;
-  color: #374151;
+  color: #334155;
 }
 
 .syarat-list {
@@ -607,7 +607,7 @@ onMounted(() => {
   gap: 12px;
   padding: 14px;
   background-color: #f9fafb;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
 }
 
@@ -615,7 +615,7 @@ onMounted(() => {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background-color: #e5e7eb;
+  background-color: #E2E8F0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -631,17 +631,17 @@ onMounted(() => {
 
 .penyedia-label {
   font-size: 11px;
-  color: #6b7280;
+  color: #475569;
 }
 
 .penyedia-nama {
   font-size: 14px;
-  color: #111827;
+  color: #0F172A;
 }
 
 .penyedia-lokasi {
   font-size: 12px;
-  color: #6b7280;
+  color: #475569;
 }
 
 .btn-profil-disabled {
@@ -670,7 +670,7 @@ onMounted(() => {
   width: 100%;
   padding: 14px;
   background-color: #faf5ff;
-  color: #7c3aed;
+  color: #047857;
   border: 2px dashed #c4b5fd;
   border-radius: 8px;
   font-size: 15px;
@@ -682,7 +682,7 @@ onMounted(() => {
 .btn-pesan-aktif {
   width: 100%;
   padding: 14px;
-  background-color: #7c3aed;
+  background-color: #047857;
   color: #ffffff;
   border: none;
   border-radius: 8px;
@@ -694,7 +694,7 @@ onMounted(() => {
 }
 
 .btn-pesan-aktif:hover {
-  background-color: #6d28d9;
+  background-color: #065F46;
 }
 
 .btn-lihat-pesanan {
@@ -704,8 +704,8 @@ onMounted(() => {
   width: 100%;
   padding: 12px;
   background-color: #f3f4f6;
-  color: #374151;
-  border: 1px solid #d1d5db;
+  color: #334155;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
@@ -714,7 +714,7 @@ onMounted(() => {
 }
 
 .btn-lihat-pesanan:hover {
-  background-color: #e5e7eb;
+  background-color: #E2E8F0;
 }
 
 .modal-backdrop {
@@ -742,21 +742,21 @@ onMounted(() => {
   align-items: center;
   justify-content: space-between;
   padding: 16px 20px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #E2E8F0;
 }
 
 .modal-header h2 {
   margin: 0;
   font-size: 18px;
   font-weight: 700;
-  color: #111827;
+  color: #0F172A;
 }
 
 .btn-close-modal {
   background: transparent;
   border: none;
   font-size: 18px;
-  color: #6b7280;
+  color: #475569;
   cursor: pointer;
 }
 
@@ -772,32 +772,32 @@ onMounted(() => {
   justify-content: space-between;
   align-items: center;
   padding: 12px 14px;
-  background-color: #f5f3ff;
-  border: 1px solid #ddd6fe;
+  background-color: #ECFDF5;
+  border: 1px solid #A7F3D0;
   border-radius: 8px;
   font-size: 14px;
 }
 
 .ringkasan-order-box strong {
-  color: #6d28d9;
+  color: #065F46;
   font-size: 16px;
 }
 
 .form-label {
   font-size: 13px;
   font-weight: 700;
-  color: #374151;
+  color: #334155;
 }
 
 .optional-text {
   font-weight: 400;
-  color: #6b7280;
+  color: #475569;
 }
 
 .form-textarea {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   font-family: inherit;
   font-size: 14px;
@@ -807,7 +807,7 @@ onMounted(() => {
 
 .form-textarea:focus {
   outline: none;
-  border-color: #7c3aed;
+  border-color: #047857;
 }
 
 .alert-error {
@@ -826,6 +826,6 @@ onMounted(() => {
   gap: 10px;
   padding: 14px 20px;
   background-color: #f9fafb;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid #E2E8F0;
 }
 </style>
