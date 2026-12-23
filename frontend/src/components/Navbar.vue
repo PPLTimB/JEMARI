@@ -87,6 +87,16 @@
           Pesanan Saya
         </router-link>
 
+        <!-- Menu Pantau Status khusus UMKM (PBI-25) -->
+        <router-link
+          v-if="userRole === 'UMKM'"
+          to="/monitoring-status"
+          class="nav-item"
+          active-class="active"
+        >
+          Pantau Status
+        </router-link>
+
         <!-- Menu Shortlist khusus UMKM -->
         <router-link
           v-if="userRole === 'UMKM'"
