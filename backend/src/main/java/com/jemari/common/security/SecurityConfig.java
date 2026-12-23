@@ -52,6 +52,7 @@ public class SecurityConfig {
 
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .requestMatchers("/api/freelancer/**").hasRole("FREELANCER")
+                .requestMatchers("/api/wallet/**").hasRole("FREELANCER")
 
                 // PBI-20: Pengelolaan berkas hasil pekerjaan
                 .requestMatchers(HttpMethod.POST, "/api/projects/*/work-results")

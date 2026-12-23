@@ -391,7 +391,7 @@ onMounted(() => {
 
 .panel-card {
   background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   padding: 16px;
   display: flex;
@@ -471,7 +471,7 @@ onMounted(() => {
 }
 
 .ulasan-item {
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 10px;
   padding: 14px;
   display: flex;
@@ -510,19 +510,19 @@ onMounted(() => {
 .date-label {
   font-size: 12.5px;
   font-weight: 600;
-  color: #374151;
+  color: #334155;
 }
 
 .date-sub {
   font-size: 12px;
-  color: #6b7280;
+  color: #475569;
 }
 
 .comment-text {
   margin: 0;
   font-size: 14.5px;
   line-height: 1.6;
-  color: #111827;
+  color: #0F172A;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -586,7 +586,7 @@ onMounted(() => {
 
 .state-box {
   background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   padding: 28px 18px;
   text-align: center;

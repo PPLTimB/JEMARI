@@ -261,7 +261,7 @@ onMounted(fetchSavedRequests)
   margin: 0 0 6px;
   font-size: 26px;
   font-weight: 800;
-  color: #111827;
+  color: #0F172A;
 }
 
 .page-subtitle {
@@ -278,7 +278,7 @@ onMounted(fetchSavedRequests)
 
 .saved-card {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   padding: 20px;
   display: flex;
@@ -328,7 +328,7 @@ onMounted(fetchSavedRequests)
 
 .saved-time {
   font-size: 12.5px;
-  color: #6b7280;
+  color: #475569;
 }
 
 .card-title {
@@ -338,7 +338,7 @@ onMounted(fetchSavedRequests)
 }
 
 .title-link {
-  color: #111827;
+  color: #0F172A;
   text-decoration: none;
 }
 
@@ -444,8 +444,8 @@ onMounted(fetchSavedRequests)
 
 .btn-secondary {
   background: #ffffff;
-  color: #374151;
-  border-color: #d1d5db;
+  color: #334155;
+  border-color: #E2E8F0;
 }
 
 .btn-outline {
@@ -467,7 +467,7 @@ onMounted(fetchSavedRequests)
 
 .state-box {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   padding: 48px 24px;
   text-align: center;
@@ -476,7 +476,7 @@ onMounted(fetchSavedRequests)
 
 .state-box h3 {
   margin: 0 0 8px;
-  color: #111827;
+  color: #0F172A;
 }
 
 .state-box p {

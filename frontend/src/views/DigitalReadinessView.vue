@@ -448,7 +448,7 @@ onMounted(() => {
   min-height: 100vh;
   background: #f8fafb;
   padding: 40px 20px 70px;
-  color: #1f2937;
+  color: #0F172A;
 }
 
 .page-container {
@@ -491,7 +491,7 @@ onMounted(() => {
 .action-card,
 .state-card {
   background: white;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 14px;
   padding: 24px;
   margin-bottom: 20px;
@@ -546,7 +546,7 @@ onMounted(() => {
 
 .progress-track {
   height: 9px;
-  background: #e5e7eb;
+  background: #E2E8F0;
   border-radius: 20px;
   overflow: hidden;
 }
@@ -643,7 +643,7 @@ onMounted(() => {
   align-items: center;
   gap: 9px;
   padding: 13px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 9px;
   cursor: pointer;
   transition: 0.15s ease;
@@ -698,7 +698,7 @@ onMounted(() => {
 
 .form-actions {
   background: white;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 14px;
   padding: 22px;
   display: flex;
@@ -747,8 +747,8 @@ onMounted(() => {
 
 .btn-secondary {
   background: white;
-  border: 1px solid #d1d5db;
-  color: #374151;
+  border: 1px solid #E2E8F0;
+  color: #334155;
 }
 
 .btn-secondary:hover {

@@ -434,7 +434,7 @@ onMounted(() => {
   margin: 0 0 6px;
   font-size: 26px;
   font-weight: 800;
-  color: #111827;
+  color: #0F172A;
 }
 
 .page-subtitle {
@@ -473,7 +473,7 @@ onMounted(() => {
 
 .filter-card {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   padding: 20px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -490,7 +490,7 @@ onMounted(() => {
   margin: 0;
   font-size: 16px;
   font-weight: 700;
-  color: #111827;
+  color: #0F172A;
 }
 
 .btn-link-reset {
@@ -511,17 +511,17 @@ onMounted(() => {
   display: block;
   font-size: 13px;
   font-weight: 600;
-  color: #374151;
+  color: #334155;
   margin-bottom: 6px;
 }
 
 .filter-input {
   width: 100%;
   padding: 9px 11px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   font-size: 14px;
-  color: #111827;
+  color: #0F172A;
   background: #ffffff;
 }
 
@@ -542,7 +542,7 @@ onMounted(() => {
   align-items: center;
   gap: 8px;
   font-size: 13.5px;
-  color: #374151;
+  color: #334155;
   cursor: pointer;
 }
 
@@ -553,7 +553,7 @@ onMounted(() => {
 }
 
 .budget-sep {
-  color: #6b7280;
+  color: #475569;
   font-weight: 600;
 }
 
@@ -577,7 +577,7 @@ onMounted(() => {
 
 .request-card {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   padding: 20px;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -614,7 +614,7 @@ onMounted(() => {
 
 .badge-scale {
   background: #f3f4f6;
-  color: #374151;
+  color: #334155;
   font-size: 12px;
   font-weight: 600;
   padding: 4px 10px;
@@ -650,7 +650,7 @@ onMounted(() => {
 }
 
 .title-link {
-  color: #111827;
+  color: #0F172A;
   text-decoration: none;
 }
 
@@ -661,13 +661,13 @@ onMounted(() => {
 .card-umkm {
   margin: 0 0 10px;
   font-size: 13px;
-  color: #6b7280;
+  color: #475569;
 }
 
 .card-desc {
   margin: 0 0 16px;
   font-size: 14px;
-  color: #374151;
+  color: #334155;
   line-height: 1.55;
 }
 
@@ -688,7 +688,7 @@ onMounted(() => {
 
 .budget-label {
   font-size: 11.5px;
-  color: #6b7280;
+  color: #475569;
 }
 
 .budget-value {
@@ -731,14 +731,14 @@ onMounted(() => {
 
 .btn-secondary {
   background: #ffffff;
-  color: #374151;
-  border-color: #d1d5db;
+  color: #334155;
+  border-color: #E2E8F0;
 }
 
 .btn-bookmark {
   background: #ffffff;
-  color: #374151;
-  border-color: #d1d5db;
+  color: #334155;
+  border-color: #E2E8F0;
 }
 
 .btn-bookmark:hover {
@@ -754,7 +754,7 @@ onMounted(() => {
 
 .state-box {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   padding: 48px 24px;
   text-align: center;
@@ -763,7 +763,7 @@ onMounted(() => {
 
 .state-box h3 {
   margin: 0 0 8px;
-  color: #111827;
+  color: #0F172A;
 }
 
 .state-box p {
