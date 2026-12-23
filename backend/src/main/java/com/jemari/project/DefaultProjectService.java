@@ -36,13 +36,13 @@ public class DefaultProjectService implements ProjectService {
 
     @Override
     public Project getById(Long projectId) {
-        return projectRepository.findById(projectId)
+        return projectRepository.findByIdWithParticipants(projectId)
                 .orElseThrow(() -> new ResourceNotFoundException("Proyek tidak ditemukan"));
     }
 
     @Override
     public List<Project> getByUmkmProfileId(Long umkmProfileId) {
-        return projectRepository.findByUmkmProfileId(umkmProfileId);
+        return projectRepository.findByUmkmProfileIdWithDetails(umkmProfileId);
     }
 
     @Override
