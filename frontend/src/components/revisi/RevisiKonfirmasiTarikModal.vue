@@ -80,7 +80,7 @@ const emit = defineEmits(['close', 'confirm'])
   margin: 0;
   font-size: 18px;
   font-weight: 700;
-  color: #111827;
+  color: #0F172A;
 }
 
 .modal-desc {
@@ -97,7 +97,7 @@ const emit = defineEmits(['close', 'confirm'])
   border-left: 3px solid #cbd5e1;
   border-radius: 6px;
   font-size: 13.5px;
-  color: #374151;
+  color: #334155;
   overflow-wrap: anywhere;
 }
 
@@ -120,12 +120,12 @@ const emit = defineEmits(['close', 'confirm'])
 
 .btn-batal {
   background-color: #f3f4f6;
-  color: #374151;
-  border: 1px solid #d1d5db;
+  color: #334155;
+  border: 1px solid #E2E8F0;
 }
 
 .btn-batal:hover:not(:disabled) {
-  background-color: #e5e7eb;
+  background-color: #E2E8F0;
 }
 
 .btn-tarik {

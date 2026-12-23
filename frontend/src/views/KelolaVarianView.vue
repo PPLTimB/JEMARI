@@ -262,7 +262,7 @@ onMounted(() => {
   margin: 0 auto;
   padding: 32px 16px 64px 16px;
   font-family: Arial, sans-serif;
-  color: #1f2937;
+  color: #0F172A;
 }
 
 .page-header {
@@ -279,7 +279,7 @@ onMounted(() => {
 }
 
 .link-back {
-  color: #7c3aed;
+  color: #047857;
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
@@ -294,8 +294,8 @@ onMounted(() => {
 
 .btn-token-toggle {
   background-color: #f3f4f6;
-  border: 1px solid #d1d5db;
-  color: #374151;
+  border: 1px solid #E2E8F0;
+  color: #334155;
   font-size: 13px;
   font-weight: 600;
   padding: 6px 12px;
@@ -305,7 +305,7 @@ onMounted(() => {
 }
 
 .btn-token-toggle:hover {
-  background-color: #e5e7eb;
+  background-color: #E2E8F0;
 }
 
 .token-panel {
@@ -340,7 +340,7 @@ onMounted(() => {
 
 .btn-token-save {
   padding: 10px 18px;
-  background-color: #7c3aed;
+  background-color: #047857;
   color: #ffffff;
   border: none;
   border-radius: 6px;
@@ -351,7 +351,7 @@ onMounted(() => {
 }
 
 .btn-token-save:hover {
-  background-color: #6d28d9;
+  background-color: #065F46;
 }
 
 .token-hint {
@@ -370,7 +370,7 @@ onMounted(() => {
 }
 
 .subtitle {
-  color: #7c3aed;
+  color: #047857;
   font-weight: bold;
   font-size: 13px;
   letter-spacing: 1px;
@@ -381,11 +381,11 @@ onMounted(() => {
   margin: 0 0 6px 0;
   font-size: 26px;
   font-weight: 800;
-  color: #111827;
+  color: #0F172A;
 }
 
 .page-desc {
-  color: #6b7280;
+  color: #475569;
   font-size: 14px;
   margin: 0;
   max-width: 600px;
@@ -394,7 +394,7 @@ onMounted(() => {
 
 .btn-tambah {
   padding: 12px 20px;
-  background-color: #7c3aed;
+  background-color: #047857;
   color: #ffffff;
   border: none;
   border-radius: 8px;
@@ -408,7 +408,7 @@ onMounted(() => {
 }
 
 .btn-tambah:hover {
-  background-color: #6d28d9;
+  background-color: #065F46;
 }
 
 .alert {
@@ -453,7 +453,7 @@ onMounted(() => {
 
 .card-main {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   padding: 24px;
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
@@ -470,13 +470,13 @@ onMounted(() => {
   margin: 0;
   font-size: 18px;
   font-weight: 700;
-  color: #111827;
+  color: #0F172A;
 }
 
 .badge-count {
   font-size: 12px;
   font-weight: 600;
-  color: #6b7280;
+  color: #475569;
   background-color: #f3f4f6;
   padding: 4px 10px;
   border-radius: 9999px;
@@ -488,14 +488,14 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   padding: 48px 16px;
-  color: #6b7280;
+  color: #475569;
 }
 
 .spinner {
   width: 36px;
   height: 36px;
-  border: 3px solid #e5e7eb;
-  border-top-color: #7c3aed;
+  border: 3px solid #E2E8F0;
+  border-top-color: #047857;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
   margin-bottom: 12px;

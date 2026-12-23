@@ -1356,7 +1356,7 @@ function simpanProfil() {
 
 .dropzone-sub {
   font-size: 11px;
-  color: #6B7280;
+  color: #475569;
   margin-top: 2px;
 }
 
