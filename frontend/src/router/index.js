@@ -23,6 +23,8 @@ import WorkResultView from '../views/freelancer/WorkResultView.vue'
 import FreelancerWalletView from '../views/freelancer/FreelancerWalletView.vue'
 import UmkmProjectsView from '../views/UmkmProjectsView.vue'
 import UmkmEscrowView from '../views/UmkmEscrowView.vue'
+import ProjectProgressView from '../views/ProjectProgressView.vue'
+import FreelancerProjectsView from '../views/freelancer/FreelancerProjectsView.vue'
 import SelectApplicantView from '../views/SelectApplicantView.vue'
 import AdminMonitoringView from '../views/AdminMonitoringView.vue'
 
@@ -224,6 +226,30 @@ const router = createRouter({
       name: 'freelancer-work-results',
       component: WorkResultView,
       meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
+    {
+      path: '/freelancer/projects',
+      name: 'freelancer-projects',
+      component: FreelancerProjectsView,
+      meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
+    {
+      path: '/freelancer/projects/:id',
+      name: 'freelancer-project-progress',
+      component: ProjectProgressView,
+      meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
+    {
+      path: '/umkm/projects',
+      name: 'umkm-projects',
+      component: UmkmProjectsView,
+      meta: { requiresAuth: true, role: 'UMKM' },
+    },
+    {
+      path: '/umkm/projects/:id',
+      name: 'umkm-project-progress',
+      component: ProjectProgressView,
+      meta: { requiresAuth: true, role: 'UMKM' },
     },
     {
       path: '/umkm/pesanan',

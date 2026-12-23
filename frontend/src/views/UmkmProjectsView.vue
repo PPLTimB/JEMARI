@@ -332,6 +332,13 @@ onMounted(() => {
             Detail Escrow
           </router-link>
 
+          <router-link
+            :to="`/umkm/projects/${item.id}`"
+            class="btn-secondary btn-sm"
+          >
+            Pantau Progres
+          </router-link>
+
           <button type="button" class="btn-secondary btn-sm" @click="openDetail(item.id)">
             Detail
           </button>
