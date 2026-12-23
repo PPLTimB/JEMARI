@@ -21,6 +21,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.ArgumentMatchers;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
@@ -320,7 +321,6 @@ class RequestServiceTest {
     }
 
     @Test
-    @SuppressWarnings("unchecked")
     void searchOpenRequests_Success_WithFiltersAndSavedStatus() {
         User freelancerUser = new User();
         freelancerUser.setId(20L);
@@ -330,7 +330,8 @@ class RequestServiceTest {
         SavedRequest saved = new SavedRequest(freelancerProfile, testRequest, "Cocok nih");
         saved.setId(500L);
 
-        when(requestRepository.findAll(any(Specification.class), any(Sort.class)))
+        when(requestRepository.findAll(
+                ArgumentMatchers.<Specification<ServiceRequest>>any(), any(Sort.class)))
                 .thenReturn(List.of(testRequest));
         when(freelancerProfileService.findProfileEntityByUserId(20L))
                 .thenReturn(Optional.of(freelancerProfile));
@@ -354,7 +355,8 @@ class RequestServiceTest {
                 requestService.searchOpenRequests(null, null, new BigDecimal("-1000"), null, null, 20L));
 
         assertEquals(HttpStatus.BAD_REQUEST, ex.getStatus());
-        verify(requestRepository, never()).findAll(any(Specification.class), any(Sort.class));
+        verify(requestRepository, never()).findAll(
+                ArgumentMatchers.<Specification<ServiceRequest>>any(), any(Sort.class));
     }
 
     @Test
@@ -363,7 +365,8 @@ class RequestServiceTest {
                 requestService.searchOpenRequests(null, null, new BigDecimal("500000"), new BigDecimal("100000"), null, 20L));
 
         assertEquals(HttpStatus.BAD_REQUEST, ex.getStatus());
-        verify(requestRepository, never()).findAll(any(Specification.class), any(Sort.class));
+        verify(requestRepository, never()).findAll(
+                ArgumentMatchers.<Specification<ServiceRequest>>any(), any(Sort.class));
     }
 
     @Test

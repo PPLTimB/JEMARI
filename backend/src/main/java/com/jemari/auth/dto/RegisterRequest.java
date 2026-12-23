@@ -2,9 +2,9 @@
 package com.jemari.auth.dto;
 
 import com.jemari.umkm.BusinessScale;
+import com.jemari.user.Role;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public class RegisterRequest {
@@ -17,14 +17,17 @@ public class RegisterRequest {
     @Size(min = 8, message = "Password minimal 8 karakter")
     private String password;
 
-    @NotBlank(message = "Nama usaha wajib diisi")
+    private Role role;
+
+    private String name;
+
     private String businessName;
 
-    @NotBlank(message = "Kategori usaha wajib diisi")
     private String category;
 
-    @NotNull(message = "Skala usaha wajib dipilih")
     private BusinessScale businessScale;
+
+    private String primaryCategory;
 
     private String description;
     private String phoneNumber;
@@ -36,6 +39,12 @@ public class RegisterRequest {
     public String getPassword() { return password; }
     public void setPassword(String password) { this.password = password; }
 
+    public Role getRole() { return role; }
+    public void setRole(Role role) { this.role = role; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
     public String getBusinessName() { return businessName; }
     public void setBusinessName(String businessName) { this.businessName = businessName; }
 
@@ -46,6 +55,9 @@ public class RegisterRequest {
     public void setBusinessScale(BusinessScale businessScale) {
         this.businessScale = businessScale;
     }
+
+    public String getPrimaryCategory() { return primaryCategory; }
+    public void setPrimaryCategory(String primaryCategory) { this.primaryCategory = primaryCategory; }
 
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
