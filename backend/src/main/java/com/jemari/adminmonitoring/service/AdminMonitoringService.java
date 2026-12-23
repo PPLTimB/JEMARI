@@ -8,8 +8,6 @@ import com.jemari.common.exception.AppException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-
 /**
  * Service untuk Pemantauan Admin Read-Only (PBI-29 / JRI-42).
  * Hanya read-only (tanpa {@code @Transactional} write).

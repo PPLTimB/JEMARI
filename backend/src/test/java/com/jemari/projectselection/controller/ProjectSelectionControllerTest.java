@@ -154,8 +154,13 @@ class ProjectSelectionControllerTest {
         assertNotNull(response.getBody().getData());
         assertEquals(PROJECT_ID, response.getBody().getData().getProjectId());
         assertTrue(appPort.acceptAndRejectOthersCalled);
+        assertEquals(REQUEST_ID, appPort.lastRequestId);
+        assertEquals(APPLICATION_ID, appPort.lastAcceptedApplicationId);
         assertTrue(reqPort.markInProgressCalled);
+        assertEquals(REQUEST_ID, reqPort.lastRequestId);
         assertTrue(projPort.createFromApplicationCalled);
+        assertEquals(APPLICATION_ID, projPort.lastApplicationId);
+        assertEquals("Catatan", projPort.lastNotes);
     }
 
     @Test

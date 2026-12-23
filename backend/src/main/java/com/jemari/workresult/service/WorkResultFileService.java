@@ -202,6 +202,14 @@ public class WorkResultFileService {
                 .findByProjectIdOrderByUploadedAtDesc(projectId);
     }
 
+    @Transactional
+    public void approveAllByProject(Long projectId) {
+        List<WorkResultFile> files =
+                fileRepository.findByProjectIdOrderByUploadedAtDesc(projectId);
+        files.forEach(file -> file.setApprovalStatus(ApprovalStatus.APPROVED));
+        fileRepository.saveAll(files);
+    }
+
     // Freelancer dan UMKM pemilik proyek boleh melihat berkas
     @Transactional(readOnly = true)
     public WorkResultFile getFile(

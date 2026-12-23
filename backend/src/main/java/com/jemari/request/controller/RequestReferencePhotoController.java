@@ -1,8 +1,6 @@
 package com.jemari.request.controller;
 
 import com.jemari.request.dto.RequestReferencePhotoResponse;
-import com.jemari.request.entity.RequestReferencePhoto;
-import com.jemari.request.repository.RequestReferencePhotoRepository;
 import com.jemari.request.service.RequestReferencePhotoService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
@@ -23,12 +21,10 @@ import java.util.List;
 public class RequestReferencePhotoController {
 
     private final RequestReferencePhotoService photoService;
-    private final RequestReferencePhotoRepository photoRepository;
 
     // Constructor manual (Pengganti @RequiredArgsConstructor)
-    public RequestReferencePhotoController(RequestReferencePhotoService photoService, RequestReferencePhotoRepository photoRepository) {
+    public RequestReferencePhotoController(RequestReferencePhotoService photoService) {
         this.photoService = photoService;
-        this.photoRepository = photoRepository;
     }
 
     @Value("${app.storage.request-reference-dir}")

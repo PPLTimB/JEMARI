@@ -143,7 +143,7 @@ class KatalogServiceTest {
                 10
         );
 
-        when(servicePackageRepository.count(any(Specification.class))).thenReturn(0L);
+        when(servicePackageRepository.count(org.mockito.ArgumentMatchers.<Specification<ServicePackage>>any())).thenReturn(0L);
 
         ApiResponse<KatalogPagedResponse> response = katalogService.searchKatalog(param);
 
@@ -170,7 +170,7 @@ class KatalogServiceTest {
 
         when(serviceCategoryRepository.findAllByParentId(100L)).thenReturn(List.of(childKategori));
         when(serviceCategoryRepository.findAllByParentId(101L)).thenReturn(List.of());
-        when(servicePackageRepository.count(any(Specification.class))).thenReturn(0L);
+        when(servicePackageRepository.count(org.mockito.ArgumentMatchers.<Specification<ServicePackage>>any())).thenReturn(0L);
 
         ApiResponse<KatalogPagedResponse> response = katalogService.searchKatalog(param);
 
@@ -202,9 +202,11 @@ class KatalogServiceTest {
             regularPackages.add(createDummyPackage(20L + i, regularFreelancer, parentKategori, "Paket Senior " + i, BigDecimal.valueOf(200000 + i * 10000)));
         }
 
-        when(servicePackageRepository.count(any(Specification.class))).thenReturn(10L);
+        when(servicePackageRepository.count(org.mockito.ArgumentMatchers.<Specification<ServicePackage>>any())).thenReturn(10L);
 
-        when(servicePackageRepository.findAll(any(Specification.class), any(Pageable.class)))
+        when(servicePackageRepository.findAll(
+                org.mockito.ArgumentMatchers.<Specification<ServicePackage>>any(),
+                any(Pageable.class)))
                 .thenReturn(new PageImpl<>(List.of(pNew1, pNew2)))
                 .thenReturn(new PageImpl<>(regularPackages));
 

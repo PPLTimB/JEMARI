@@ -9,6 +9,7 @@ import com.jemari.auth.dto.UpdateAccountRequest;
 
 import com.jemari.auth.service.AuthService;
 import com.jemari.common.dto.ApiResponse;
+import com.jemari.user.Role;
 
 import jakarta.validation.Valid;
 
@@ -27,16 +28,18 @@ public class AuthController {
         this.authService = authService;
     }
 
-    // REGISTER UMKM
+    // REGISTER UMKM & FREELANCER
     @PostMapping("/register")
     public ResponseEntity<ApiResponse<String>> register(
             @Valid @RequestBody RegisterRequest request) {
 
-        authService.registerUmkm(request);
+        Role registeredRole = authService.register(request);
+        String message = registeredRole == Role.FREELANCER
+                ? "Registrasi akun Freelancer berhasil"
+                : "Registrasi akun UMKM berhasil";
 
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(ApiResponse.ok(
-                        "Registrasi akun UMKM berhasil", null));
+                .body(ApiResponse.ok(message, null));
     }
 
     // LOGIN
