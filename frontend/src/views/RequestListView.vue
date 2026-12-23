@@ -299,13 +299,13 @@ function alertFase2() {
 .page-title {
   font-size: 28px;
   font-weight: 800;
-  color: #111827;
+  color: #0F172A;
   margin: 0 0 6px 0;
 }
 
 .page-subtitle {
   font-size: 14px;
-  color: #6b7280;
+  color: #475569;
   margin: 0;
 }
 
@@ -335,12 +335,12 @@ function alertFase2() {
 
 .btn-secondary {
   background-color: #f3f4f6;
-  color: #374151;
-  border-color: #d1d5db;
+  color: #334155;
+  border-color: #E2E8F0;
 }
 
 .btn-secondary:hover {
-  background-color: #e5e7eb;
+  background-color: #E2E8F0;
 }
 
 .btn-outline {
@@ -375,7 +375,7 @@ function alertFase2() {
 .btn-fase2 {
   background-color: #f3f4f6;
   color: #9ca3af;
-  border: 1px dashed #d1d5db;
+  border: 1px dashed #E2E8F0;
   cursor: not-allowed;
 }
 
@@ -384,7 +384,7 @@ function alertFase2() {
   display: flex;
   gap: 8px;
   margin-bottom: 24px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #E2E8F0;
   padding-bottom: 8px;
   overflow-x: auto;
 }
@@ -395,7 +395,7 @@ function alertFase2() {
   padding: 8px 16px;
   font-size: 14px;
   font-weight: 500;
-  color: #6b7280;
+  color: #475569;
   border-radius: 8px;
   cursor: pointer;
   display: flex;
@@ -405,7 +405,7 @@ function alertFase2() {
 
 .tab-btn:hover {
   background-color: #f3f4f6;
-  color: #111827;
+  color: #0F172A;
 }
 
 .tab-btn.active {
@@ -418,8 +418,8 @@ function alertFase2() {
   font-size: 11px;
   padding: 2px 6px;
   border-radius: 9999px;
-  background-color: #e5e7eb;
-  color: #374151;
+  background-color: #E2E8F0;
+  color: #334155;
 }
 
 .tab-btn.active .tab-count {
@@ -467,7 +467,7 @@ function alertFase2() {
 
 .request-card {
   background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   padding: 20px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
@@ -503,7 +503,7 @@ function alertFase2() {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background-color: #d1d5db;
+  background-color: #E2E8F0;
 }
 
 .step-node.step-done {
@@ -517,7 +517,7 @@ function alertFase2() {
 }
 
 .step-node.step-closed {
-  color: #6b7280;
+  color: #475569;
 }
 
 .step-node.step-closed .step-dot {
@@ -527,7 +527,7 @@ function alertFase2() {
 .step-line {
   flex: 1;
   height: 2px;
-  background-color: #e5e7eb;
+  background-color: #E2E8F0;
   margin: 0 12px;
 }
 
@@ -556,7 +556,7 @@ function alertFase2() {
 
 .deadline-text {
   font-size: 13px;
-  color: #6b7280;
+  color: #475569;
 }
 
 .card-title {
@@ -566,7 +566,7 @@ function alertFase2() {
 }
 
 .title-link {
-  color: #111827;
+  color: #0F172A;
   text-decoration: none;
 }
 
@@ -658,7 +658,7 @@ function alertFase2() {
 .empty-state {
   text-align: center;
   background-color: #ffffff;
-  border: 1px dashed #d1d5db;
+  border: 1px dashed #E2E8F0;
   border-radius: 12px;
   padding: 48px 24px;
   margin-top: 24px;
@@ -671,12 +671,12 @@ function alertFase2() {
 
 .empty-state h3 {
   font-size: 18px;
-  color: #111827;
+  color: #0F172A;
   margin: 0 0 8px 0;
 }
 
 .empty-state p {
-  color: #6b7280;
+  color: #475569;
   font-size: 14px;
   max-width: 440px;
   margin: 0 auto 20px auto;
@@ -687,13 +687,13 @@ function alertFase2() {
 .loading-state {
   text-align: center;
   padding: 48px 0;
-  color: #6b7280;
+  color: #475569;
 }
 
 .spinner {
   width: 32px;
   height: 32px;
-  border: 3px solid #e5e7eb;
+  border: 3px solid #E2E8F0;
   border-top-color: #2563eb;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
@@ -727,7 +727,7 @@ function alertFase2() {
 
 .modal-card h3 {
   margin: 0 0 12px 0;
-  color: #111827;
+  color: #0F172A;
   font-size: 18px;
 }
 

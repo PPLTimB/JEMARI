@@ -237,7 +237,7 @@ async function handleApprove() {
 .info-text {
   margin: 0 0 12px;
   font-size: 0.95rem;
-  color: #374151;
+  color: #334155;
 }
 
 .confirmation-warning {
@@ -296,14 +296,14 @@ async function handleApprove() {
 .modal-content h4 {
   margin: 0 0 12px;
   font-size: 1.1rem;
-  color: #111827;
+  color: #0F172A;
 }
 
 .modal-warning {
   margin: 0 0 20px;
   font-size: 0.95rem;
   line-height: 1.5;
-  color: #374151;
+  color: #334155;
 }
 
 .modal-actions {
@@ -324,12 +324,12 @@ async function handleApprove() {
 }
 
 .btn-cancel {
-  background: #e5e7eb;
-  color: #374151;
+  background: #E2E8F0;
+  color: #334155;
 }
 
 .btn-cancel:hover:not(:disabled) {
-  background: #d1d5db;
+  background: #E2E8F0;
 }
 
 .btn-confirm {
@@ -376,7 +376,7 @@ async function handleApprove() {
 .info-message {
   margin: 24px;
   padding: 12px 16px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   background: #f9fafb;
   color: #4b5563;

@@ -1218,7 +1218,7 @@ onMounted(() => {
 .app-shell {
   min-height: 100vh;
   background-color: #f8fafb;
-  color: #111827;
+  color: #0F172A;
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -1273,7 +1273,7 @@ onMounted(() => {
   background: transparent;
   width: 100%;
   font-size: 0.88rem;
-  color: #1f2937;
+  color: #0F172A;
   outline: none;
 }
 
@@ -1334,7 +1334,7 @@ onMounted(() => {
 }
 
 .chevron {
-  color: #6b7280;
+  color: #475569;
   font-size: 0.9rem;
 }
 
@@ -1464,13 +1464,13 @@ onMounted(() => {
 
 .welcome-sub {
   font-size: 0.76rem;
-  color: #6b7280;
+  color: #475569;
 }
 
 .welcome-name {
   font-size: 0.92rem;
   font-weight: 700;
-  color: #111827;
+  color: #0F172A;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1501,7 +1501,7 @@ onMounted(() => {
 
 .side-nav-item:hover {
   background-color: #f1f5f9;
-  color: #111827;
+  color: #0F172A;
 }
 
 .side-nav-item.active {
@@ -1520,13 +1520,13 @@ onMounted(() => {
   margin: 0 0 0.25rem;
   font-size: 1.55rem;
   font-weight: 800;
-  color: #111827;
+  color: #0F172A;
 }
 
 .page-subtitle {
   margin: 0;
   font-size: 0.9rem;
-  color: #6b7280;
+  color: #475569;
 }
 
 .panel-card {
@@ -1620,7 +1620,7 @@ onMounted(() => {
 
 .id-tag {
   font-size: 0.78rem;
-  color: #6b7280;
+  color: #475569;
   background-color: #f3f4f6;
   padding: 0.2rem 0.6rem;
   border-radius: 6px;
@@ -1629,7 +1629,7 @@ onMounted(() => {
 .helper-text {
   margin: 0.35rem 0 0;
   font-size: 0.78rem;
-  color: #6b7280;
+  color: #475569;
 }
 
 .profile-form {
@@ -1647,7 +1647,7 @@ onMounted(() => {
 .field-label {
   font-size: 0.86rem;
   font-weight: 600;
-  color: #1f2937;
+  color: #0F172A;
 }
 
 .req {
@@ -1658,10 +1658,10 @@ onMounted(() => {
   width: 100%;
   box-sizing: border-box;
   padding: 0.65rem 0.85rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid #E2E8F0;
   border-radius: 9px;
   font-size: 0.9rem;
-  color: #111827;
+  color: #0F172A;
   background-color: #ffffff;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
@@ -1691,11 +1691,11 @@ onMounted(() => {
 .phone-prefix {
   padding: 0.65rem 0.85rem;
   background-color: #f3f4f6;
-  border: 1px solid #d1d5db;
+  border: 1px solid #E2E8F0;
   border-radius: 9px;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #374151;
+  color: #334155;
 }
 
 .two-col {
@@ -1743,7 +1743,7 @@ onMounted(() => {
 /* Buttons */
 .btn-amber {
   background-color: #f59e0b;
-  color: #111827;
+  color: #0F172A;
   font-weight: 700;
   font-size: 0.9rem;
   padding: 0.68rem 1.35rem;
@@ -1758,7 +1758,7 @@ onMounted(() => {
 
 .btn-amber-sm {
   background-color: #f59e0b;
-  color: #111827;
+  color: #0F172A;
   font-weight: 700;
   font-size: 0.82rem;
   padding: 0.55rem 1rem;
@@ -1793,8 +1793,8 @@ onMounted(() => {
 
 .btn-outline-gray {
   background-color: #ffffff;
-  border: 1px solid #d1d5db;
-  color: #374151;
+  border: 1px solid #E2E8F0;
+  color: #334155;
   font-size: 0.82rem;
   font-weight: 600;
   padding: 0.45rem 0.85rem;
@@ -1825,7 +1825,7 @@ onMounted(() => {
 
 .kpi-label {
   font-size: 0.8rem;
-  color: #6b7280;
+  color: #475569;
 }
 
 .kpi-value {
@@ -1942,7 +1942,7 @@ onMounted(() => {
 .row-meta {
   margin: 0;
   font-size: 0.82rem;
-  color: #6b7280;
+  color: #475569;
 }
 
 .badge-job {
@@ -2008,7 +2008,7 @@ onMounted(() => {
 .request-desc {
   margin: 0.5rem 0;
   font-size: 0.88rem;
-  color: #374151;
+  color: #334155;
 }
 
 .request-footer-meta {
@@ -2024,7 +2024,7 @@ onMounted(() => {
 }
 
 .muted-meta {
-  color: #6b7280;
+  color: #475569;
   font-size: 0.82rem;
 }
 
@@ -2107,7 +2107,7 @@ onMounted(() => {
 .review-body {
   margin: 0;
   font-size: 0.9rem;
-  color: #374151;
+  color: #334155;
 }
 
 /* Skills & Experiences (PBI-11) */
@@ -2124,12 +2124,12 @@ onMounted(() => {
   margin: 0;
   font-size: 1.1rem;
   font-weight: 700;
-  color: #111827;
+  color: #0F172A;
 }
 
 .btn-amber-sm {
   background-color: #f59e0b;
-  color: #111827;
+  color: #0F172A;
   font-weight: 700;
   font-size: 0.82rem;
   padding: 0.55rem 1rem;
@@ -2174,7 +2174,7 @@ onMounted(() => {
 
 .exp-date {
   font-size: 0.8rem;
-  color: #6b7280;
+  color: #475569;
   font-style: italic;
 }
 
@@ -2231,7 +2231,7 @@ onMounted(() => {
   margin: 0;
   font-size: 1.1rem;
   font-weight: 700;
-  color: #111827;
+  color: #0F172A;
 }
 
 .modal-close {
@@ -2250,7 +2250,7 @@ onMounted(() => {
 }
 
 .modal-close:hover {
-  background-color: #e5e7eb;
+  background-color: #E2E8F0;
 }
 
 .modal-form {
@@ -2277,7 +2277,7 @@ onMounted(() => {
   display: block;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #1f2937;
+  color: #0F172A;
   margin-bottom: 0.4rem;
 }
 
@@ -2289,10 +2289,10 @@ onMounted(() => {
   width: 100%;
   box-sizing: border-box;
   padding: 0.65rem 0.85rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid #E2E8F0;
   border-radius: 9px;
   font-size: 0.9rem;
-  color: #111827;
+  color: #0F172A;
   background-color: #ffffff;
   transition: border-color 0.15s, box-shadow 0.15s;
 }

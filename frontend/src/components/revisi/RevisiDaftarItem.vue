@@ -155,7 +155,7 @@ function submitEdit() {
 <style scoped>
 .revisi-item {
   background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   padding: 16px;
   display: flex;
@@ -180,12 +180,12 @@ function submitEdit() {
 .date-label {
   font-size: 13px;
   font-weight: 600;
-  color: #374151;
+  color: #334155;
 }
 
 .date-sub {
   font-size: 12px;
-  color: #6b7280;
+  color: #475569;
 }
 
 .status-badge {
@@ -204,7 +204,7 @@ function submitEdit() {
 .badge-withdrawn {
   background-color: #f3f4f6;
   color: #4b5563;
-  border: 1px solid #d1d5db;
+  border: 1px solid #E2E8F0;
 }
 
 .item-body {
@@ -217,7 +217,7 @@ function submitEdit() {
   margin: 0;
   font-size: 14.5px;
   line-height: 1.55;
-  color: #111827;
+  color: #0F172A;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -269,7 +269,7 @@ function submitEdit() {
 .edit-label {
   font-size: 13px;
   font-weight: 600;
-  color: #374151;
+  color: #334155;
 }
 
 .edit-textarea {
@@ -304,7 +304,7 @@ function submitEdit() {
 
 .field-hint,
 .char-count {
-  color: #6b7280;
+  color: #475569;
 }
 
 .field-error,
@@ -318,8 +318,8 @@ function submitEdit() {
 .btn-batal {
   flex: 1;
   background-color: #f3f4f6;
-  color: #374151;
-  border: 1px solid #d1d5db;
+  color: #334155;
+  border: 1px solid #E2E8F0;
 }
 
 .btn-simpan {

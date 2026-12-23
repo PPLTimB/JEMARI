@@ -20,10 +20,13 @@ import FreelancerRequestListView from '../views/freelancer/FreelancerRequestList
 import FreelancerRequestDetailView from '../views/freelancer/FreelancerRequestDetailView.vue'
 import SavedRequestsView from '../views/freelancer/SavedRequestsView.vue'
 import WorkResultView from '../views/freelancer/WorkResultView.vue'
+import FreelancerWalletView from '../views/freelancer/FreelancerWalletView.vue'
 import UmkmProjectsView from '../views/UmkmProjectsView.vue'
 import UmkmEscrowView from '../views/UmkmEscrowView.vue'
 import ProjectProgressView from '../views/ProjectProgressView.vue'
 import FreelancerProjectsView from '../views/freelancer/FreelancerProjectsView.vue'
+import SelectApplicantView from '../views/SelectApplicantView.vue'
+import AdminMonitoringView from '../views/AdminMonitoringView.vue'
 
 // JRI-35: Penilaian Kesiapan Digital UMKM
 import DigitalReadinessView from '../views/DigitalReadinessView.vue'
@@ -68,6 +71,12 @@ function getStoredRole() {
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
+    {
+      path: '/freelancer/dompet',
+      name: 'freelancer-dompet',
+      component: FreelancerWalletView,
+      meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
     {
       path: '/',
       name: 'home',
@@ -253,6 +262,18 @@ const router = createRouter({
       name: 'umkm-escrow',
       component: UmkmEscrowView,
       meta: { requiresAuth: true, role: 'UMKM' },
+    },
+    {
+      path: '/umkm/select-applicant/:applicationId',
+      name: 'select-applicant',
+      component: SelectApplicantView,
+      meta: { requiresAuth: true, role: 'UMKM' },
+    },
+    {
+      path: '/admin/monitoring',
+      name: 'admin-monitoring',
+      component: AdminMonitoringView,
+      meta: { requiresAuth: true, role: 'ADMIN' },
     },
     {
       path: '/monitoring-status',
