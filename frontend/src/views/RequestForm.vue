@@ -387,7 +387,7 @@ async function handleSubmit() {
 
 .form-card {
   background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   padding: 32px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
@@ -402,13 +402,13 @@ async function handleSubmit() {
 .form-title {
   font-size: 22px;
   font-weight: 800;
-  color: #111827;
+  color: #0F172A;
   margin: 0 0 6px 0;
 }
 
 .form-subtitle {
   font-size: 14px;
-  color: #6b7280;
+  color: #475569;
   margin: 0;
   line-height: 1.4;
 }
@@ -421,7 +421,7 @@ async function handleSubmit() {
   display: block;
   font-size: 14px;
   font-weight: 600;
-  color: #374151;
+  color: #334155;
   margin-bottom: 6px;
 }
 
@@ -429,7 +429,7 @@ async function handleSubmit() {
   display: block;
   font-size: 12px;
   font-weight: 500;
-  color: #6b7280;
+  color: #475569;
   margin-bottom: 4px;
 }
 
@@ -441,10 +441,10 @@ async function handleSubmit() {
   width: 100%;
   padding: 10px 14px;
   font-size: 14px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   background-color: #ffffff;
-  color: #111827;
+  color: #0F172A;
   outline: none;
   box-sizing: border-box;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -463,7 +463,7 @@ async function handleSubmit() {
 .field-hint {
   display: block;
   font-size: 12px;
-  color: #6b7280;
+  color: #475569;
   margin-top: 4px;
 }
 
@@ -484,7 +484,7 @@ async function handleSubmit() {
 
 /* Upload Box */
 .upload-box {
-  border: 2px dashed #d1d5db;
+  border: 2px dashed #E2E8F0;
   border-radius: 8px;
   padding: 24px 16px;
   text-align: center;
@@ -585,12 +585,12 @@ async function handleSubmit() {
 
 .btn-secondary {
   background-color: #f3f4f6;
-  color: #374151;
-  border-color: #d1d5db;
+  color: #334155;
+  border-color: #E2E8F0;
 }
 
 .btn-secondary:hover {
-  background-color: #e5e7eb;
+  background-color: #E2E8F0;
 }
 
 .alert-error {
@@ -633,7 +633,7 @@ async function handleSubmit() {
 
 .form-card {
   background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   padding: 32px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
@@ -648,13 +648,13 @@ async function handleSubmit() {
 .form-title {
   font-size: 22px;
   font-weight: 800;
-  color: #111827;
+  color: #0F172A;
   margin: 0 0 6px 0;
 }
 
 .form-subtitle {
   font-size: 14px;
-  color: #6b7280;
+  color: #475569;
   margin: 0;
   line-height: 1.4;
 }
@@ -667,7 +667,7 @@ async function handleSubmit() {
   display: block;
   font-size: 14px;
   font-weight: 600;
-  color: #374151;
+  color: #334155;
   margin-bottom: 6px;
 }
 
@@ -675,7 +675,7 @@ async function handleSubmit() {
   display: block;
   font-size: 12px;
   font-weight: 500;
-  color: #6b7280;
+  color: #475569;
   margin-bottom: 4px;
 }
 
@@ -687,10 +687,10 @@ async function handleSubmit() {
   width: 100%;
   padding: 10px 14px;
   font-size: 14px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   background-color: #ffffff;
-  color: #111827;
+  color: #0F172A;
   outline: none;
   box-sizing: border-box;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -709,7 +709,7 @@ async function handleSubmit() {
 .field-hint {
   display: block;
   font-size: 12px;
-  color: #6b7280;
+  color: #475569;
   margin-top: 4px;
 }
 
@@ -730,7 +730,7 @@ async function handleSubmit() {
 
 /* Upload Box */
 .upload-box {
-  border: 2px dashed #d1d5db;
+  border: 2px dashed #E2E8F0;
   border-radius: 8px;
   padding: 24px 16px;
   text-align: center;
@@ -831,12 +831,12 @@ async function handleSubmit() {
 
 .btn-secondary {
   background-color: #f3f4f6;
-  color: #374151;
-  border-color: #d1d5db;
+  color: #334155;
+  border-color: #E2E8F0;
 }
 
 .btn-secondary:hover {
-  background-color: #e5e7eb;
+  background-color: #E2E8F0;
 }
 
 .alert-error {

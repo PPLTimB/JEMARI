@@ -493,7 +493,7 @@ async function tutupRequest() {
 
 .detail-card {
   background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   padding: 32px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
@@ -624,14 +624,14 @@ async function tutupRequest() {
 
 .meta-date {
   font-size: 13px;
-  color: #6b7280;
+  color: #475569;
 }
 
 .request-title {
   margin: 0;
   font-size: 24px;
   font-weight: 800;
-  color: #111827;
+  color: #0F172A;
   line-height: 1.3;
 }
 
@@ -680,7 +680,7 @@ async function tutupRequest() {
 .section-title {
   font-size: 16px;
   font-weight: 700;
-  color: #111827;
+  color: #0F172A;
   margin: 0 0 10px 0;
 }
 
@@ -689,7 +689,7 @@ async function tutupRequest() {
   border: 1px solid #f3f4f6;
   border-radius: 8px;
   padding: 16px;
-  color: #374151;
+  color: #334155;
   line-height: 1.6;
   font-size: 14px;
   white-space: pre-wrap;
@@ -712,7 +712,7 @@ async function tutupRequest() {
   justify-content: space-between;
   align-items: center;
   background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   padding: 12px 16px;
   gap: 12px;
@@ -727,7 +727,7 @@ async function tutupRequest() {
 
 .pelamar-bid {
   font-size: 12px;
-  color: #6b7280;
+  color: #475569;
 }
 
 .empty-pelamar {
@@ -735,7 +735,7 @@ async function tutupRequest() {
   text-align: center;
   background-color: #f9fafb;
   border-radius: 8px;
-  color: #6b7280;
+  color: #475569;
   font-size: 14px;
 }
 
@@ -767,12 +767,12 @@ async function tutupRequest() {
 
 .btn-secondary {
   background-color: #f3f4f6;
-  color: #374151;
-  border-color: #d1d5db;
+  color: #334155;
+  border-color: #E2E8F0;
 }
 
 .btn-secondary:hover {
-  background-color: #e5e7eb;
+  background-color: #E2E8F0;
 }
 
 .btn-danger-outline {
@@ -803,13 +803,13 @@ async function tutupRequest() {
 .loading-state {
   text-align: center;
   padding: 48px 0;
-  color: #6b7280;
+  color: #475569;
 }
 
 .spinner {
   width: 32px;
   height: 32px;
-  border: 3px solid #e5e7eb;
+  border: 3px solid #E2E8F0;
   border-top-color: #2563eb;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;

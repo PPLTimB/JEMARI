@@ -77,7 +77,7 @@ const emit = defineEmits(['edit', 'hapus'])
 .table-wrapper {
   width: 100%;
   overflow-x: auto;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   background: #ffffff;
 }
@@ -92,14 +92,14 @@ const emit = defineEmits(['edit', 'hapus'])
 th,
 td {
   padding: 14px 16px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #E2E8F0;
   vertical-align: middle;
 }
 
 th {
   background-color: #f9fafb;
   font-weight: 700;
-  color: #374151;
+  color: #334155;
   white-space: nowrap;
 }
 
@@ -108,7 +108,7 @@ th {
 }
 
 .nama-cell {
-  color: #111827;
+  color: #0F172A;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -122,7 +122,7 @@ th {
 .badge-durasi {
   display: inline-block;
   background-color: #f3f4f6;
-  color: #374151;
+  color: #334155;
   padding: 4px 10px;
   border-radius: 6px;
   font-size: 12px;
@@ -131,7 +131,7 @@ th {
 }
 
 .harga-cell {
-  color: #7c3aed;
+  color: #047857;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -154,13 +154,13 @@ th {
 
 .btn-edit {
   background-color: #f3f4f6;
-  color: #374151;
+  color: #334155;
   margin-right: 8px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #E2E8F0;
 }
 
 .btn-edit:hover {
-  background-color: #e5e7eb;
+  background-color: #E2E8F0;
 }
 
 .btn-delete {
@@ -185,7 +185,7 @@ th {
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  color: #6b7280;
+  color: #475569;
 }
 
 .empty-icon {
@@ -196,7 +196,7 @@ th {
   margin: 0;
   font-weight: 600;
   font-size: 15px;
-  color: #374151;
+  color: #334155;
 }
 
 .empty-content small {
