@@ -521,7 +521,7 @@ onMounted(() => {
 <style scoped>
 .jemari-landing {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  color: #111827;
+  color: #0F172A;
   background-color: #ffffff;
   line-height: 1.5;
 }
@@ -576,7 +576,7 @@ button {
   font-weight: 700;
   border-radius: 10px;
   background-color: #f59e0b;
-  color: #111827;
+  color: #0F172A;
   border: none;
   box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
   transition: all 0.2s ease;
@@ -685,7 +685,7 @@ button {
 /* Mockup Card */
 .hero-mockup-wrapper {
   position: relative;
-  color: #111827;
+  color: #0F172A;
 }
 
 .mockup-window {
@@ -759,7 +759,7 @@ button {
 
 .umkm-score {
   font-size: 0.78rem;
-  color: #6b7280;
+  color: #475569;
 }
 
 .umkm-stats-row {
@@ -777,7 +777,7 @@ button {
 
 .stat-label {
   font-size: 0.72rem;
-  color: #6b7280;
+  color: #475569;
 }
 
 .stat-value {
@@ -821,7 +821,7 @@ button {
 
 .progress-bar-track {
   height: 6px;
-  background: #e5e7eb;
+  background: #E2E8F0;
   border-radius: 999px;
   overflow: hidden;
 }
@@ -837,7 +837,7 @@ button {
   bottom: -18px;
   left: -20px;
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   padding: 10px 16px;
   display: flex;
@@ -863,7 +863,7 @@ button {
 
 .escrow-sub {
   font-size: 0.75rem;
-  color: #6b7280;
+  color: #475569;
 }
 
 /* Floating Card Cara Kerja */
@@ -876,7 +876,7 @@ button {
 
 .how-card-container {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 18px;
   padding: 28px 32px;
   box-shadow: 0 14px 34px rgba(17, 24, 39, 0.07);
@@ -894,7 +894,7 @@ button {
 
 .how-header p {
   font-size: 0.88rem;
-  color: #6b7280;
+  color: #475569;
   margin: 0;
 }
 
@@ -935,12 +935,12 @@ button {
   font-size: 0.96rem;
   font-weight: 700;
   margin: 0 0 4px;
-  color: #111827;
+  color: #0F172A;
 }
 
 .step-item p {
   font-size: 0.83rem;
-  color: #6b7280;
+  color: #475569;
   margin: 0;
   line-height: 1.5;
 }
@@ -1018,7 +1018,7 @@ button {
 }
 
 .role-sub {
-  color: #6b7280;
+  color: #475569;
   font-size: 0.92rem;
   margin: 0 0 22px;
 }
@@ -1055,8 +1055,8 @@ button {
 
 .role-action-card.outline-card {
   background: #ffffff;
-  color: #111827;
-  border: 1px solid #d1d5db;
+  color: #0F172A;
+  border: 1px solid #E2E8F0;
 }
 
 .role-action-card.outline-card:hover {
@@ -1145,8 +1145,8 @@ button {
   align-items: center;
   gap: 8px;
   background: #ffffff;
-  border: 1px solid #e5e7eb;
-  color: #374151;
+  border: 1px solid #E2E8F0;
+  color: #334155;
   padding: 10px 16px;
   border-radius: 10px;
   font-size: 0.88rem;
@@ -1192,7 +1192,7 @@ button {
 
 .service-card {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   overflow: hidden;
   display: flex;
@@ -1208,7 +1208,7 @@ button {
 }
 
 .card-image-area {
-  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  background: linear-gradient(135deg, #f3f4f6 0%, #E2E8F0 100%);
   height: 140px;
   position: relative;
   display: flex;
@@ -1261,7 +1261,7 @@ button {
   font-size: 0.95rem;
   font-weight: 700;
   margin: 0 0 8px;
-  color: #111827;
+  color: #0F172A;
   line-height: 1.4;
   transition: color 0.18s ease;
 }
@@ -1302,12 +1302,12 @@ button {
 .freelancer-name {
   font-size: 0.8rem;
   font-weight: 600;
-  color: #1f2937;
+  color: #0F172A;
 }
 
 .rating-row {
   font-size: 0.72rem;
-  color: #6b7280;
+  color: #475569;
   display: flex;
   align-items: center;
   gap: 3px;
@@ -1409,7 +1409,7 @@ button {
   padding: 36px;
   background: #f9fafb;
   border-radius: 12px;
-  color: #6b7280;
+  color: #475569;
 }
 
 /* Responsive */

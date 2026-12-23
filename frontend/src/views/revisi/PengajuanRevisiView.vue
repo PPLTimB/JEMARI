@@ -63,11 +63,11 @@ function goBack() {
   min-height: 40px;
   padding: 6px 12px;
   background-color: #ffffff;
-  border: 1px solid #d1d5db;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   font-size: 13.5px;
   font-weight: 600;
-  color: #374151;
+  color: #334155;
   cursor: pointer;
 }
 

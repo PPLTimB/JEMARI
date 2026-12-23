@@ -206,7 +206,7 @@ const handleLogin = async () => {
 
 .login-card {
   background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 14px;
   padding: 28px;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
@@ -374,7 +374,7 @@ const handleLogin = async () => {
 
 .info-strip {
   background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   padding: 14px 18px;
   display: flex;

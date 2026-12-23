@@ -344,14 +344,14 @@ function handleSubmit() {
   align-items: center;
   justify-content: space-between;
   padding: 20px 24px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #E2E8F0;
 }
 
 .modal-title {
   margin: 0;
   font-size: 18px;
   font-weight: 700;
-  color: #111827;
+  color: #0F172A;
 }
 
 .btn-close {
@@ -370,7 +370,7 @@ function handleSubmit() {
 }
 
 .btn-close:hover {
-  color: #374151;
+  color: #334155;
   background-color: #f3f4f6;
 }
 
@@ -434,7 +434,7 @@ function handleSubmit() {
 label {
   font-size: 14px;
   font-weight: 600;
-  color: #374151;
+  color: #334155;
 }
 
 .required {
@@ -444,10 +444,10 @@ label {
 input,
 textarea {
   padding: 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   font-size: 15px;
-  color: #111827;
+  color: #0F172A;
   font-family: inherit;
   min-height: 44px;
   transition:
@@ -458,7 +458,7 @@ textarea {
 input:focus,
 textarea:focus {
   outline: none;
-  border-color: #7c3aed;
+  border-color: #047857;
   box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
 }
 
@@ -470,7 +470,7 @@ textarea:focus {
 
 .field-hint {
   font-size: 12px;
-  color: #6b7280;
+  color: #475569;
 }
 
 .field-hint-row {
@@ -500,8 +500,8 @@ textarea:focus {
 .btn-batal {
   padding: 12px 18px;
   background-color: #f3f4f6;
-  color: #374151;
-  border: 1px solid #d1d5db;
+  color: #334155;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
@@ -510,12 +510,12 @@ textarea:focus {
 }
 
 .btn-batal:hover:not(:disabled) {
-  background-color: #e5e7eb;
+  background-color: #E2E8F0;
 }
 
 .btn-simpan {
   padding: 12px 22px;
-  background-color: #7c3aed;
+  background-color: #047857;
   color: #ffffff;
   border: none;
   border-radius: 8px;
@@ -526,7 +526,7 @@ textarea:focus {
 }
 
 .btn-simpan:hover:not(:disabled) {
-  background-color: #6d28d9;
+  background-color: #065F46;
 }
 
 button:disabled {

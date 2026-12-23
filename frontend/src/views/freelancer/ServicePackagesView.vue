@@ -364,7 +364,7 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  color: #111827;
+  color: #0F172A;
   background-color: #f8faf9;
 }
 
@@ -379,7 +379,7 @@ onMounted(() => {
 /* Navbar */
 .navbar {
   background: #ffffff;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #E2E8F0;
   position: sticky;
   top: 0;
   z-index: 40;
@@ -421,7 +421,7 @@ onMounted(() => {
 /* Workspace Banner */
 .workspace-banner {
   background: #ffffff;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #E2E8F0;
   padding: 36px 0;
 }
 
@@ -454,7 +454,7 @@ onMounted(() => {
 }
 
 .banner-desc {
-  color: #6b7280;
+  color: #475569;
   font-size: 0.95rem;
   margin: 0;
   max-width: 540px;
@@ -465,7 +465,7 @@ onMounted(() => {
   align-items: center;
   gap: 20px;
   background: #f9fafb;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 14px;
   padding: 16px 22px;
 }
@@ -477,14 +477,14 @@ onMounted(() => {
 
 .stat-label {
   font-size: 0.75rem;
-  color: #6b7280;
+  color: #475569;
   margin-bottom: 2px;
 }
 
 .stat-num {
   font-size: 1.1rem;
   font-weight: 800;
-  color: #111827;
+  color: #0F172A;
 }
 
 .stat-num.emerald {
@@ -494,7 +494,7 @@ onMounted(() => {
 .stat-divider {
   width: 1px;
   height: 32px;
-  background: #e5e7eb;
+  background: #E2E8F0;
 }
 
 .status-dot-badge {
@@ -559,13 +559,13 @@ onMounted(() => {
   margin: 0 0 4px;
   font-size: 1.2rem;
   font-weight: 700;
-  color: #111827;
+  color: #0F172A;
 }
 
 .form-panel-header p {
   margin: 0;
   font-size: 0.86rem;
-  color: #6b7280;
+  color: #475569;
 }
 
 .btn-close-icon {
@@ -593,7 +593,7 @@ onMounted(() => {
 label {
   font-size: 0.88rem;
   font-weight: 600;
-  color: #1f2937;
+  color: #0F172A;
   margin-bottom: 6px;
 }
 
@@ -603,11 +603,11 @@ label {
 
 input, select, textarea {
   padding: 10px 14px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   font-size: 0.92rem;
   font-family: inherit;
-  color: #111827;
+  color: #0F172A;
   background: #ffffff;
 }
 
@@ -620,7 +620,7 @@ input:focus, select:focus, textarea:focus {
 .price-input-wrap {
   display: flex;
   align-items: center;
-  border: 1px solid #d1d5db;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   overflow: hidden;
   background: #ffffff;
@@ -637,7 +637,7 @@ input:focus, select:focus, textarea:focus {
   font-weight: 600;
   font-size: 0.9rem;
   padding: 10px 12px;
-  border-right: 1px solid #d1d5db;
+  border-right: 1px solid #E2E8F0;
 }
 
 .price-input-wrap input {
@@ -672,8 +672,8 @@ input:focus, select:focus, textarea:focus {
 
 .filter-pill {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
-  color: #374151;
+  border: 1px solid #E2E8F0;
+  color: #334155;
   padding: 8px 14px;
   border-radius: 10px;
   font-size: 0.85rem;
@@ -700,7 +700,7 @@ button {
 
 .btn-amber {
   background-color: #F59E0B;
-  color: #111827;
+  color: #0F172A;
   border: none;
   padding: 9px 18px;
   font-size: 0.88rem;
@@ -729,8 +729,8 @@ button {
 
 .btn-outline {
   background: #ffffff;
-  border: 1px solid #d1d5db;
-  color: #374151;
+  border: 1px solid #E2E8F0;
+  color: #334155;
   padding: 10px 18px;
   font-size: 0.88rem;
 }
@@ -748,7 +748,7 @@ button {
 
 .package-card {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 14px;
   overflow: hidden;
   display: flex;
@@ -810,7 +810,7 @@ button {
   font-size: 1.02rem;
   font-weight: 700;
   margin: 0 0 6px;
-  color: #111827;
+  color: #0F172A;
   line-height: 1.4;
 }
 
@@ -827,7 +827,7 @@ button {
 
 .pkg-desc {
   font-size: 0.86rem;
-  color: #6b7280;
+  color: #475569;
   line-height: 1.55;
   margin: 0 0 18px;
   flex-grow: 1;
@@ -843,14 +843,14 @@ button {
 .btn-card-edit {
   flex: 1;
   background: #f3f4f6;
-  border: 1px solid #e5e7eb;
-  color: #1f2937;
+  border: 1px solid #E2E8F0;
+  color: #0F172A;
   padding: 8px 12px;
   font-size: 0.84rem;
 }
 
 .btn-card-edit:hover {
-  background: #e5e7eb;
+  background: #E2E8F0;
 }
 
 .btn-card-delete {
@@ -869,11 +869,11 @@ button {
 /* Empty & Loading State */
 .state-box {
   background: #ffffff;
-  border: 1px dashed #d1d5db;
+  border: 1px dashed #E2E8F0;
   border-radius: 16px;
   padding: 48px 24px;
   text-align: center;
-  color: #6b7280;
+  color: #475569;
 }
 
 .empty-icon {
@@ -882,7 +882,7 @@ button {
 }
 
 .state-box h3 {
-  color: #111827;
+  color: #0F172A;
   margin: 0 0 8px;
   font-size: 1.15rem;
 }

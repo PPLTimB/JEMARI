@@ -20,6 +20,7 @@ import FreelancerRequestListView from '../views/freelancer/FreelancerRequestList
 import FreelancerRequestDetailView from '../views/freelancer/FreelancerRequestDetailView.vue'
 import SavedRequestsView from '../views/freelancer/SavedRequestsView.vue'
 import WorkResultView from '../views/freelancer/WorkResultView.vue'
+import FreelancerWalletView from '../views/freelancer/FreelancerWalletView.vue'
 import UmkmProjectsView from '../views/UmkmProjectsView.vue'
 import UmkmEscrowView from '../views/UmkmEscrowView.vue'
 import SelectApplicantView from '../views/SelectApplicantView.vue'
@@ -68,6 +69,12 @@ function getStoredRole() {
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
+    {
+      path: '/freelancer/dompet',
+      name: 'freelancer-dompet',
+      component: FreelancerWalletView,
+      meta: { requiresAuth: true, role: 'FREELANCER' },
+    },
     {
       path: '/',
       name: 'home',
