@@ -33,7 +33,7 @@ const portofolio = ref({
 /* --- PEKERJAAN 13 NOVEMBER (Slicing CSS dari Hi-Fi) --- */
 .card-container {
   width: 300px;
-  border: 1px solid #E5E7EB; /* Warna garis pinggir abu-abu muda */
+  border: 1px solid #E2E8F0; /* Warna garis pinggir abu-abu muda */
   border-radius: 12px; /* Membuat sudut membulat */
   overflow: hidden; /* Mencegah gambar keluar dari sudut membulat */
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* Bayangan lembut */
@@ -53,13 +53,13 @@ const portofolio = ref({
 .card-title {
   margin: 0 0 8px 0;
   font-size: 18px;
-  color: #111827; /* Warna hitam pekat untuk judul */
+  color: #0F172A; /* Warna hitam pekat untuk judul */
 }
 
 .card-author {
   margin: 0 0 12px 0;
   font-size: 14px;
-  color: #6B7280; /* Warna abu-abu untuk nama */
+  color: #475569; /* Warna abu-abu untuk nama */
 }
 
 .card-description {

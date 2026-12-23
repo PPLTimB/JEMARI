@@ -485,7 +485,7 @@ onMounted(fetchDetail)
 
 .card {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   padding: 22px;
   margin-bottom: 18px;
@@ -522,8 +522,8 @@ onMounted(fetchDetail)
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
-  background: #e5e7eb;
-  color: #374151;
+  background: #E2E8F0;
+  color: #334155;
 }
 
 .status-open {
@@ -563,7 +563,7 @@ onMounted(fetchDetail)
   margin: 0 0 16px;
   font-size: 24px;
   font-weight: 800;
-  color: #111827;
+  color: #0F172A;
 }
 
 .meta-strip {
@@ -580,7 +580,7 @@ onMounted(fetchDetail)
 .meta-label {
   display: block;
   font-size: 12px;
-  color: #6b7280;
+  color: #475569;
   margin-bottom: 2px;
 }
 
@@ -597,23 +597,23 @@ onMounted(fetchDetail)
   margin: 0 0 10px;
   font-size: 15.5px;
   font-weight: 700;
-  color: #111827;
+  color: #0F172A;
 }
 
 .desc-text {
   margin: 0;
   white-space: pre-line;
   line-height: 1.65;
-  color: #374151;
+  color: #334155;
   font-size: 14.5px;
 }
 
 .empty-photos {
   padding: 16px;
   background: #f9fafb;
-  border: 1px dashed #d1d5db;
+  border: 1px dashed #E2E8F0;
   border-radius: 8px;
-  color: #6b7280;
+  color: #475569;
   font-size: 13.5px;
 }
 
@@ -624,7 +624,7 @@ onMounted(fetchDetail)
 }
 
 .photo-item {
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   padding: 6px;
   background: #ffffff;
@@ -666,7 +666,7 @@ onMounted(fetchDetail)
   height: 48px;
   border-radius: 10px;
   object-fit: cover;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
 }
 
 .umkm-avatar {
@@ -690,7 +690,7 @@ onMounted(fetchDetail)
 .umkm-meta {
   margin: 0;
   font-size: 12.5px;
-  color: #6b7280;
+  color: #475569;
 }
 
 .umkm-desc {
@@ -715,7 +715,7 @@ onMounted(fetchDetail)
 .filter-input {
   width: 100%;
   padding: 9px 11px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   font-size: 14px;
   margin-bottom: 10px;
@@ -737,7 +737,7 @@ onMounted(fetchDetail)
 
 .note-preview {
   background: #f9fafb;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   padding: 12px;
 }
@@ -745,7 +745,7 @@ onMounted(fetchDetail)
 .note-text {
   margin: 0 0 12px;
   font-size: 13.5px;
-  color: #374151;
+  color: #334155;
   white-space: pre-line;
 }
 
@@ -788,8 +788,8 @@ onMounted(fetchDetail)
 
 .btn-secondary {
   background: #ffffff;
-  color: #374151;
-  border-color: #d1d5db;
+  color: #334155;
+  border-color: #E2E8F0;
 }
 
 .btn-bookmark {
@@ -811,7 +811,7 @@ onMounted(fetchDetail)
 
 .state-box {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   padding: 48px 24px;
   text-align: center;
@@ -893,7 +893,7 @@ onMounted(fetchDetail)
   border: none;
   font-size: 26px;
   cursor: pointer;
-  color: #374151;
+  color: #334155;
 }
 
 .lightbox-img {
@@ -926,7 +926,7 @@ onMounted(fetchDetail)
   display: block;
   font-size: 13px;
   font-weight: 600;
-  color: #374151;
+  color: #334155;
   margin-bottom: 6px;
 }
 

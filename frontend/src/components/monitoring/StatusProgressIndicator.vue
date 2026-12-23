@@ -107,7 +107,7 @@ defineProps({
 .terminal-closed {
   background-color: #f3f4f6;
   color: #4b5563;
-  border: 1px solid #d1d5db;
+  border: 1px solid #E2E8F0;
 }
 
 .terminal-cancelled {
@@ -169,7 +169,7 @@ defineProps({
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  border: 1.5px solid #d1d5db;
+  border: 1.5px solid #E2E8F0;
   background-color: #ffffff;
   display: inline-flex;
   align-items: center;
@@ -204,7 +204,7 @@ defineProps({
 .step-connector {
   width: 14px;
   height: 2px;
-  background-color: #e5e7eb;
+  background-color: #E2E8F0;
   border-radius: 2px;
   flex-shrink: 0;
 }

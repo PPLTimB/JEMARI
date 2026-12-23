@@ -147,7 +147,7 @@ function isCheapest(variant) {
   margin: 0;
   font-size: 18px;
   font-weight: 700;
-  color: #1f2937;
+  color: #0F172A;
 }
 
 .badge-transparan {
@@ -165,17 +165,17 @@ function isCheapest(variant) {
 
 .keterangan {
   font-size: 13px;
-  color: #6b7280;
+  color: #475569;
   margin: 0;
 }
 
 .empty-state {
   padding: 24px;
   background-color: #f9fafb;
-  border: 1px dashed #d1d5db;
+  border: 1px dashed #E2E8F0;
   border-radius: 8px;
   text-align: center;
-  color: #6b7280;
+  color: #475569;
   font-size: 14px;
 }
 
@@ -187,7 +187,7 @@ function isCheapest(variant) {
 
 .varian-card {
   padding: 16px;
-  border: 2px solid #e5e7eb;
+  border: 2px solid #E2E8F0;
   border-radius: 10px;
   background-color: #ffffff;
   cursor: pointer;
@@ -205,13 +205,13 @@ function isCheapest(variant) {
 }
 
 .varian-card:focus-visible {
-  border-color: #7c3aed;
+  border-color: #047857;
   box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
 }
 
 .varian-card.selected {
-  border-color: #7c3aed;
-  background-color: #f5f3ff;
+  border-color: #047857;
+  background-color: #ECFDF5;
 }
 
 .varian-header {
@@ -231,7 +231,7 @@ function isCheapest(variant) {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  border: 2px solid #d1d5db;
+  border: 2px solid #E2E8F0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -240,7 +240,7 @@ function isCheapest(variant) {
 }
 
 .radio-indicator.active {
-  border-color: #7c3aed;
+  border-color: #047857;
 }
 
 .radio-indicator.active::after {
@@ -248,19 +248,19 @@ function isCheapest(variant) {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background-color: #7c3aed;
+  background-color: #047857;
 }
 
 .nama-varian {
   font-size: 15px;
   font-weight: 700;
-  color: #111827;
+  color: #0F172A;
 }
 
 .tag-harga-mulai {
   font-size: 11px;
   font-weight: 700;
-  color: #7c3aed;
+  color: #047857;
   background-color: #ede9fe;
   padding: 2px 8px;
   border-radius: 6px;
@@ -280,7 +280,7 @@ function isCheapest(variant) {
   align-items: center;
   justify-content: space-between;
   padding-top: 8px;
-  border-top: 1px dashed #e5e7eb;
+  border-top: 1px dashed #E2E8F0;
 }
 
 .durasi-info {
@@ -288,13 +288,13 @@ function isCheapest(variant) {
   align-items: center;
   gap: 6px;
   font-size: 13px;
-  color: #6b7280;
+  color: #475569;
 }
 
 .nominal-harga {
   font-size: 16px;
   font-weight: 700;
-  color: #7c3aed;
+  color: #047857;
 }
 
 .ringkasan-pilihan {
@@ -340,7 +340,7 @@ function isCheapest(variant) {
 }
 
 .harga-total {
-  color: #7c3aed;
+  color: #047857;
   font-size: 16px;
 }
 

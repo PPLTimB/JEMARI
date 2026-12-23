@@ -124,6 +124,14 @@
           </button>
 
           <button
+            v-if="item.applicationId"
+            class="select-button"
+            @click="selectApplicant(item.applicationId)"
+          >
+            Pilih Pelamar
+          </button>
+
+          <button
             class="delete-button"
             :disabled="deletingId === item.shortlistId"
             @click="removeShortlist(item)"
@@ -247,6 +255,10 @@ function showDetail(item) {
     detailId.value === item.shortlistId
       ? null
       : item.shortlistId
+}
+
+function selectApplicant(applicationId) {
+  window.location.href = `/umkm/select-applicant/${applicationId}`
 }
 
 async function removeShortlist(item) {
@@ -434,11 +446,17 @@ button:disabled {
   cursor: not-allowed;
 }
 
-.edit-button,
 .detail-button,
 .back-button {
   display: inline-block;
   background: #2563eb;
+  color: white;
+  text-decoration: none;
+}
+
+.select-button {
+  display: inline-block;
+  background: #16a34a;
   color: white;
   text-decoration: none;
 }

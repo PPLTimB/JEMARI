@@ -218,7 +218,7 @@ function handleCancel() {
 .form-label {
   font-size: 13.5px;
   font-weight: 600;
-  color: #374151;
+  color: #334155;
 }
 
 .rating-row {
@@ -261,7 +261,7 @@ function handleCancel() {
 
 .ulasan-textarea:disabled {
   background-color: #f3f4f6;
-  color: #6b7280;
+  color: #475569;
   cursor: not-allowed;
 }
 
@@ -275,7 +275,7 @@ function handleCancel() {
 
 .field-hint,
 .char-counter {
-  color: #6b7280;
+  color: #475569;
   flex-shrink: 0;
 }
 
@@ -320,12 +320,12 @@ function handleCancel() {
 
 .btn-batal-ulasan {
   background-color: #f3f4f6;
-  color: #374151;
-  border: 1px solid #d1d5db;
+  color: #334155;
+  border: 1px solid #E2E8F0;
 }
 
 .btn-batal-ulasan:hover:not(:disabled) {
-  background-color: #e5e7eb;
+  background-color: #E2E8F0;
 }
 
 .btn-kirim-ulasan {

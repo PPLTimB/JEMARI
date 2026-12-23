@@ -46,7 +46,7 @@ const cannotRequestMessage = computed(() => resolveCannotRequestMessage(props.st
 .status-card {
   border-radius: 12px;
   padding: 16px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   background-color: #ffffff;
   display: flex;
   flex-direction: column;

@@ -250,7 +250,7 @@ onMounted(() => {
 .profile-page {
   min-height: 100vh;
   padding: 40px 20px;
-  background: #f5f3ff;
+  background: #ECFDF5;
   font-family: Arial, sans-serif;
 }
 
@@ -269,18 +269,18 @@ onMounted(() => {
 }
 
 .brand {
-  color: #7c3aed;
+  color: #047857;
   font-size: 14px;
   font-weight: bold;
   letter-spacing: 3px;
 }
 
 h1 {
-  color: #1f2937;
+  color: #0F172A;
 }
 
 .description {
-  color: #6b7280;
+  color: #475569;
 }
 
 .profile-info {
@@ -293,22 +293,22 @@ h1 {
   flex-direction: column;
   gap: 8px;
   padding: 16px 0;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #E2E8F0;
 }
 
 .info-item span {
-  color: #6b7280;
+  color: #475569;
   font-size: 13px;
 }
 
 .info-item strong {
-  color: #1f2937;
+  color: #0F172A;
   font-size: 15px;
   overflow-wrap: anywhere;
 }
 
 .scale {
-  color: #7c3aed !important;
+  color: #047857 !important;
 }
 
 .button-group {
@@ -330,15 +330,15 @@ button {
 }
 
 .edit-button {
-  background: #7c3aed;
+  background: #047857;
 }
 
 .edit-button:hover {
-  background: #6d28d9;
+  background: #065F46;
 }
 
 .logout-button {
-  background: #6b7280;
+  background: #475569;
 }
 
 .logout-button:hover {
@@ -356,12 +356,12 @@ button {
 .loading {
   padding: 30px;
   text-align: center;
-  color: #6b7280;
+  color: #475569;
 }
 
 .empty-profile {
   text-align: center;
-  color: #6b7280;
+  color: #475569;
   padding: 20px;
 }
 

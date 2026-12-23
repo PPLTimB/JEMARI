@@ -270,7 +270,7 @@ const handleRegister = async () => {
   display: grid;
   grid-template-columns: 1fr 1fr;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  color: #111827;
+  color: #0F172A;
 }
 
 /* Panel Kiri (Emerald) */
@@ -309,7 +309,7 @@ const handleRegister = async () => {
 
 .testimonial-card {
   background: #ffffff;
-  color: #1f2937;
+  color: #0F172A;
   border-radius: 14px;
   padding: 20px 22px;
   text-align: left;
@@ -321,7 +321,7 @@ const handleRegister = async () => {
   font-weight: 500;
   line-height: 1.5;
   margin: 0 0 10px;
-  color: #111827;
+  color: #0F172A;
 }
 
 .quote-author {
@@ -330,7 +330,7 @@ const handleRegister = async () => {
   gap: 6px;
   font-size: 0.78rem;
   font-weight: 600;
-  color: #6b7280;
+  color: #475569;
 }
 
 /* Panel Kanan (Form) */
@@ -364,12 +364,12 @@ const handleRegister = async () => {
   font-size: 1.75rem;
   font-weight: 800;
   margin: 0 0 4px;
-  color: #111827;
+  color: #0F172A;
 }
 
 .form-header p {
   font-size: 0.9rem;
-  color: #6b7280;
+  color: #475569;
   margin: 0 0 24px;
 }
 
@@ -377,7 +377,7 @@ const handleRegister = async () => {
 .role-tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border-bottom: 1.5px solid #e5e7eb;
+  border-bottom: 1.5px solid #E2E8F0;
   margin-bottom: 22px;
 }
 
@@ -388,14 +388,14 @@ const handleRegister = async () => {
   padding: 10px 8px;
   font-size: 0.88rem;
   font-weight: 600;
-  color: #6b7280;
+  color: #475569;
   cursor: pointer;
   margin-bottom: -1.5px;
   transition: all 0.15s;
 }
 
 .tab-btn:hover {
-  color: #111827;
+  color: #0F172A;
 }
 
 .tab-btn.active {
@@ -418,7 +418,7 @@ const handleRegister = async () => {
 label {
   font-size: 0.84rem;
   font-weight: 600;
-  color: #1f2937;
+  color: #0F172A;
   margin-bottom: 6px;
 }
 
@@ -427,11 +427,11 @@ select {
   width: 100%;
   box-sizing: border-box;
   padding: 10px 14px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   font-size: 0.9rem;
   font-family: inherit;
-  color: #111827;
+  color: #0F172A;
   background-color: #ffffff;
 }
 
@@ -463,7 +463,7 @@ select:focus {
 .wa-input-group {
   display: flex;
   align-items: stretch;
-  border: 1px solid #d1d5db;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   overflow: hidden;
 }
@@ -475,11 +475,11 @@ select:focus {
 
 .wa-prefix {
   background: #f3f4f6;
-  color: #374151;
+  color: #334155;
   font-size: 0.88rem;
   font-weight: 600;
   padding: 10px 12px;
-  border-right: 1px solid #d1d5db;
+  border-right: 1px solid #E2E8F0;
   display: flex;
   align-items: center;
 }
@@ -493,7 +493,7 @@ select:focus {
   margin-top: 6px;
   width: 100%;
   background-color: #F59E0B;
-  color: #111827;
+  color: #0F172A;
   border: none;
   border-radius: 8px;
   padding: 12px;
@@ -515,7 +515,7 @@ select:focus {
 .login-redirect {
   text-align: center;
   font-size: 0.85rem;
-  color: #6b7280;
+  color: #475569;
   margin-top: 20px;
 }
 
