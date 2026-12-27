@@ -96,21 +96,25 @@ const router = createRouter({
       path: '/request-saya',
       name: 'request-saya',
       component: RequestListView,
+      meta: { requiresAuth: true, role: 'UMKM' },
     },
     {
       path: '/request/buat',
       name: 'request-buat',
       component: RequestForm,
+      meta: { requiresAuth: true, role: 'UMKM' },
     },
     {
       path: '/request/:id',
       name: 'request-detail',
       component: RequestDetail,
+      meta: { requiresAuth: true, role: 'UMKM' },
     },
     {
       path: '/request/edit/:id',
       name: 'request-edit',
       component: RequestForm,
+      meta: { requiresAuth: true, role: 'UMKM' },
     },
     {
       path: '/portfolio',

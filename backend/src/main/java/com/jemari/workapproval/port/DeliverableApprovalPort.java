@@ -2,12 +2,7 @@ package com.jemari.workapproval.port;
 
 /**
  * Port untuk menyetujui seluruh deliverable (work result file) sebuah proyek.
- * <p>Implementasi nyata dihubungkan ke WorkResultFileService setelah PBI Steven selesai.
- * Selama belum ada adapter nyata, WorkApprovalPortFallbackConfig menyediakan fallback
- * no-op + log WARN (kebijakan: jangan gagalkan seluruh alasan approval hanya karena
- * deliverable belum disetujui di level file).
- *
- * TODO: minta Steven approveAllByProject.
+ * Implementasi aplikasi meneruskan persetujuan ke WorkResultFileService.
  */
 public interface DeliverableApprovalPort {
 

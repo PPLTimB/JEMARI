@@ -69,7 +69,7 @@
         </router-link>
 
         <router-link
-          v-if="userRole !== 'UMKM'"
+          v-if="userRole === 'UMKM'"
           to="/request-saya"
           class="nav-item"
           active-class="active"
