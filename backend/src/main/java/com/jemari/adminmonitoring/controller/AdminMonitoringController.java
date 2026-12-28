@@ -10,8 +10,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 /**
  * Controller untuk Pemantauan Admin Read-Only (PBI-29 / JRI-42).
  * Base path: /api/admin/monitoring

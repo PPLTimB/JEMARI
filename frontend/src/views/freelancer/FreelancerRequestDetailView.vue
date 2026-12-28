@@ -263,6 +263,17 @@
           />
         </div>
         <div class="form-group">
+          <label class="filter-label">Estimasi Pengerjaan (Hari) *</label>
+          <input
+            v-model.number="applyForm.estimatedDuration"
+            type="number"
+            min="1"
+            step="1"
+            class="filter-input"
+            placeholder="Contoh: 14"
+          />
+        </div>
+        <div class="form-group">
           <label class="filter-label">Proposal Singkat *</label>
           <textarea
             v-model="applyForm.proposal"
@@ -311,6 +322,7 @@ const isApplying = ref(false)
 const applyError = ref('')
 const applyForm = reactive({
   proposedBudget: '',
+  estimatedDuration: 1,
   proposal: '',
 })
 
@@ -423,13 +435,18 @@ async function submitApplication() {
     applyError.value = 'Proposal singkat wajib diisi.'
     return
   }
+  if (!Number.isInteger(Number(applyForm.estimatedDuration)) || Number(applyForm.estimatedDuration) < 1) {
+    applyError.value = 'Estimasi durasi minimal 1 hari.'
+    return
+  }
 
   isApplying.value = true
   try {
     await applicationService.createApplication({
       requestId: Number(request.value.id),
-      proposedBudget: Number(applyForm.proposedBudget),
-      proposal: applyForm.proposal.trim(),
+      offeredPrice: Number(applyForm.proposedBudget),
+      estimatedDuration: Number(applyForm.estimatedDuration),
+      coverLetter: applyForm.proposal.trim(),
     })
     showApplyModal.value = false
     showAlert('success', 'Lamaran Anda berhasil dikirim ke UMKM.')
