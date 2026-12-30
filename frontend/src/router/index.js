@@ -305,6 +305,10 @@ router.beforeEach((to, from, next) => {
     if (role && role !== to.meta.role) {
       next('/')
       return
+  const role = getStoredRole()
+  if (!role || role !== to.meta.role) {
+    next('/')
+    return
     }
   }
 
