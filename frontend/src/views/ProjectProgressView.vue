@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
+import WorkApprovalPanel from '@/components/WorkApprovalPanel.vue'
 import { projectProgressService } from '../services/projectProgressService'
 
 const route = useRoute()
@@ -331,6 +332,8 @@ onMounted(loadProjectAndNotes)
             <p>{{ project.notes }}</p>
           </div>
         </section>
+
+        <WorkApprovalPanel :projectId="projectId" :projectStatus="project.status" />
 
         <div v-if="isFreelancer && !isProjectEditable" class="alert alert-warning">
           Proyek ini berstatus <strong>{{ statusLabel(project.status) }}</strong>.
