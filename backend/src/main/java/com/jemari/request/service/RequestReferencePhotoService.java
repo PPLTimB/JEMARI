@@ -42,7 +42,7 @@ public class RequestReferencePhotoService {
 
         long currentCount = photoRepository.countByRequestId(requestId);
         if (currentCount >= MAX_PHOTOS) {
-            throw new RuntimeException("Maksimal " + MAX_PHOTOS + " foto referensi per request.");
+            throw new IllegalArgumentException("Maksimal " + MAX_PHOTOS + " foto referensi per request.");
         }
 
         validateFile(file);
@@ -108,7 +108,7 @@ public class RequestReferencePhotoService {
             throw new IllegalArgumentException("Format harus JPG, PNG, atau WEBP");
         }
         if (file.getSize() > 5 * 1024 * 1024) {
-            throw new RuntimeException("Ukuran file maksimal 5MB");
+            throw new IllegalArgumentException("Ukuran file maksimal 5MB");
         }
     }
 

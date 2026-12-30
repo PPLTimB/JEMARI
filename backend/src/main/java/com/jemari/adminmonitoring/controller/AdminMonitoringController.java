@@ -92,7 +92,7 @@ public class AdminMonitoringController {
                 .body(ApiResponse.ok("Detail project pemantauan admin berhasil dimuat", item));
     }
 
-    @GetMapping("/escrows")
+    @GetMapping({"/escrows", "/escrow-transactions"})
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApiResponse<AdminMonitoringPageResponse<AdminMonitoringItemResponse>>> getEscrows(
             @RequestParam(required = false) String status,
