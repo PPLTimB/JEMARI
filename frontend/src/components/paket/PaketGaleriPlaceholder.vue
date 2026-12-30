@@ -9,8 +9,8 @@
     <div class="galeri-utama">
       <div class="diagonal-pattern">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="cross-lines">
-          <line x1="0" y1="0" x2="100" y2="100" stroke="#d1d5db" stroke-width="1.5" />
-          <line x1="100" y1="0" x2="0" y2="100" stroke="#d1d5db" stroke-width="1.5" />
+          <line x1="0" y1="0" x2="100" y2="100" stroke="#E2E8F0" stroke-width="1.5" />
+          <line x1="100" y1="0" x2="0" y2="100" stroke="#E2E8F0" stroke-width="1.5" />
         </svg>
       </div>
       <div class="label-placeholder">
@@ -24,8 +24,8 @@
     <div class="galeri-thumbnails">
       <div v-for="i in 3" :key="i" class="thumbnail-item" :aria-label="`Thumbnail ${i}`">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="cross-lines-mini">
-          <line x1="0" y1="0" x2="100" y2="100" stroke="#e5e7eb" stroke-width="2" />
-          <line x1="100" y1="0" x2="0" y2="100" stroke="#e5e7eb" stroke-width="2" />
+          <line x1="0" y1="0" x2="100" y2="100" stroke="#E2E8F0" stroke-width="2" />
+          <line x1="100" y1="0" x2="0" y2="100" stroke="#E2E8F0" stroke-width="2" />
         </svg>
       </div>
     </div>
@@ -45,7 +45,7 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   background-color: #f9fafb;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   overflow: hidden;
   display: flex;
@@ -72,7 +72,7 @@
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(2px);
   border-radius: 8px;
-  border: 1px dashed #d1d5db;
+  border: 1px dashed #E2E8F0;
   max-width: 80%;
 }
 
@@ -85,13 +85,13 @@
 .teks-utama {
   font-size: 16px;
   font-weight: 700;
-  color: #374151;
+  color: #334155;
   margin: 0 0 4px 0;
 }
 
 .teks-keterangan {
   font-size: 12px;
-  color: #6b7280;
+  color: #475569;
   display: block;
 }
 
@@ -104,7 +104,7 @@
 .thumbnail-item {
   aspect-ratio: 1 / 1;
   background-color: #f3f4f6;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   overflow: hidden;
   position: relative;

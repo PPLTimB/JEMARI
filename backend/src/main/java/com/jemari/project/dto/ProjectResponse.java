@@ -2,6 +2,7 @@ package com.jemari.project.dto;
 
 import com.jemari.project.Project;
 import com.jemari.project.ProjectStatus;
+import org.hibernate.Hibernate;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -13,6 +14,7 @@ public class ProjectResponse {
     private String umkmBusinessName;
     private Long servicePackageId;
     private String servicePackageTitle;
+    private String servicePackageCategory;
     private Long applicationId;
     private BigDecimal price;
     private String notes;
@@ -26,17 +28,19 @@ public class ProjectResponse {
     public static ProjectResponse fromEntity(Project project) {
         ProjectResponse response = new ProjectResponse();
         response.setId(project.getId());
-
         if (project.getUmkmProfile() != null) {
             response.setUmkmProfileId(project.getUmkmProfile().getId());
-            response.setUmkmBusinessName(project.getUmkmProfile().getBusinessName());
+            if (Hibernate.isInitialized(project.getUmkmProfile())) {
+                response.setUmkmBusinessName(project.getUmkmProfile().getBusinessName());
+            }
         }
-
         if (project.getServicePackage() != null) {
             response.setServicePackageId(project.getServicePackage().getId());
-            response.setServicePackageTitle(project.getServicePackage().getTitle());
+            if (Hibernate.isInitialized(project.getServicePackage())) {
+                response.setServicePackageTitle(project.getServicePackage().getTitle());
+                response.setServicePackageCategory(project.getServicePackage().getCategory());
+            }
         }
-
         response.setApplicationId(project.getApplication() != null ? project.getApplication().getId() : null);
         response.setPrice(project.getPrice());
         response.setNotes(project.getNotes());
@@ -84,6 +88,14 @@ public class ProjectResponse {
 
     public void setServicePackageTitle(String servicePackageTitle) {
         this.servicePackageTitle = servicePackageTitle;
+    }
+
+    public String getServicePackageCategory() {
+        return servicePackageCategory;
+    }
+
+    public void setServicePackageCategory(String servicePackageCategory) {
+        this.servicePackageCategory = servicePackageCategory;
     }
 
     public Long getApplicationId() {

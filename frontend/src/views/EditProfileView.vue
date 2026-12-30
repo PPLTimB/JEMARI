@@ -330,7 +330,7 @@ onMounted(() => {
 .edit-page {
   min-height: 100vh;
   padding: 40px 20px;
-  background: #f5f3ff;
+  background: #ECFDF5;
   font-family: Arial, sans-serif;
 }
 
@@ -349,25 +349,25 @@ onMounted(() => {
 }
 
 .brand {
-  color: #7c3aed;
+  color: #047857;
   font-size: 14px;
   font-weight: bold;
   letter-spacing: 3px;
 }
 
 h1 {
-  color: #1f2937;
+  color: #0F172A;
 }
 
 h2 {
   margin: 28px 0 20px;
-  color: #374151;
+  color: #334155;
   font-size: 18px;
 }
 
 .description,
 small {
-  color: #6b7280;
+  color: #475569;
 }
 
 .form-group {
@@ -380,14 +380,14 @@ small {
 label {
   font-size: 14px;
   font-weight: bold;
-  color: #374151;
+  color: #334155;
 }
 
 input {
   width: 100%;
   box-sizing: border-box;
   padding: 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   font-size: 14px;
   font-family: inherit;
@@ -395,12 +395,12 @@ input {
 
 input:focus {
   outline: none;
-  border-color: #7c3aed;
+  border-color: #047857;
 }
 
 input:disabled {
   background: #f3f4f6;
-  color: #6b7280;
+  color: #475569;
   cursor: not-allowed;
 }
 
@@ -421,11 +421,11 @@ button {
 }
 
 .save-button {
-  background: #7c3aed;
+  background: #047857;
 }
 
 .save-button:hover {
-  background: #6d28d9;
+  background: #065F46;
 }
 
 .save-button:disabled {
@@ -434,7 +434,7 @@ button {
 }
 
 .cancel-button {
-  background: #6b7280;
+  background: #475569;
 }
 
 .cancel-button:hover {
@@ -465,7 +465,7 @@ button {
 .loading {
   padding: 30px;
   text-align: center;
-  color: #6b7280;
+  color: #475569;
 }
 
 .retry-section {
@@ -474,7 +474,7 @@ button {
 }
 
 .retry-button {
-  background: #7c3aed;
+  background: #047857;
 }
 
 @media (max-width: 600px) {

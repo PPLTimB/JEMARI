@@ -52,6 +52,7 @@ public class SecurityConfig {
 
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .requestMatchers("/api/freelancer/**").hasRole("FREELANCER")
+                .requestMatchers("/api/wallet/**").hasRole("FREELANCER")
 
                 // PBI-20: Pengelolaan berkas hasil pekerjaan
                 .requestMatchers(HttpMethod.POST, "/api/projects/*/work-results")
@@ -67,18 +68,21 @@ public class SecurityConfig {
 
                 .requestMatchers("/api/paket/**").hasRole("UMKM")
                 .requestMatchers("/api/katalog/**").hasRole("UMKM")
-
                 // PBI-20: Daftar proyek milik Freelancer
                 .requestMatchers(HttpMethod.GET, "/api/projects/freelancer/me")
                     .hasRole("FREELANCER")
 
                 // Endpoint proyek lainnya khusus UMKM
+                .requestMatchers(HttpMethod.GET, "/api/projects/*/progress", "/api/projects/*/progress/**").hasAnyRole("UMKM", "FREELANCER")
+                .requestMatchers("/api/projects/*/progress", "/api/projects/*/progress/**").hasRole("FREELANCER")
                 .requestMatchers("/api/projects/**").hasRole("UMKM")
                 .requestMatchers(HttpMethod.GET, "/api/kategori/**").authenticated()
                 .requestMatchers("/api/auth/me", "/api/umkm/**").authenticated()
 
                 //Escrows
                 .requestMatchers("/api/escrows/**").hasRole("UMKM")
+                // PBI-25: Pemantauan status request & proyek untuk UMKM
+                .requestMatchers("/api/monitoring/**").hasRole("UMKM")
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);

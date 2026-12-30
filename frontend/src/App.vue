@@ -21,7 +21,7 @@ body {
   margin: 0;
   padding: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: #111827;
+  color: #0F172A;
   background-color: #f9fafb;
   -webkit-font-smoothing: antialiased;
 }

@@ -60,7 +60,16 @@
         </router-link>
 
         <router-link
-          v-if="userRole !== 'UMKM'"
+          v-if="userRole === 'FREELANCER'"
+          to="/freelancer/applications"
+          class="nav-item"
+          active-class="active"
+        >
+          Lamaran Saya
+        </router-link>
+
+        <router-link
+          v-if="userRole === 'UMKM'"
           to="/request-saya"
           class="nav-item"
           active-class="active"
@@ -76,6 +85,16 @@
           active-class="active"
         >
           Pesanan Saya
+        </router-link>
+
+        <!-- Menu Pantau Status khusus UMKM (PBI-25) -->
+        <router-link
+          v-if="userRole === 'UMKM'"
+          to="/monitoring-status"
+          class="nav-item"
+          active-class="active"
+        >
+          Pantau Status
         </router-link>
 
         <!-- Menu Shortlist khusus UMKM -->
@@ -114,6 +133,24 @@
           active-class="active"
         >
           Portofolio
+        </router-link>
+
+        <router-link
+          v-if="userRole === 'FREELANCER'"
+          to="/freelancer/projects"
+          class="nav-item"
+          active-class="active"
+        >
+          Proyek Saya
+        </router-link>
+
+        <router-link
+          v-if="userRole === 'UMKM'"
+          to="/umkm/projects"
+          class="nav-item"
+          active-class="active"
+        >
+          Proyek Saya
         </router-link>
       </nav>
 
@@ -240,7 +277,7 @@ const handleScroll = (id) => {
 .navbar {
   background-color: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #E2E8F0;
   position: sticky;
   top: 0;
   z-index: 50;
@@ -298,8 +335,8 @@ const handleScroll = (id) => {
 
 .brand-tagline {
   font-size: 11.5px;
-  color: #6b7280;
-  border-left: 1px solid #e5e7eb;
+  color: #475569;
+  border-left: 1px solid #E2E8F0;
   padding-left: 12px;
   display: none;
   white-space: nowrap;
@@ -381,8 +418,8 @@ const handleScroll = (id) => {
   text-decoration: none;
   font-size: 13px;
   font-weight: 600;
-  color: #374151;
-  border: 1px solid #d1d5db;
+  color: #334155;
+  border: 1px solid #E2E8F0;
   background-color: #ffffff;
   padding: 7px 14px;
   border-radius: 8px;
@@ -441,10 +478,10 @@ const handleScroll = (id) => {
   font-weight: 700;
   letter-spacing: 0.02em;
   background-color: #f3f4f6;
-  color: #374151;
+  color: #334155;
   padding: 5px 11px;
   border-radius: 9999px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   white-space: nowrap;
 }
 

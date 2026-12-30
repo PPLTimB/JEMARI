@@ -417,7 +417,7 @@ onMounted(async () => {
   margin: 0 auto;
   padding: 28px 16px 48px;
   font-family: Arial, sans-serif;
-  color: #1f2937;
+  color: #0F172A;
 }
 
 .page-header {
@@ -439,13 +439,13 @@ onMounted(async () => {
   margin: 0;
   font-size: 26px;
   font-weight: 800;
-  color: #111827;
+  color: #0F172A;
 }
 
 .page-subtitle {
   margin: 4px 0 0;
   font-size: 14px;
-  color: #6b7280;
+  color: #475569;
 }
 
 .alert-success {
@@ -482,7 +482,7 @@ onMounted(async () => {
 
 .summary-card {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   padding: 16px 18px;
   display: flex;
@@ -491,24 +491,24 @@ onMounted(async () => {
 }
 
 .summary-highlight {
-  background: #f5f3ff;
-  border-color: #ddd6fe;
+  background: #ECFDF5;
+  border-color: #A7F3D0;
 }
 
 .summary-label {
   font-size: 12px;
-  color: #6b7280;
+  color: #475569;
   font-weight: 600;
 }
 
 .summary-value {
   font-size: 20px;
   font-weight: 800;
-  color: #111827;
+  color: #0F172A;
 }
 
 .summary-highlight .summary-value {
-  color: #6d28d9;
+  color: #065F46;
 }
 
 .filter-tabs {
@@ -524,17 +524,17 @@ onMounted(async () => {
   gap: 8px;
   padding: 8px 14px;
   border-radius: 9999px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #E2E8F0;
   background: #ffffff;
-  color: #374151;
+  color: #334155;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .tab-btn.active {
-  background: #7c3aed;
-  border-color: #7c3aed;
+  background: #047857;
+  border-color: #047857;
   color: #ffffff;
 }
 
@@ -542,7 +542,7 @@ onMounted(async () => {
   padding: 1px 7px;
   border-radius: 9999px;
   background: #f3f4f6;
-  color: #374151;
+  color: #334155;
   font-size: 11px;
   font-weight: 700;
 }
@@ -556,9 +556,9 @@ onMounted(async () => {
   padding: 48px 24px;
   text-align: center;
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
-  color: #6b7280;
+  color: #475569;
 }
 
 .empty-box {
@@ -576,7 +576,7 @@ onMounted(async () => {
 
 .escrow-card {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   padding: 20px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
@@ -593,14 +593,14 @@ onMounted(async () => {
 .escrow-id {
   font-size: 12px;
   font-weight: 700;
-  color: #7c3aed;
+  color: #047857;
 }
 
 .escrow-title {
   margin: 4px 0 0;
   font-size: 18px;
   font-weight: 700;
-  color: #111827;
+  color: #0F172A;
 }
 
 .status-badge {
@@ -609,7 +609,7 @@ onMounted(async () => {
   font-size: 12px;
   font-weight: 700;
   background-color: #ede9fe;
-  color: #6d28d9;
+  color: #065F46;
   white-space: nowrap;
 }
 
@@ -646,13 +646,13 @@ onMounted(async () => {
 .meta-label {
   display: block;
   font-size: 12px;
-  color: #6b7280;
+  color: #475569;
   margin-bottom: 2px;
 }
 
 .meta-price,
 .text-purple {
-  color: #7c3aed;
+  color: #047857;
 }
 
 .card-actions {
@@ -664,7 +664,7 @@ onMounted(async () => {
 
 .btn-primary {
   padding: 10px 16px;
-  background-color: #7c3aed;
+  background-color: #047857;
   color: #ffffff;
   border: none;
   border-radius: 8px;
@@ -675,14 +675,14 @@ onMounted(async () => {
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: #6d28d9;
+  background-color: #065F46;
 }
 
 .btn-secondary {
   padding: 10px 16px;
   background-color: #f3f4f6;
-  color: #374151;
-  border: 1px solid #d1d5db;
+  color: #334155;
+  border: 1px solid #E2E8F0;
   border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
@@ -691,7 +691,7 @@ onMounted(async () => {
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background-color: #e5e7eb;
+  background-color: #E2E8F0;
 }
 
 .btn-danger {
@@ -758,7 +758,7 @@ button:disabled {
   justify-content: space-between;
   align-items: center;
   padding: 16px 20px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #E2E8F0;
 }
 
 .modal-header h2 {

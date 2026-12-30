@@ -339,7 +339,7 @@ onMounted(() => {
 
 .panel-card {
   background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   padding: 16px;
   display: flex;
@@ -363,7 +363,7 @@ onMounted(() => {
 .form-label {
   font-size: 13.5px;
   font-weight: 600;
-  color: #374151;
+  color: #334155;
 }
 
 .form-textarea {
@@ -391,7 +391,7 @@ onMounted(() => {
 
 .form-textarea:disabled {
   background-color: #f3f4f6;
-  color: #6b7280;
+  color: #475569;
   cursor: not-allowed;
 }
 
@@ -405,7 +405,7 @@ onMounted(() => {
 
 .field-hint,
 .char-counter {
-  color: #6b7280;
+  color: #475569;
   flex-shrink: 0;
 }
 
@@ -494,16 +494,16 @@ onMounted(() => {
   padding: 3px 10px;
   border-radius: 9999px;
   background-color: #f3f4f6;
-  color: #374151;
+  color: #334155;
 }
 
 .empty-box {
   padding: 24px 12px;
   text-align: center;
   font-size: 14px;
-  color: #6b7280;
+  color: #475569;
   background-color: #f9fafb;
-  border: 1px dashed #d1d5db;
+  border: 1px dashed #E2E8F0;
   border-radius: 10px;
 }
 
@@ -515,7 +515,7 @@ onMounted(() => {
 
 .state-box {
   background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   padding: 28px 18px;
   text-align: center;
