@@ -6,6 +6,7 @@ import com.jemari.request.dto.RequestReferencePhotoResponse;
 import com.jemari.request.entity.RequestReferencePhoto;
 import com.jemari.request.repository.RequestReferencePhotoRepository;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -37,11 +38,11 @@ public class RequestReferencePhotoService {
     @Transactional
     public RequestReferencePhotoResponse uploadPhoto(Long requestId, MultipartFile file) {
         ServiceRequest request = requestRepository.findById(requestId)
-                .orElseThrow(() -> new RuntimeException("Request tidak ditemukan"));
+                .orElseThrow(() -> new IllegalArgumentException("Request tidak ditemukan"));
 
         long currentCount = photoRepository.countByRequestId(requestId);
         if (currentCount >= MAX_PHOTOS) {
-            throw new RuntimeException("Maksimal " + MAX_PHOTOS + " foto referensi per request.");
+            throw new IllegalArgumentException("Maksimal " + MAX_PHOTOS + " foto referensi per request.");
         }
 
         validateFile(file);
@@ -102,12 +103,12 @@ public class RequestReferencePhotoService {
     }
 
     private void validateFile(MultipartFile file) {
-        if (file.isEmpty()) throw new RuntimeException("File kosong");
+        if (file.isEmpty()) throw new IllegalArgumentException("File kosong");
         if (!ALLOWED_TYPES.contains(file.getContentType())) {
-            throw new RuntimeException("Format harus JPG, PNG, atau WEBP");
+            throw new IllegalArgumentException("Format harus JPG, PNG, atau WEBP");
         }
         if (file.getSize() > 5 * 1024 * 1024) {
-            throw new RuntimeException("Ukuran file maksimal 5MB");
+            throw new IllegalArgumentException("Ukuran file maksimal 5MB");
         }
     }
 
@@ -132,7 +133,7 @@ public class RequestReferencePhotoService {
         RequestReferencePhoto photo = photoRepository.findById(photoId)
                 .orElseThrow(() -> new RuntimeException("Foto tidak ditemukan"));
         if (!photo.getRequest().getId().equals(requestId)) {
-            throw new RuntimeException("Akses ditolak: Foto bukan milik request ini");
+            throw new AccessDeniedException("Akses ditolak: Foto bukan milik request ini");
         }
         return photo;
     }

@@ -268,6 +268,12 @@ const router = createRouter({
       meta: { requiresAuth: true, role: 'UMKM' },
     },
     {
+      path: '/admin/pengguna',
+      name: 'admin-kelola-pengguna',
+      component: () => import('../views/admin/KelolaPenggunaView.vue'),
+      meta: { requiresAuth: true, role: 'ADMIN' },
+    },
+    {
       path: '/umkm/select-applicant/:applicationId',
       name: 'select-applicant',
       component: SelectApplicantView,
@@ -302,13 +308,9 @@ router.beforeEach((to, from, next) => {
 
   if (to.meta.role) {
     const role = getStoredRole()
-    if (role && role !== to.meta.role) {
+    if (!role || role !== to.meta.role) {
       next('/')
       return
-  const role = getStoredRole()
-  if (!role || role !== to.meta.role) {
-    next('/')
-    return
     }
   }
 
