@@ -156,12 +156,15 @@ onMounted(() => {
     <!-- Top Navigation Bar (Selaras HomeView) -->
     <header class="navbar">
       <div class="container nav-inner">
-        <router-link to="/" class="brand-logo">JEMARI</router-link>
 
         <nav class="nav-links">
-          <router-link to="/">Beranda &amp; Katalog</router-link>
-          <router-link to="/freelancer/service-packages" class="active-link">Kelola Paket Jasa</router-link>
-        </nav>
+        <router-link to="/freelancer/packages" class="active-link">
+          Kelola Paket Jasa
+        </router-link>
+        <router-link to="/freelancer/paid-addons">
+          Paid Add-ons
+        </router-link>
+      </nav>
 
         <button class="btn-amber" @click="openCreateForm">+ Paket Baru</button>
       </div>
@@ -707,7 +710,7 @@ button {
 }
 
 .btn-amber:hover {
-  background-color: #d97706;
+  background-color: #145336;
 }
 
 .btn-emerald {
