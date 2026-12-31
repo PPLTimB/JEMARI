@@ -22,3 +22,11 @@ Thumbs.db
 
 # Continue Extension / Local AI Memory
 .continue/
+
+# Testing & Python Cache
+test_pbi*.py
+__pycache__/
+
+backend/uploads/
+
+backend/uploads/
